@@ -46,8 +46,19 @@ module.exports = function (eleventyConfig) {
 
   // ------------------------------------------------------------------
   // COLLECTIONS
-  // (Registered in tasks 3.1–3.4)
+  // All content files use permalink:false (via src/content/content.json)
+  // so they never generate standalone pages — they are only accessible
+  // as collection items consumed by the index.njk template.
   // ------------------------------------------------------------------
+
+  // experience — work history entries, most recent first.
+  // Sorted by frontmatter `order` ascending: order:1 = most recent.
+  // Rendered by src/_includes/components/experience.njk (task 11.1).
+  eleventyConfig.addCollection("experience", (collectionApi) =>
+    collectionApi
+      .getFilteredByGlob("src/content/experience/*.md")
+      .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
+  );
 
   // ------------------------------------------------------------------
   // ELEVENTY DIRECTORY AND ENGINE CONFIGURATION
