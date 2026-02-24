@@ -60,14 +60,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   {# ============================================================
-     GOOGLE FONTS — task 4.8
-     Preconnect and font import added in task 4.8.
-     Inter (content) + JetBrains Mono (technical elements).
-     Placeholder — uncomment in task 4.8.
+     GOOGLE FONTS — Inter + JetBrains Mono
+     Two preconnects reduce DNS lookup latency for Google Fonts.
+     Font import loads:
+       Inter         400, 600, 700  — all content text (body, headings)
+       JetBrains Mono 400, 600      — technical elements (section numbers,
+                                      dates, skill/tech tags, footer, nav toggle)
+     display=swap: text renders in fallback font immediately; swaps once
+     Inter/JetBrains Mono loads — prevents invisible text during load (FOIT).
      ============================================================ #}
-  {# <link rel="preconnect" href="https://fonts.googleapis.com"> #}
-  {# <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> #}
-  {# <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"> #}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet"
+  >
 
   {# ============================================================
      MAIN STYLESHEET

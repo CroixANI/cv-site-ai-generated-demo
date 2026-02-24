@@ -736,12 +736,12 @@ in order. All tasks are assigned to the **Developer** role.
   - Section spacing: `.section { padding: 5rem 0 }` with responsive adjustment
   - **Done when:** Content is centred with correct padding at all three breakpoints
 
-- [ ] **4.6** Create `src/css/styles.css` entry point
+- [X] **4.6** Create `src/css/styles.css` entry point
   - `@import` all CSS files in correct order:
     `tokens.css → dark-mode.css → reset.css → base.css → layout.css → animations.css →` all `components/*.css`
   - **Done when:** A single `<link rel="stylesheet" href="/css/styles.css">` loads all styles
 
-- [ ] **4.7** Create base layout template `src/_includes/layouts/base.njk`
+- [X] **4.7** Create base layout template `src/_includes/layouts/base.njk`
   - Full HTML5 boilerplate: `<!DOCTYPE html>`, `lang="en"`, charset, viewport
   - `<head>`: CSS link, title from `site.json`, Google Fonts preconnect for Inter
   - `<body>` structure: nav component include, `<main id="main-content">`, footer component include
@@ -749,7 +749,7 @@ in order. All tasks are assigned to the **Developer** role.
   - `{{ content | safe }}` inside `<main>`
   - **Done when:** Any page using `layout: "layouts/base.njk"` renders a valid full-page HTML document
 
-- [ ] **4.8** Add Google Fonts (Inter) to base layout
+- [X] **4.8** Add Google Fonts (Inter) to base layout
   - Add `<link rel="preconnect" href="https://fonts.googleapis.com">`
   - Add `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>`
   - Add font import: Inter 400, 600, 700 with `&display=swap`
