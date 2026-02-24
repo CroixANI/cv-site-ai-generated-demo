@@ -1,0 +1,17 @@
+{
+  "name": "cv-with-claude-v1",
+  "version": "1.0.0",
+  "description": "Static CV website for Aleksandr Nichiporovich — built with Eleventy, plain CSS, and vanilla JS",
+  "author": "Aleksandr Nichiporovich",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CroixANI/cv-site-ai-generated-demo.git"
+  },
+  "homepage": "https://CroixANI.github.io/cv-site-ai-generated-demo",
+  "scripts": {
+    "build": "eleventy",
+    "dev": "eleventy --serve --watch"
+  }
+}
