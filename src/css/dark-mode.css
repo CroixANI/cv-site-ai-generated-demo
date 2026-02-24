@@ -1,0 +1,59 @@
+/* dark-mode.css
+   Dark theme token overrides.
+   Applied when <html data-theme="dark"> is set — either by the user
+   toggling the theme button or by the inline theme.js script detecting
+   prefers-color-scheme: dark on first load.
+
+   Only tokens whose values differ between light and dark are listed here.
+   Tokens that are identical in both themes (fonts, radii, nav-height,
+   transition-theme) are defined once in tokens.css and not repeated.
+
+   Colour rationale:
+     - Background/surface: Tailwind slate-900 / slate-800 — dark but not
+       pure black, preserves depth and avoids eye strain.
+     - Primary blue shifts lighter (blue-500 / blue-400) to maintain
+       contrast against dark surfaces (WCAG AA ≥ 4.5:1).
+     - Text inverts to near-white (slate-100) for readability.
+     - Borders and accents use mid-slate to stay subtle but visible.
+*/
+
+[data-theme="dark"] {
+
+  /* ============================================================
+     COLOURS — brand / interactive
+     Lighter blues maintain contrast on dark backgrounds.
+     ============================================================ */
+
+  --color-primary:       #3B82F6; /* Blue-500 — brighter on dark bg           */
+  --color-primary-hover: #60A5FA; /* Blue-400 — hover on dark (lighter still) */
+
+  /* ============================================================
+     COLOURS — backgrounds
+     ============================================================ */
+
+  --color-bg:            #0F172A; /* Slate-900 — main page background         */
+  --color-surface:       #1E293B; /* Slate-800 — cards, nav, section fills    */
+  --color-surface-hover: #263348; /* Slate-750ish — card/tag hover state      */
+
+  /* ============================================================
+     COLOURS — text
+     ============================================================ */
+
+  --color-text:          #F1F5F9; /* Slate-100 — primary body text on dark bg */
+  --color-text-muted:    #94A3B8; /* Slate-400 — dates, labels, captions      */
+
+  /* ============================================================
+     COLOURS — borders & accent
+     ============================================================ */
+
+  --color-border:        #334155; /* Slate-700 — subtle borders on dark bg    */
+  --color-accent:        #1E3A5F; /* Deep blue — tag chip backgrounds         */
+
+  /* ============================================================
+     SHADOWS
+     Stronger opacity needed on dark surfaces to preserve visual depth.
+     ============================================================ */
+
+  --shadow-sm: 0 1px 3px  rgba(0, 0, 0, 0.30); /* Default card elevation     */
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.40); /* Card hover elevation       */
+}
