@@ -60,6 +60,15 @@ module.exports = function (eleventyConfig) {
       .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
   );
 
+  // projects — portfolio cards, most recent first.
+  // Sorted by frontmatter `order` ascending: order:1 = most recent.
+  // Rendered by src/_includes/components/projects.njk (task 12.1).
+  eleventyConfig.addCollection("projects", (collectionApi) =>
+    collectionApi
+      .getFilteredByGlob("src/content/projects/*.md")
+      .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
+  );
+
   // ------------------------------------------------------------------
   // ELEVENTY DIRECTORY AND ENGINE CONFIGURATION
   // ------------------------------------------------------------------
