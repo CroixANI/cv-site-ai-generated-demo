@@ -14,8 +14,16 @@ module.exports = function (eleventyConfig) {
   // PASSTHROUGH COPY
   // Files in these directories are copied to _site/ unchanged.
   // CSS and JS are served as plain static files — no bundler needed.
-  // (Populated further in task 0.5 once the src/ tree exists)
   // ------------------------------------------------------------------
+
+  // Profile photo and any future image assets
+  eleventyConfig.addPassthroughCopy("src/assets");
+
+  // Plain CSS files — no preprocessing, served directly from /css/
+  eleventyConfig.addPassthroughCopy("src/css");
+
+  // Vanilla JS ES module files — served directly from /js/
+  eleventyConfig.addPassthroughCopy("src/js");
 
   // ------------------------------------------------------------------
   // SHORTCODES
