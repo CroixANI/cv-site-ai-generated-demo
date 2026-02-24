@@ -1,0 +1,92 @@
+/* tokens.css
+   CSS custom properties (design tokens) for the CV site.
+   All light-mode defaults are defined here under :root.
+   Dark-mode overrides live in dark-mode.css under [data-theme="dark"].
+
+   Sections:
+     1. Colours — brand, surface, text, border, accent
+     2. Typography — font families
+     3. Border radius
+     4. Shadows
+     5. Layout
+     6. Transitions
+*/
+
+:root {
+
+  /* ============================================================
+     1. COLOURS
+     Primary blue scale sourced from Tailwind's blue-600/500/700.
+     Surface and text scale from Tailwind's slate palette.
+     ============================================================ */
+
+  /* Brand / interactive */
+  --color-primary:       #2563EB; /* Blue-600 — buttons, links, accents       */
+  --color-primary-hover: #1D4ED8; /* Blue-700 — hover state for links/buttons */
+
+  /* Backgrounds */
+  --color-bg:            #FFFFFF; /* Page background                          */
+  --color-surface:       #F8FAFC; /* Cards, nav background, section fills     */
+  --color-surface-hover: #F1F5F9; /* Card hover, skill tag hover              */
+
+  /* Text */
+  --color-text:          #0F172A; /* Slate-900 — primary body text            */
+  --color-text-muted:    #64748B; /* Slate-500 — dates, labels, captions      */
+
+  /* Borders & dividers */
+  --color-border:        #E2E8F0; /* Slate-200 — card borders, section lines  */
+
+  /* Accent — used for skill tag and tech tag backgrounds */
+  --color-accent:        #DBEAFE; /* Blue-100 — subtle tint for tag chips     */
+
+  /* ============================================================
+     2. TYPOGRAPHY
+     Inter is loaded via Google Fonts in base.njk (task 4.8).
+     JetBrains Mono used optionally for tech tag text.
+     ============================================================ */
+
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
+               'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code',
+               Consolas, 'Courier New', monospace;
+
+  /* ============================================================
+     3. BORDER RADIUS
+     ============================================================ */
+
+  --radius-sm:   4px;    /* Small badges, inline chips     */
+  --radius-md:   8px;    /* Project cards, input fields    */
+  --radius-full: 9999px; /* Pill tags (skills, tech tags)  */
+
+  /* ============================================================
+     4. SHADOWS
+     Light mode uses very subtle shadows; dark mode uses stronger
+     ones (overridden in dark-mode.css) to maintain visual depth
+     against dark surfaces.
+     ============================================================ */
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);  /* Default card elevation  */
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.10); /* Card hover elevation    */
+
+  /* ============================================================
+     5. LAYOUT
+     ============================================================ */
+
+  /* Height of the sticky navigation bar.
+     Used as scroll-margin-top on all <section> elements so that
+     anchor-linked sections are not hidden under the nav. */
+  --nav-height: 64px;
+
+  /* ============================================================
+     6. TRANSITIONS
+     --transition-theme is applied to body, nav, cards, and tags
+     so the dark/light mode switch animates smoothly.
+     The actual transition rules are wrapped in a
+     prefers-reduced-motion: no-preference guard in base.css.
+     ============================================================ */
+
+  --transition-theme:
+    background-color 0.25s ease,
+    color            0.25s ease,
+    border-color     0.25s ease;
+}
