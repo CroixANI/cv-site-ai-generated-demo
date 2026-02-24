@@ -27,8 +27,22 @@ module.exports = function (eleventyConfig) {
 
   // ------------------------------------------------------------------
   // SHORTCODES
-  // (Registered in task 0.6 — placeholders left here for structure)
+  // Both shortcodes are evaluated at build time — the output is a
+  // plain number baked into the generated HTML. No runtime JS needed.
   // ------------------------------------------------------------------
+
+  // {% year %} — outputs the current 4-digit year.
+  // Used in the footer: "© {% year %} Aleksandr Nichiporovich"
+  eleventyConfig.addShortcode("year", () => `${new Date().getFullYear()}`);
+
+  // {% yearsOfExperience %} — outputs years since December 2006 (career start).
+  // Used in the About section bio: "With over {% yearsOfExperience %} years…"
+  // experienceStartYear is also stored in src/_data/site.json (task 2.1) for
+  // reference, but the calculation lives here to keep it in one place.
+  eleventyConfig.addShortcode(
+    "yearsOfExperience",
+    () => `${new Date().getFullYear() - 2006}`
+  );
 
   // ------------------------------------------------------------------
   // COLLECTIONS
