@@ -1,0 +1,5 @@
+{
+  "_comment": "content.json — Eleventy directory data file. Applies to every .md file in src/content/ and all subdirectories (experience/, projects/, education/, certifications/). Setting permalink:false prevents Eleventy from generating standalone HTML pages from content files. All content is consumed exclusively through Eleventy collections rendered by src/index.njk.",
+
+  "permalink": false
+}
