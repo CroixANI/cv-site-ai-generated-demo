@@ -1,0 +1,451 @@
+/* layout.css
+   Structural layout for the CV site — Variant A — Code Native.
+
+   Design source: cv-designs/Designs.pen · "Variant A — Code Native"
+   Total design canvas width: 1440px full-bleed.
+   Sections use INTERNAL padding — there is no centred max-width container.
+   All padding values are taken directly from the Pencil MCP design data.
+
+   Sections:
+     1.  Section base            — shared padding, bg, 1px dividers
+     2.  Section header pattern  — section-number · indigo line · muted label
+     3.  Hero                    — two-column: prose (fill) + photo (440px × 520px)
+     4.  About                   — single column, 40px h2 override
+     5.  Skills + Experience     — two-column fixed (480px) | fill split
+     6.  Projects                — single column, card stack
+     7.  Education               — single column, edu + certs sub-sections
+     8.  Contact                 — dark bg, vertical stack
+     9.  Footer                  — flex row, space-between
+    10.  Responsive overrides    — tablet ≤1024px, mobile ≤768px
+*/
+
+/* ============================================================
+   1. SECTION BASE
+   Every major section shares the same horizontal and vertical
+   padding, defined as tokens in tokens.css so one edit updates
+   the whole page. Dividers between sections are rendered as a
+   1px top-border, matching the design's full-width #E2E8F0 lines.
+   ============================================================ */
+
+.section {
+  padding: var(--section-padding-y) var(--section-padding-x);
+  background: var(--color-bg);
+  width: 100%;
+}
+
+/* Sections that follow another section get the 1px top divider.
+   The :not(:first-of-type) selector avoids adding a line before
+   the hero (which is the first section in <main>). */
+.section + .section {
+  border-top: 1px solid var(--color-border);
+}
+
+/* ============================================================
+   2. SECTION HEADER PATTERN
+   Each section opens with a small header row containing:
+     - A JetBrains Mono section number (01, 02 …)
+     - A short 2px-tall Indigo accent line (grows to fill)
+     - An ALL-CAPS muted label (SKILLS & EXPERTISE, etc.)
+
+   Design reference: "Hdr" frames in Skills, Experience,
+   Projects, Education, Contact — each with gap: 12px.
+   ============================================================ */
+
+/* Outer row — aligns number, line, and label horizontally */
+.section-header {
+  display:     flex;
+  align-items: center;
+  gap:         12px;               /* From design: gap 12px on all Hdr frames */
+}
+
+/* Section number — 01, 02 … — JetBrains Mono, muted */
+.section-number {
+  font-family: var(--font-mono);
+  font-size:   0.75rem;            /* 12px — matches design section number size */
+  font-weight: 600;
+  color:       var(--color-text-light);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* 2px Indigo accent line between number and label */
+.section-line {
+  flex:             1;             /* Fills remaining space in header row       */
+  height:           2px;
+  background:       var(--color-primary);
+  border-radius:    1px;
+  min-width:        24px;          /* Always visible even on narrow viewports   */
+}
+
+/* Section label — ALL-CAPS, JetBrains Mono, muted */
+.section-label {
+  font-family:    var(--font-mono);
+  font-size:      0.75rem;         /* 12px — matches design label size          */
+  font-weight:    600;
+  color:          var(--color-text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height:    1;
+  flex-shrink:    0;
+}
+
+/* ============================================================
+   3. HERO SECTION
+   Two-column flex row:
+     Left  — prose column (fill_container)
+     Right — profile photo (440px wide × 520px tall, radius 6px)
+
+   Design: "Hero" frame — padding [100, 120], gap 80, bg #FFFFFF
+   The top/bottom padding (100px) is intentionally taller than
+   the standard 80px section padding to give the hero breathing room.
+   ============================================================ */
+
+.section--hero {
+  display:     flex;
+  flex-direction: row;
+  align-items: center;             /* Vertically centre text against photo      */
+  gap:         80px;               /* From design: gap 80px between columns     */
+  padding-top:    100px;           /* Hero uses 100px vertical, not 80px        */
+  padding-bottom: 100px;
+  background:  var(--color-bg);
+}
+
+/* Left prose column — grows to fill available space */
+.hero__content {
+  display:        flex;
+  flex-direction: column;
+  gap:            24px;            /* From design: heroALeft gap 24px           */
+  flex:           1;               /* fill_container — takes remaining width    */
+  min-width:      0;               /* Prevent flex item overflow                */
+}
+
+/* Right profile photo — fixed 440px × 520px, corner radius 6px */
+.hero__photo {
+  width:         440px;
+  height:        520px;
+  border-radius: var(--radius-md); /* 6px — from design heroAPhoto cornerRadius */
+  object-fit:    cover;
+  flex-shrink:   0;                /* Never shrink the photo below 440px        */
+}
+
+/* ============================================================
+   4. ABOUT SECTION
+   Single vertical column. The About section's h2 ("About Me")
+   is 40px in the design (laCmg node: fontSize 40), larger than
+   the 32px default defined in base.css. Override it here so
+   base.css remains the single source for the global type scale.
+   Bio paragraph uses 16px at line-height 1.7 (body default).
+   Stats row below bio: gap 20px (handled in about.css).
+
+   Design: "About" frame — padding [80, 120], gap 28, vertical
+   ============================================================ */
+
+.section--about {
+  display:        flex;
+  flex-direction: column;
+  gap:            28px;            /* From design: About gap 28px               */
+}
+
+/* 40px title override for the About section only */
+.section--about h2 {
+  font-size: 2.5rem;               /* 40px — from design laCmg fontSize 40      */
+  line-height: 1.2;
+}
+
+/* ============================================================
+   5. SKILLS + EXPERIENCE — TWO-COLUMN SPLIT
+   The Skills and Experience sections sit side-by-side in a
+   single row. Skills has a fixed 480px left panel; Experience
+   fills the remaining space.
+
+   Design: "Skills+Experience" frame — no gap (panels are flush),
+   bg #FFFFFF wrapper, Skills bg #F8FAFC.
+
+   Skills  panel: width 480px, padding [80, 60, 80, 120]
+                  (top 80 · right 60 · bottom 80 · left 120)
+   Experience:    fill_container,  padding [80, 120, 80, 80]
+                  (top 80 · right 120 · bottom 80 · left 80)
+
+   Using explicit padding values (not the token shorthand) to
+   match the asymmetric padding in the design exactly.
+   ============================================================ */
+
+/* Outer wrapper — the two panels sit side-by-side */
+.section--skills-experience {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;            /* Both panels stretch to the same height    */
+  padding: 0;                      /* Panels carry their own internal padding   */
+  border-top: 1px solid var(--color-border);
+}
+
+/* Left: Skills panel — fixed 480px, tinted surface background */
+.skills-panel {
+  width:      480px;
+  flex-shrink: 0;                  /* Never shrink below 480px on desktop       */
+  padding:    80px 60px 80px 120px; /* top · right · bottom · left from design  */
+  background: var(--color-surface);/* #F8FAFC — tinted sidebar bg               */
+  display:    flex;
+  flex-direction: column;
+  gap:        28px;                /* From design: Skills gap 28px              */
+  border-right: 1px solid var(--color-border); /* Divides Skills from Experience */
+}
+
+/* Right: Experience panel — fills remaining width */
+.experience-panel {
+  flex:       1;                   /* fill_container                            */
+  padding:    80px 120px 80px 80px; /* top · right · bottom · left from design  */
+  background: var(--color-bg);
+  display:    flex;
+  flex-direction: column;
+  gap:        32px;                /* From design: Experience gap 32px          */
+  min-width:  0;                   /* Prevent flex item overflow on long names  */
+}
+
+/* ============================================================
+   6. PROJECTS SECTION
+   Single vertical column. Project cards stack vertically with
+   20px gap between them (from design: projAGrid gap 20).
+   The section header + title sit above the card grid.
+
+   Design: "Projects" frame — padding [80, 120], gap 32, vertical
+   ============================================================ */
+
+.section--projects {
+  display:        flex;
+  flex-direction: column;
+  gap:            32px;            /* From design: Projects gap 32px            */
+}
+
+/* Card grid — vertical stack, 20px gap between cards */
+.projects-grid {
+  display:        flex;
+  flex-direction: column;
+  gap:            20px;            /* From design: projAGrid gap 20px           */
+  width:          100%;
+}
+
+/* ============================================================
+   7. EDUCATION SECTION
+   Single vertical column. Content area splits into two
+   sub-sections (Degrees and Certifications) with 60px gap
+   between them.
+
+   Design: "Education" frame — padding [80, 120], gap 32, vertical
+            eduAContent — gap 60px between sub-sections
+   ============================================================ */
+
+.section--education {
+  display:        flex;
+  flex-direction: column;
+  gap:            32px;            /* From design: Education gap 32px           */
+}
+
+/* Content area holding the two sub-sections */
+.education-content {
+  display:        flex;
+  flex-direction: column;
+  gap:            60px;            /* From design: eduAContent gap 60px         */
+  width:          100%;
+}
+
+/* ============================================================
+   8. CONTACT SECTION
+   Dark background (#0F172A), single vertical column.
+   The .section--dark modifier from base.css handles text colours.
+
+   Design: "Contact" frame — padding [80, 120], gap 40, bg #0F172A
+   ============================================================ */
+
+.section--contact {
+  display:        flex;
+  flex-direction: column;
+  gap:            40px;            /* From design: Contact gap 40px             */
+  background:     var(--color-dark-section); /* #0F172A                        */
+}
+
+/* Contact heading override — 48px "Let's build something…"
+   Design: contactATitle fontSize 48, lineHeight 1.15 */
+.section--contact h2 {
+  font-size:   3rem;               /* 48px — from design contactATitle          */
+  line-height: 1.15;
+  color:       var(--color-surface); /* Light text on dark bg                  */
+}
+
+/* Contact sub-text — JetBrains Mono, 16px */
+.section--contact .contact-subtitle {
+  font-family: var(--font-mono);
+  font-size:   1rem;               /* 16px — from design contactASub            */
+  color:       var(--color-text-muted);
+}
+
+/* Links row — horizontal, gap 16px */
+.contact-links {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;                       /* From design: contactALinks gap 16px       */
+}
+
+/* ============================================================
+   9. FOOTER
+   Full-width dark bar. Two items: copyright left, built-with right.
+   Both use JetBrains Mono 13px in #334155 (light-mode) or
+   overridden in dark-mode.css.
+
+   Design: "footerA" frame — padding [24, 120], bg #080F1E
+   ============================================================ */
+
+footer {
+  display:         flex;
+  flex-direction:  row;
+  justify-content: space-between;  /* Copyright left · Built-with right        */
+  align-items:     center;
+  padding:         24px var(--section-padding-x); /* 24px vertical, 120px H   */
+  background:      var(--color-footer-bg);  /* #080F1E                         */
+}
+
+footer p,
+footer span,
+footer a {
+  font-family: var(--font-mono);
+  font-size:   0.8125rem;          /* 13px — from design footerA text nodes     */
+  color:       var(--color-footer-text);
+  line-height: 1;
+}
+
+/* ============================================================
+   10. RESPONSIVE OVERRIDES
+   Three breakpoints align with common device categories:
+     Tablet : ≤1024px — reduce padding, begin stacking
+     Mobile : ≤768px  — full single-column, compact padding
+   ============================================================ */
+
+/* ---- Tablet (≤1024px) ---- */
+@media (max-width: 1024px) {
+
+  /* Reduce section horizontal padding for narrower viewports */
+  .section {
+    padding-left:  48px;
+    padding-right: 48px;
+  }
+
+  /* Hero: stack photo below prose on tablet */
+  .section--hero {
+    flex-direction: column-reverse; /* Photo on top, text below                */
+    align-items:    center;
+    gap:            40px;
+    padding-top:    64px;
+    padding-bottom: 64px;
+    padding-left:   48px;
+    padding-right:  48px;
+  }
+
+  /* Hero photo shrinks proportionally on tablet */
+  .hero__photo {
+    width:  320px;
+    height: 380px;
+  }
+
+  /* Skills + Experience: stack vertically on tablet */
+  .section--skills-experience {
+    flex-direction: column;
+  }
+
+  /* Skills panel: full width, restore symmetric padding */
+  .skills-panel {
+    width:        100%;
+    flex-shrink:  1;
+    padding:      48px;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  /* Experience panel: full width, symmetric padding */
+  .experience-panel {
+    width:   100%;
+    padding: 48px;
+  }
+
+  /* Footer: reduce horizontal padding */
+  footer {
+    padding-left:  48px;
+    padding-right: 48px;
+  }
+}
+
+/* ---- Mobile (≤768px) ---- */
+@media (max-width: 768px) {
+
+  /* Compact section padding for small screens */
+  .section {
+    padding-top:    48px;
+    padding-bottom: 48px;
+    padding-left:   20px;
+    padding-right:  20px;
+  }
+
+  /* Hero: single column, compact */
+  .section--hero {
+    flex-direction:  column-reverse;
+    align-items:     flex-start;
+    gap:             28px;
+    padding-top:     48px;
+    padding-bottom:  48px;
+    padding-left:    20px;
+    padding-right:   20px;
+  }
+
+  /* Hero photo: full-width on mobile */
+  .hero__photo {
+    width:  100%;
+    height: 260px;
+  }
+
+  /* About: tighten gap on mobile */
+  .section--about {
+    gap: 20px;
+  }
+
+  /* About h2 scales down on mobile — split the difference between
+     40px (design) and the 32px base.css desktop value */
+  .section--about h2 {
+    font-size: 2rem;               /* 32px — readable on mobile                */
+  }
+
+  /* Skills + Experience: compact mobile padding */
+  .skills-panel,
+  .experience-panel {
+    padding: 40px 20px;
+  }
+
+  /* Projects grid: smaller gap on mobile */
+  .projects-grid {
+    gap: 16px;
+  }
+
+  /* Education content: tighter gap on mobile */
+  .education-content {
+    gap: 40px;
+  }
+
+  /* Contact heading: smaller on mobile */
+  .section--contact h2 {
+    font-size:   2rem;             /* 32px — from 48px desktop                 */
+    line-height: 1.2;
+  }
+
+  /* Contact links: stack vertically on mobile */
+  .contact-links {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Footer: stack vertically on mobile */
+  footer {
+    flex-direction:  column;
+    align-items:     flex-start;
+    gap:             8px;
+    padding:         20px;
+  }
+}
