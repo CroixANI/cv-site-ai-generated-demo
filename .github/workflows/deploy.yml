@@ -1,0 +1,68 @@
+# .github/workflows/deploy.yml
+# GitHub Actions CI/CD pipeline for the Aleksandr Nichiporovich CV site.
+#
+# Trigger: every push to the `main` branch.
+# Steps:
+#   1. Check out the repository
+#   2. Set up Node.js 20 (with npm cache for faster installs)
+#   3. Install dependencies (npm ci — clean, reproducible install)
+#   4. Build the site (npm run build → eleventy → _site/)
+#   5. Configure GitHub Pages deployment
+#   6. Upload the _site/ directory as the Pages artifact
+#   7. Deploy the artifact to GitHub Pages
+#
+# Required repository settings (task 1.2):
+#   Settings → Pages → Source → GitHub Actions
+
+name: Build and Deploy CV
+
+on:
+  push:
+    branches: [main]
+
+# Permissions required for GitHub Pages deployment via Actions.
+# contents:read  — to check out the repository
+# pages:write    — to upload and deploy to GitHub Pages
+# id-token:write — required by the deploy-pages action for OIDC auth
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    # Links this job to the github-pages environment so the deployment
+    # URL is visible in the Actions tab and on the repository home page.
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      # Step 1 — Check out full repository at the pushed commit
+      - uses: actions/checkout@v4
+
+      # Step 2 — Install Node.js 20 LTS with npm dependency caching
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      # Step 3 — Clean install from package-lock.json (reproducible builds)
+      - run: npm ci
+
+      # Step 4 — Run Eleventy build; output written to ./_site/
+      - run: npm run build
+
+      # Step 5 — Prepare the GitHub Pages environment for upload
+      - uses: actions/configure-pages@v4
+
+      # Step 6 — Upload the entire _site/ directory as the Pages artifact
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+      # Step 7 — Deploy the uploaded artifact to GitHub Pages
+      - id: deployment
+        uses: actions/deploy-pages@v4
