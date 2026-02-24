@@ -1,0 +1,166 @@
+{#
+  base.njk
+  Root HTML layout — every page on the site extends this template.
+
+  Design: Variant A — Code Native (cv-designs/Designs.pen)
+
+  Structure:
+    <html>
+      <head>
+        • Inline theme script    — task 5.2  (prevents dark-mode FOUC)
+        • Google Fonts           — task 4.8  (Inter + JetBrains Mono)
+        • CSS entry point        — styles.css (all styles via @import chain)
+        • <title> and <meta>     — populated from src/_data/site.json
+        • OG / Twitter / JSON-LD — tasks 18.1–18.4 (placeholders below)
+      </head>
+      <body>
+        • Skip-to-content link   — always first focusable element (base.css styles it)
+        • <nav>                  — task 6.1  (ignore missing until file exists)
+        • <main id="main-content"> ← {{ content | safe }} injected here
+        • <footer>               — task 15.1 (ignore missing until file exists)
+        • Deferred JS files      — tasks 5.1, 6.4, 17.1 (placeholders below)
+      </body>
+    </html>
+
+  Usage in any page template:
+    ---
+    layout: "layouts/base.njk"
+    title: "Optional page title override"
+    ---
+#}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  {# ============================================================
+     THEME INITIALISATION — inline script (task 5.2)
+     Must appear BEFORE the CSS link to prevent a flash of the
+     wrong theme (FOUC) on dark-mode-preferred systems.
+     The script reads localStorage and prefers-color-scheme, then
+     sets data-theme on <html> synchronously, before paint.
+     Uncomment and replace this comment once theme.js is created.
+     ============================================================ #}
+  {# <script>
+    (function () {
+      var stored = localStorage.getItem('theme');
+      var preferred = stored
+        ? stored
+        : window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light';
+      document.documentElement.setAttribute('data-theme', preferred);
+    })();
+  </script> #}
+
+  {# ============================================================
+     CHARACTER SET & VIEWPORT
+     ============================================================ #}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  {# ============================================================
+     GOOGLE FONTS — Inter + JetBrains Mono
+     Two preconnects reduce DNS lookup latency for Google Fonts.
+     Font import loads:
+       Inter         400, 600, 700  — all content text (body, headings)
+       JetBrains Mono 400, 600      — technical elements (section numbers,
+                                      dates, skill/tech tags, footer, nav toggle)
+     display=swap: text renders in fallback font immediately; swaps once
+     Inter/JetBrains Mono loads — prevents invisible text during load (FOIT).
+     ============================================================ #}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet"
+  >
+
+  {# ============================================================
+     MAIN STYLESHEET
+     Single <link> loads the full CSS @import chain via styles.css:
+       tokens → dark-mode → reset → base → layout → animations → components
+     ============================================================ #}
+  <link rel="stylesheet" href="/css/styles.css">
+
+  {# ============================================================
+     TITLE
+     Uses page-level "title" frontmatter if set; falls back to
+     the full "Name — Professional Title" format from site.json.
+     ============================================================ #}
+  <title>
+    {%- if title -%}
+      {{ title }} — {{ site.name }}
+    {%- else -%}
+      {{ site.name }} — {{ site.title }}
+    {%- endif -%}
+  </title>
+
+  {# ============================================================
+     META DESCRIPTION
+     Used by search engines and link previews.
+     ============================================================ #}
+  <meta name="description" content="{{ site.description }}">
+
+  {# ============================================================
+     SEO: CANONICAL, OPEN GRAPH, TWITTER CARD, JSON-LD
+     These are added in tasks 18.1–18.4. Placeholders only.
+     ============================================================ #}
+  {# <link rel="canonical" href="{{ site.siteUrl }}"> #}
+  {# Open Graph — task 18.2 #}
+  {# Twitter Card — task 18.3 #}
+  {# JSON-LD structured data — task 18.4 #}
+
+</head>
+
+<body>
+
+  {# ============================================================
+     SKIP-TO-CONTENT LINK
+     First focusable element on the page — essential for keyboard
+     and screen-reader users. Visually hidden until focused.
+     Styled in base.css → .skip-link rule.
+     ============================================================ #}
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  {# ============================================================
+     NAVIGATION — task 6.1
+     "ignore missing" keeps the build passing before nav.njk exists.
+     Remove "ignore missing" once src/_includes/components/nav.njk
+     is created in task 6.1.
+     ============================================================ #}
+  {% include "components/nav.njk" ignore missing %}
+
+  {# ============================================================
+     MAIN CONTENT
+     All page-level content (hero, about, skills, etc.) is injected
+     here by Eleventy. The id="main-content" is the target of the
+     skip-to-content link above.
+     ============================================================ #}
+  <main id="main-content">
+    {{ content | safe }}
+  </main>
+
+  {# ============================================================
+     FOOTER — task 15.1
+     "ignore missing" keeps the build passing before footer.njk exists.
+     Remove "ignore missing" once src/_includes/components/footer.njk
+     is created in task 15.1.
+     ============================================================ #}
+  {% include "components/footer.njk" ignore missing %}
+
+  {# ============================================================
+     DEFERRED JAVASCRIPT
+     All scripts use defer — they execute after HTML is parsed,
+     never block rendering.
+       theme.js      — task 5.1  (dark mode toggle logic)
+       nav.js        — task 6.4  (hamburger menu + active-section observer)
+       animations.js — task 17.1 (IntersectionObserver scroll animations)
+     Uncomment each line as the corresponding file is created.
+     ============================================================ #}
+  {# <script src="/js/theme.js" defer></script> #}
+  {# <script src="/js/nav.js" defer></script> #}
+  {# <script src="/js/animations.js" defer></script> #}
+
+</body>
+</html>
