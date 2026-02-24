@@ -94,6 +94,34 @@ module.exports = function (eleventyConfig) {
   );
 
   // ------------------------------------------------------------------
+  // SINGLETON COLLECTIONS
+  // Each of the following globs a single .md file.
+  // Access in templates via: (collections.about | first).content
+  // or (collections.skills | first).data.skills etc.
+  // ------------------------------------------------------------------
+
+  // about — professional bio text (rendered markdown body).
+  // Used in src/_includes/components/about.njk (task 9.1).
+  // Access body: (collections.about | first).content
+  eleventyConfig.addCollection("about", (collectionApi) =>
+    collectionApi.getFilteredByGlob("src/content/about.md")
+  );
+
+  // skills — weighted tag cloud data in frontmatter.
+  // Used in src/_includes/components/skills.njk (task 10.1).
+  // Access data: (collections.skills | first).data.skills  → [{name, weight}]
+  eleventyConfig.addCollection("skills", (collectionApi) =>
+    collectionApi.getFilteredByGlob("src/content/skills.md")
+  );
+
+  // contact — social/contact links stored in frontmatter.
+  // Used in src/_includes/components/contact.njk (task 14.1).
+  // Access data: (collections.contact | first).data  → {email, linkedin, …}
+  eleventyConfig.addCollection("contact", (collectionApi) =>
+    collectionApi.getFilteredByGlob("src/content/contact.md")
+  );
+
+  // ------------------------------------------------------------------
   // ELEVENTY DIRECTORY AND ENGINE CONFIGURATION
   // ------------------------------------------------------------------
   return {
