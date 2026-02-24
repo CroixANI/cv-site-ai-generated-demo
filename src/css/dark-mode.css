@@ -4,56 +4,74 @@
    toggling the theme button or by the inline theme.js script detecting
    prefers-color-scheme: dark on first load.
 
-   Only tokens whose values differ between light and dark are listed here.
-   Tokens that are identical in both themes (fonts, radii, nav-height,
-   transition-theme) are defined once in tokens.css and not repeated.
+   Design basis: Variant A — Code Native (cv-designs/Designs.pen)
+   The design shows a light-mode layout. Dark mode uses the same
+   Indigo-based palette shifted for dark surfaces — anchored to the
+   dark contact section (#0F172A) already shown in the Variant A design.
 
-   Colour rationale:
-     - Background/surface: Tailwind slate-900 / slate-800 — dark but not
-       pure black, preserves depth and avoids eye strain.
-     - Primary blue shifts lighter (blue-500 / blue-400) to maintain
-       contrast against dark surfaces (WCAG AA ≥ 4.5:1).
-     - Text inverts to near-white (slate-100) for readability.
-     - Borders and accents use mid-slate to stay subtle but visible.
+   Only tokens that differ between light and dark are listed here.
+   Unchanged tokens (fonts, radii, layout, transitions) stay in tokens.css.
 */
 
 [data-theme="dark"] {
 
   /* ============================================================
      COLOURS — brand / interactive
-     Lighter blues maintain contrast on dark backgrounds.
+     Indigo shifts lighter to maintain WCAG AA contrast on dark surfaces.
      ============================================================ */
 
-  --color-primary:       #3B82F6; /* Blue-500 — brighter on dark bg           */
-  --color-primary-hover: #60A5FA; /* Blue-400 — hover on dark (lighter still) */
+  --color-primary:       #6366F1; /* Indigo-500 — lighter indigo for dark bg contrast   */
+  --color-primary-hover: #818CF8; /* Indigo-400 — hover state on dark bg                */
+  --color-primary-mid:   #818CF8; /* Indigo-400 — role text on dark surfaces             */
+  --color-primary-soft:  #A5B4FC; /* Indigo-300 — softer accents on dark                 */
 
   /* ============================================================
      COLOURS — backgrounds
+     Uses Variant A's contact section dark bg (#0F172A) as the
+     main page background for consistent palette coherence.
      ============================================================ */
 
-  --color-bg:            #0F172A; /* Slate-900 — main page background         */
-  --color-surface:       #1E293B; /* Slate-800 — cards, nav, section fills    */
-  --color-surface-hover: #263348; /* Slate-750ish — card/tag hover state      */
+  --color-bg:            #0F172A; /* Slate-900 — main bg (= Variant A contact section)   */
+  --color-surface:       #1E293B; /* Slate-800 — cards, nav bg, section fills            */
+  --color-surface-hover: #263348; /* Mid-slate — card/tag hover state                    */
+
+  /* ============================================================
+     COLOURS — accent backgrounds
+     ============================================================ */
+
+  --color-accent:        #1E1B4B; /* Deep indigo — tag chip and card backgrounds         */
+  --color-accent-alt:    #2D1B69; /* Deep purple — alternate card backgrounds            */
+
+  /* ============================================================
+     COLOURS — dark sections
+     In dark mode the page is already dark so contact/footer
+     sections step even darker to preserve visual hierarchy.
+     ============================================================ */
+
+  --color-dark-section:  #080F1E; /* Deeper dark — contact section in dark mode          */
+  --color-footer-bg:     #040810; /* Deepest dark — footer in dark mode                  */
+  --color-footer-text:   #475569; /* Slate-600 — footer text in dark mode                */
 
   /* ============================================================
      COLOURS — text
      ============================================================ */
 
-  --color-text:          #F1F5F9; /* Slate-100 — primary body text on dark bg */
-  --color-text-muted:    #94A3B8; /* Slate-400 — dates, labels, captions      */
+  --color-text:          #F1F5F9; /* Slate-100 — primary text on dark backgrounds        */
+  --color-text-muted:    #94A3B8; /* Slate-400 — dates, captions, muted content          */
+  --color-text-light:    #64748B; /* Slate-500 — lightest labels on dark bg              */
 
   /* ============================================================
-     COLOURS — borders & accent
+     COLOURS — borders
      ============================================================ */
 
-  --color-border:        #334155; /* Slate-700 — subtle borders on dark bg    */
-  --color-accent:        #1E3A5F; /* Deep blue — tag chip backgrounds         */
+  --color-border:        #334155; /* Slate-700 — section dividers on dark bg             */
+  --color-border-mid:    #475569; /* Slate-600 — past timeline indicators on dark bg     */
 
   /* ============================================================
      SHADOWS
-     Stronger opacity needed on dark surfaces to preserve visual depth.
+     Stronger opacity on dark surfaces to preserve visual depth.
      ============================================================ */
 
-  --shadow-sm: 0 1px 3px  rgba(0, 0, 0, 0.30); /* Default card elevation     */
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.40); /* Card hover elevation       */
+  --shadow-sm: 0 1px 3px  rgba(0, 0, 0, 0.30);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.40);
 }
