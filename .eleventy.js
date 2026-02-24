@@ -69,6 +69,30 @@ module.exports = function (eleventyConfig) {
       .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
   );
 
+  // education — academic qualifications.
+  // Sorted by frontmatter `order` ascending (only 1 entry in v1: BSUIR).
+  // Rendered by src/_includes/components/education.njk (task 13.1).
+  eleventyConfig.addCollection("education", (collectionApi) =>
+    collectionApi
+      .getFilteredByGlob("src/content/education/*.md")
+      .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
+  );
+
+  // certifications — professional certificates, most recent first.
+  // Sorted by frontmatter `date` (ISO 8601) DESCENDING so the newest
+  // cert (React Dev, Aug 2020) appears first in the rendered list.
+  // Dates without a value fall to the end via the "0" fallback.
+  // Rendered by src/_includes/components/education.njk (task 13.1).
+  eleventyConfig.addCollection("certifications", (collectionApi) =>
+    collectionApi
+      .getFilteredByGlob("src/content/certifications/*.md")
+      .sort((a, b) => {
+        const dateA = a.data.date ? new Date(a.data.date).getTime() : 0;
+        const dateB = b.data.date ? new Date(b.data.date).getTime() : 0;
+        return dateB - dateA; // descending: newest first
+      })
+  );
+
   // ------------------------------------------------------------------
   // ELEVENTY DIRECTORY AND ENGINE CONFIGURATION
   // ------------------------------------------------------------------
