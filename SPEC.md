@@ -614,41 +614,41 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 0 — Repository & Project Initialization
 
-- [ ] **0.1** Initialise npm project
+- [X] **0.1** Initialise npm project
   - `npm init -y` in project root (if `package.json` doesn't already exist)
   - Create `.gitignore` with: `node_modules/`, `_site/`, `.DS_Store`, `*.log`
   - **Done when:** `package.json` and `.gitignore` exist; `node_modules` is not tracked
 
-- [ ] **0.2** Install Eleventy
+- [X] **0.2** Install Eleventy
   - `npm install --save-dev @11ty/eleventy`
   - Add scripts to `package.json`: `"build": "eleventy"`, `"dev": "eleventy --serve --watch"`
   - **Done when:** `npm run dev` starts without errors (even with no source files yet)
 
-- [ ] **0.3** Create Eleventy configuration file
+- [X] **0.3** Create Eleventy configuration file
   - Create `.eleventy.js` at project root
   - Set input: `src/`, output: `_site/`, includes: `_includes`, data: `_data`
   - Set template formats: `["njk", "md", "html"]`
   - Configure `markdownTemplateEngine: "njk"` and `htmlTemplateEngine: "njk"`
   - **Done when:** `npm run build` reads from `src/` and writes to `_site/`
 
-- [ ] **0.4** Create full folder structure
+- [X] **0.4** Create full folder structure
   - Create all directories listed in Section 4 (Project Structure)
   - Add `.gitkeep` placeholders in empty directories
   - **Done when:** All directories in Section 4 exist in the repository
 
-- [ ] **0.5** Configure passthrough copy for static assets
+- [X] **0.5** Configure passthrough copy for static assets
   - In `.eleventy.js`, add `eleventyConfig.addPassthroughCopy("src/assets")`
   - Add `eleventyConfig.addPassthroughCopy("src/css")`
   - Add `eleventyConfig.addPassthroughCopy("src/js")`
   - Copy `./assets/profile.jpg` → `src/assets/profile.jpg`
   - **Done when:** After `npm run build`, `_site/assets/profile.jpg` exists
 
-- [ ] **0.6** Register Eleventy shortcodes
+- [X] **0.6** Register Eleventy shortcodes
   - In `.eleventy.js`, add shortcode `year`: returns `${new Date().getFullYear()}`
   - Add shortcode `yearsOfExperience`: returns `${new Date().getFullYear() - 2006}`
   - **Done when:** `{% year %}` and `{% yearsOfExperience %}` work in any template
 
-- [ ] **0.7** Create blank index page to verify pipeline
+- [X] **0.7** Create blank index page to verify pipeline
   - Create `src/index.njk` with minimal valid HTML and a heading `<h1>CV — under construction</h1>`
   - **Done when:** `npm run build` produces `_site/index.html`; dev server renders the page at `localhost:8080`
 
@@ -656,7 +656,7 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 1 — GitHub Actions CI/CD Pipeline
 
-- [ ] **1.1** Create GitHub Actions workflow file
+- [X] **1.1** Create GitHub Actions workflow file
   - Create `.github/workflows/deploy.yml` with the full content from Section 11
   - **Done when:** File exists with valid YAML; workflow triggers on push to `main`
 
@@ -673,12 +673,12 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 2 — Global Site Data
 
-- [ ] **2.1** Create `src/_data/site.json`
+- [X] **2.1** Create `src/_data/site.json`
   - Populate with all fields from Section 6.4 (name, title, tagline, description, siteUrl,
     ogImage, email, social URLs, experienceStartYear)
   - **Done when:** File exists with all fields; `{{ site.name }}` resolves correctly in a template
 
-- [ ] **2.2** Create `src/content/content.json` (directory data file)
+- [X] **2.2** Create `src/content/content.json` (directory data file)
   - Content: `{ "permalink": false }`
   - This prevents any content markdown file from generating its own standalone page
   - **Done when:** Adding a markdown file to `src/content/` does not create a page in `_site/`
@@ -687,21 +687,21 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 3 — Eleventy Collections
 
-- [ ] **3.1** Configure `experience` collection
+- [X] **3.1** Configure `experience` collection
   - In `.eleventy.js`: `getFilteredByGlob("src/content/experience/*.md")` sorted by
     `data.order` ascending (order 1 = most recent, renders first)
   - **Done when:** `collections.experience` is non-empty after adding any experience markdown file
 
-- [ ] **3.2** Configure `projects` collection
+- [X] **3.2** Configure `projects` collection
   - Same pattern as `experience`, glob: `src/content/projects/*.md`, sort by `data.order` ASC
   - **Done when:** `collections.projects` is accessible and sorted correctly in templates
 
-- [ ] **3.3** Configure `education` and `certifications` collections
+- [X] **3.3** Configure `education` and `certifications` collections
   - `education`: glob `src/content/education/*.md`
   - `certifications`: glob `src/content/certifications/*.md`, sorted by `data.date` DESC
   - **Done when:** Both collections accessible in templates
 
-- [ ] **3.4** Configure singleton collections (`about`, `skills`, `contact`)
+- [X] **3.4** Configure singleton collections (`about`, `skills`, `contact`)
   - `about`: glob `src/content/about.md`
   - `skills`: glob `src/content/skills.md`
   - `contact`: glob `src/content/contact.md`
@@ -711,26 +711,26 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 4 — Base Layout & Design Tokens
 
-- [ ] **4.1** Define CSS design tokens in `src/css/tokens.css`
+- [X] **4.1** Define CSS design tokens in `src/css/tokens.css`
   - Define all CSS custom properties from Section 5.1 under `:root`
   - **Done when:** File exists with all light-mode tokens defined
 
-- [ ] **4.2** Create dark mode token overrides in `src/css/dark-mode.css`
+- [X] **4.2** Create dark mode token overrides in `src/css/dark-mode.css`
   - Define `[data-theme="dark"] { ... }` with all overridden dark values from Section 5.1
   - **Done when:** Adding `data-theme="dark"` to `<html>` visibly changes background and text colours
 
-- [ ] **4.3** Create CSS reset in `src/css/reset.css`
+- [X] **4.3** Create CSS reset in `src/css/reset.css`
   - `box-sizing: border-box` on `*`; remove default margin/padding on body, headings, lists
   - **Done when:** Browser default styles are neutralised
 
-- [ ] **4.4** Create base typography styles in `src/css/base.css`
+- [X] **4.4** Create base typography styles in `src/css/base.css`
   - `body`: `font-family: var(--font-sans)`, `background: var(--color-bg)`, `color: var(--color-text)`, `line-height: 1.7`
   - Heading sizes h1–h3 per typography scale in Section 5.3
   - Links: `color: var(--color-primary)`, hover: `--color-primary-hover`
   - Focus visible: `outline: 2px solid var(--color-primary); outline-offset: 2px`
   - **Done when:** A page with headings and body text renders with correct hierarchy and colours
 
-- [ ] **4.5** Create responsive container in `src/layout.css`
+- [X] **4.5** Create responsive container in `src/layout.css`
   - `.container`: `max-width: 1100px; margin: 0 auto; padding: 0 1.5rem`
   - Responsive padding: `@media (min-width: 768px) { padding: 0 2rem }`
   - Section spacing: `.section { padding: 5rem 0 }` with responsive adjustment
