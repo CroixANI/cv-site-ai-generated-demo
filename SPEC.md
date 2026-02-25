@@ -1019,7 +1019,7 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 15 — Footer
 
-- [ ] **15.1** Create `src/_includes/components/footer.njk` and `footer.css`
+- [X] **15.1** Create `src/_includes/components/footer.njk` and `footer.css`
   - HTML: `<footer><p>© {% year %} {{ site.name }}</p></footer>`
   - CSS: centred text, `--color-text-muted`, `--color-surface` background, `border-top: 1px solid --color-border`, padding `2rem`
   - **Done when:** Footer renders at bottom of page with correct year in both themes
