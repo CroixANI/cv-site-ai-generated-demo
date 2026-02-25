@@ -74,7 +74,7 @@
       {# Loop education collection (only BSUIR in v1) #}
       {% for edu in collections.education | sort(false, false, 'data.order') %}
 
-        <div class="edu-degree__entry">
+        <div class="edu-degree__entry" data-animate>
 
           {# Institution title — shortName · full institution name
              Design: eduAEduTitle — Inter 18px bold, lineHeight 1.3.
@@ -117,7 +117,7 @@
              Design: certN — vertical flex, gap 4px.
              Border-bottom separates entries visually (SPEC).
              ------------------------------------------------------- #}
-          <div class="edu-cert" role="listitem">
+          <div class="edu-cert" role="listitem" data-animate data-animate-delay="{{ 5 if loop.index > 5 else loop.index }}">
 
             {# Cert name — Inter 16px 600, #0F172A
                Design: certNTitle — fontSize 16, fontWeight 600. #}

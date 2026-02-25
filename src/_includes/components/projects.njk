@@ -77,7 +77,8 @@
          Design: cardN — cornerRadius 8, gap 16, padding [28,32].
          ============================================================ #}
       <article class="project-card {{ cardMod }}"
-               aria-label="{{ project.data.title }}">
+               aria-label="{{ project.data.title }}"
+               data-animate data-animate-delay="{{ loop.index % 3 or 3 }}">
 
         {# --------------------------------------------------------
            DATE RANGE
