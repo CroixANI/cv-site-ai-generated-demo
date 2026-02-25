@@ -81,27 +81,11 @@
 }
 
 /* ============================================================
-   5. SOCIAL LINK — PRIMARY (Email, Indigo filled)
-   Design: heroASocEmail — fill #4F46E5, white text, padding [12,20].
-   ============================================================ */
-
-.hero__social-link--primary {
-  background:      var(--color-primary); /* Indigo #4F46E5 */
-  color:           #FFFFFF !important;   /* White text on Indigo bg */
-  border:          1px solid var(--color-primary);
-}
-
-.hero__social-link--primary:hover {
-  background:      var(--color-primary-hover); /* Indigo-700 #4338CA */
-  border-color:    var(--color-primary-hover);
-  text-decoration: none;
-  color:           #FFFFFF !important;
-}
-
-/* ============================================================
-   6. SOCIAL LINK — ALL (shared base styles)
+   5. SOCIAL LINK — ALL (shared base styles)
    Design: cornerRadius 4px (--radius-sm), padding [12,20], Inter 14px.
    Secondary links have transparent bg and muted text.
+   NOTE: Base styles must come BEFORE the --primary modifier so that
+   the modifier's later position in the file wins at equal specificity.
    ============================================================ */
 
 .hero__social-link {
@@ -126,6 +110,27 @@
   background:      var(--color-surface);
   color:           var(--color-text);
   border-color:    var(--color-border-mid);
+  text-decoration: none;
+}
+
+/* ============================================================
+   6. SOCIAL LINK — PRIMARY (Email, Indigo filled)
+   Design: heroASocEmail — fill #4F46E5, white text, padding [12,20].
+   Placed AFTER the base .hero__social-link rule so that at equal
+   specificity (0,1,0) this block wins for background, border, and color.
+   Both selectors apply to the email <a> element; later position = wins.
+   ============================================================ */
+
+.hero__social-link--primary {
+  background:  var(--color-primary); /* Indigo #4F46E5 — fills the button   */
+  color:       #FFFFFF;              /* White text and SVG stroke icon       */
+  border:      1px solid var(--color-primary);
+}
+
+.hero__social-link--primary:hover {
+  background:      var(--color-primary-hover); /* Indigo-700 #4338CA */
+  border-color:    var(--color-primary-hover);
+  color:           #FFFFFF;
   text-decoration: none;
 }
 
