@@ -1,0 +1,78 @@
+/* animations.css
+   Scroll-reveal fade-up animation for [data-animate] elements.
+   Works in concert with src/js/animations.js, which adds the `is-visible`
+   class via IntersectionObserver when an element enters the viewport.
+
+   Strategy:
+     • The entire animated state is wrapped in a
+       @media (prefers-reduced-motion: no-preference) block.
+       Inside that block:
+         - [data-animate]   → hidden + shifted down (initial state)
+         - [data-animate].is-visible → fade and slide up (final state)
+     • Outside the guard (i.e. when the user prefers reduced motion),
+       [data-animate] elements are always fully visible — no opacity or
+       transform side-effects, even briefly. This ensures the page is
+       never blank for users who opt out of motion.
+
+   Transition values (from SPEC.md §17.2):
+     opacity:   0 → 1   over 0.5s ease
+     transform: translateY(24px) → none  over 0.5s ease
+
+   Stagger (optional enhancement):
+     Elements with data-animate-delay="[n]" get an added transition-delay,
+     allowing cards in a row to fan in sequentially. Delays defined here;
+     JS simply adds is-visible to each element individually.
+*/
+
+/* ============================================================
+   MOTION: fade-up animation
+   Only active when the user has NOT requested reduced motion.
+   ============================================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ── Initial (hidden) state ──────────────────────────────── */
+  /* Applied before is-visible; element starts invisible & offset. */
+  [data-animate] {
+    opacity:    0;
+    transform:  translateY(24px);
+
+    /* Transition fires on the way TO is-visible (entering) only.
+       Using will-change here would waste GPU memory on desktop, so
+       we omit it — the transition duration is short enough. */
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  /* ── Visible (revealed) state ────────────────────────────── */
+  /* Added by IntersectionObserver in animations.js              */
+  [data-animate].is-visible {
+    opacity:   1;
+    transform: translateY(0);
+  }
+
+  /* ── Stagger delays ─────────────────────────────────────── */
+  /* Used on sibling elements (e.g. project cards, cert rows)    */
+  /* JS still adds is-visible to each individually; the delay    */
+  /* is pure CSS so no JS timing logic is needed.                */
+  [data-animate][data-animate-delay="1"] { transition-delay: 0.08s; }
+  [data-animate][data-animate-delay="2"] { transition-delay: 0.16s; }
+  [data-animate][data-animate-delay="3"] { transition-delay: 0.24s; }
+  [data-animate][data-animate-delay="4"] { transition-delay: 0.32s; }
+  [data-animate][data-animate-delay="5"] { transition-delay: 0.40s; }
+
+}
+
+/* ============================================================
+   NO-MOTION: always show content immediately
+   Covers: prefers-reduced-motion: reduce  AND
+           browsers/environments where the media query is absent.
+   This rule lives outside the motion guard so it always applies,
+   acting as the default / reset baseline.
+   ============================================================ */
+
+[data-animate] {
+  /* Ensure content is visible if the motion guard doesn't apply.
+     When the guard IS active, these are overridden by the rules above. */
+  opacity:   1;
+  transform: none;
+}
