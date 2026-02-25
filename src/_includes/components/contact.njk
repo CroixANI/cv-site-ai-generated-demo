@@ -1,0 +1,145 @@
+{#
+  contact.njk
+  Contact section — Variant A — Code Native.
+
+  Design source: cv-designs/Designs.pen → "Contact" frame (NS9ys)
+    Bg:      #0F172A (dark navy) — always dark, both themes
+    Padding: 80/120px (via .section--contact + .section in layout.css)
+    Gap:     40px between elements (via .section--contact in layout.css)
+
+  Structure:
+    1. Section header row — "06" · Indigo line · "Contact" label
+    2. Headline h2         — "Let's build something / great together" (48px)
+    3. Subtitle            — availability note (JetBrains Mono 16px, muted)
+    4. Contact links row   — Email (Indigo filled) + LinkedIn + Twitter + GitHub
+
+  Dark-section context:
+    .section--dark (base.css) overrides text colours for dark bg.
+    .section--contact (layout.css) sets 48px h2, mono subtitle, links row.
+    .contact-link (contact.css) uses higher specificity (.section--contact
+    .contact-link) to safely override base.css .section--dark a colour.
+
+  Design measurements:
+    Email link:    fill #4F46E5, white text, Inter 14px 600, pad [14,24], r4
+    Social links:  transparent bg, #94A3B8 text, Inter 14px 400, pad [14,24]
+    Links gap:     16px (contactALinks gap)
+
+  Data source: (collections.contact | first).data → contact.md
+#}
+
+{% set contact = (collections.contact | first).data %}
+
+<section id="contact"
+         class="section section--contact section--dark"
+         aria-label="Get in touch">
+
+  {# ============================================================
+     1. SECTION HEADER ROW
+     Design: contactAHdr (tfkc1) — gap 12px.
+     "06" JetBrains Mono 12px 600 Indigo · line · "Contact" label.
+     aria-hidden — decorative on dark bg, screen reader skips it.
+     ============================================================ #}
+  <div class="section-header" aria-hidden="true">
+    <span class="section-number">06</span>
+    <span class="section-line"></span>
+    <span class="section-label">Contact</span>
+  </div>
+
+  {# ============================================================
+     2. HEADLINE (h2)
+     Design: contactATitle (1SmEw) — Inter 48px bold, fill #F8FAFC,
+     lineHeight 1.15. layout.css .section--contact h2 sets these.
+     Two lines: "Let's build something" / "great together".
+     ============================================================ #}
+  <h2>Let&rsquo;s build something<br>great together</h2>
+
+  {# ============================================================
+     3. SUBTITLE
+     Design: contactASub (WGquJ) — JetBrains Mono 16px, #64748B muted.
+     layout.css .section--contact .contact-subtitle handles font/size.
+     Hardcoded — not stored in contact.md (it's editorial, not data).
+     ============================================================ #}
+  <p class="contact-subtitle">
+    Available for Principal / Staff Engineer roles &middot; Open to remote or Minsk-based positions
+  </p>
+
+  {# ============================================================
+     4. CONTACT LINKS ROW
+     Design: contactALinks (7T36N) — flex row, gap 16px.
+     layout.css .contact-links handles the flex row layout.
+
+     Email   — primary: Indigo filled, white bold text, mailto: href
+     LinkedIn — secondary: transparent, muted text, opens in new tab
+     Twitter  — secondary: transparent, muted text, opens in new tab
+     GitHub   — secondary: transparent, muted text, opens in new tab
+
+     All secondary links: target="_blank" rel="noopener noreferrer"
+     SVG icons: 16×16, currentColor fill so they match the link text.
+     ============================================================ #}
+  <div class="contact-links">
+
+    {# ------ Email — primary (Indigo filled) ------ #}
+    <a class="contact-link contact-link--primary"
+       href="mailto:{{ contact.email }}"
+       aria-label="Send email to {{ contact.email }}">
+      {# Envelope icon — currentColor inherits white from primary link #}
+      <svg class="contact-link__icon" xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+           aria-hidden="true" focusable="false">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+      </svg>
+      {{ contact.email }}
+    </a>
+
+    {# ------ LinkedIn ------ #}
+    <a class="contact-link"
+       href="{{ contact.linkedin }}"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Visit LinkedIn profile (opens in new tab)">
+      {# LinkedIn icon #}
+      <svg class="contact-link__icon" xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 0 24 24" fill="currentColor"
+           aria-hidden="true" focusable="false">
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+        <rect x="2" y="9" width="4" height="12"/>
+        <circle cx="4" cy="4" r="2"/>
+      </svg>
+      LinkedIn
+    </a>
+
+    {# ------ Twitter / X ------ #}
+    <a class="contact-link"
+       href="{{ contact.twitter }}"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Visit Twitter / X profile (opens in new tab)">
+      {# X (Twitter) icon #}
+      <svg class="contact-link__icon" xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 0 24 24" fill="currentColor"
+           aria-hidden="true" focusable="false">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+      </svg>
+      Twitter / X
+    </a>
+
+    {# ------ GitHub ------ #}
+    <a class="contact-link"
+       href="{{ contact.github }}"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Visit GitHub profile (opens in new tab)">
+      {# GitHub icon #}
+      <svg class="contact-link__icon" xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 0 24 24" fill="currentColor"
+           aria-hidden="true" focusable="false">
+        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+      </svg>
+      GitHub
+    </a>
+
+  </div>{# /.contact-links #}
+
+</section>

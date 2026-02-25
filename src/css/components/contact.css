@@ -1,0 +1,133 @@
+/* contact.css
+   Styles for the Contact section component (contact.njk).
+
+   Design source: cv-designs/Designs.pen → "Contact" frame (NS9ys)
+   Section bg (#0F172A dark), padding (80/120), gap (40px) and h2/subtitle
+   rules are already in layout.css (.section--contact). This file handles
+   ONLY the contact link buttons.
+
+   Context:
+     The contact section is always dark (#0F172A) in both light and dark mode.
+     base.css .section--dark a has specificity (0,1,1). All contact link
+     rules here use .section--contact .contact-link — specificity (0,2,0) —
+     to safely override the dark-section text-colour cascade.
+
+   Design measurements (contactALinks / contactEmail / contactLI):
+     Email (primary):  fill #4F46E5, white text, Inter 14px 600, pad [14,24], r4
+     Secondary links:  transparent, #94A3B8 text, Inter 14px 400, pad [14,24]
+     Links gap:        16px (handled in layout.css .contact-links)
+
+   Sections:
+     1. Contact link — base (shared)
+     2. Contact link — primary (Email, Indigo filled)
+     3. Contact link icon
+     4. Hover states
+     5. Dark mode — already always dark; no overrides needed
+     6. Responsive
+*/
+
+/* ============================================================
+   1. CONTACT LINK — BASE (shared styles)
+   All four links share the same base geometry.
+   Secondary colour: #94A3B8 (Slate-400) — readable on #0F172A dark bg
+   (~4.4:1 contrast). Border uses rgba white at low opacity so it works
+   on both the dark contact bg and the even-darker dark-mode bg.
+
+   Specificity (0,2,0) — beats base.css .section--dark a (0,1,1).
+   ============================================================ */
+
+.section--contact .contact-link {
+  display:         inline-flex;
+  align-items:     center;
+  gap:             8px;                  /* Icon ↔ label spacing              */
+  padding:         14px 24px;           /* design: contactLI/X/GH padding [14,24] */
+  border-radius:   var(--radius-sm);    /* 4px — matches contactN cornerRadius 4  */
+  font-family:     var(--font-sans);
+  font-size:       0.875rem;            /* 14px — matches contactNTxt fontSize   */
+  font-weight:     400;
+  color:           #94A3B8;             /* Slate-400 — design contactNTxt fill   */
+  text-decoration: none;
+  background:      transparent;
+  border:          1px solid rgba(248, 250, 252, 0.18); /* Subtle white border on dark bg */
+  transition:      background-color 0.15s ease,
+                   color            0.15s ease,
+                   border-color     0.15s ease;
+  white-space:     nowrap;
+}
+
+/* ============================================================
+   2. CONTACT LINK — PRIMARY (Email, Indigo filled)
+   Design: contactEmail (3LVJm) — fill #4F46E5, white text 600, pad [14,24].
+   Indigo button stands out as the main call-to-action on the dark bg.
+   ============================================================ */
+
+.section--contact .contact-link--primary {
+  background:   var(--color-primary); /* #4F46E5 Indigo — contactEmail fill  */
+  color:        #FFFFFF;              /* White text on Indigo bg             */
+  font-weight:  600;                  /* Bold — contactEmailTxt fontWeight 600 */
+  border-color: transparent;          /* No border needed — bg provides shape */
+}
+
+/* ============================================================
+   3. CONTACT LINK ICON
+   16×16 SVG. Uses currentColor so it automatically matches
+   the surrounding link text colour (white on primary, Slate-400 on secondary).
+   ============================================================ */
+
+.contact-link__icon {
+  width:       16px;
+  height:      16px;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   4. HOVER STATES
+   Secondary links: brighten text to near-white, intensify border.
+   Primary (Email): darken Indigo to Indigo-700 on hover.
+   ============================================================ */
+
+.section--contact .contact-link:hover {
+  color:        #F1F5F9;                        /* Near-white — readable on dark bg */
+  border-color: rgba(248, 250, 252, 0.35);      /* Brighter border on hover         */
+  background:   rgba(248, 250, 252, 0.06);      /* Very subtle light bg tint        */
+  text-decoration: none;                        /* No underline on button links      */
+}
+
+.section--contact .contact-link--primary:hover {
+  background:   var(--color-primary-hover);     /* Indigo-700 #4338CA               */
+  color:        #FFFFFF;
+  border-color: transparent;
+}
+
+/* ============================================================
+   5. DARK MODE
+   The contact section uses --color-dark-section which is ALWAYS dark
+   (#0F172A light / #080F1E dark). No additional dark-mode overrides
+   are needed — the rgba border and Indigo bg remain correct on either.
+   ============================================================ */
+
+/* No rules needed — rgba white border auto-adapts, Indigo bg unchanged. */
+
+/* ============================================================
+   6. RESPONSIVE
+   layout.css already handles contact-links flex-direction stacking.
+   This file adds font/padding tweaks at smaller viewports.
+   ============================================================ */
+
+/* Tablet (≤1024px): tighten padding slightly */
+@media (max-width: 1024px) {
+  .section--contact .contact-link {
+    padding: 12px 20px;
+  }
+}
+
+/* Mobile (≤768px): layout.css stacks links vertically.
+   Make links full-width for easier tapping. */
+@media (max-width: 768px) {
+  .section--contact .contact-link {
+    padding:         12px 20px;
+    justify-content: center;        /* Centre icon+text in full-width link   */
+    width:           100%;          /* Full-width tap target on mobile       */
+    box-sizing:      border-box;
+  }
+}
