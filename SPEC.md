@@ -904,13 +904,13 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 9 — About Section
 
-- [ ] **9.1** Create `src/_includes/components/about.njk`
+- [X] **9.1** Create `src/_includes/components/about.njk`
   - `<section id="about" aria-label="About Me">`
   - Render `collections.about | first` — output its `.content` (rendered markdown body)
   - Insert `{% yearsOfExperience %}` dynamically at the right place in the bio output
   - **Done when:** Bio text renders with correct dynamic year count
 
-- [ ] **9.2** Create `src/css/components/about.css`
+- [X] **9.2** Create `src/css/components/about.css`
   - Max-width `700px`, centred. Standard section padding.
   - **Done when:** About section is readable and visually consistent with overall layout
 
