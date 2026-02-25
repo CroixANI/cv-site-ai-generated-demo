@@ -6,20 +6,90 @@ layout: "layouts/base.njk"
   NOTE: frontmatter MUST be the very first thing in the file — Nunjucks
   comments placed before --- prevent Eleventy from parsing frontmatter.
 
-  Updated in task 4.7 to use base.njk layout so the full HTML shell
-  (charset, viewport, CSS link, title, skip link, nav, footer) is verified.
+  Assembled in task 16.1. Replaces the placeholder content from task 4.7.
 
-  This file will be fully replaced in task 16.1 with all section components
-  (hero → about → skills → experience → projects → education → contact).
+  Section order (matches nav links and design):
+    1. Hero          — full-width, two-column (prose + photo)
+    2. About         — single column, stats row
+    3. Skills +      — two-column split panel:
+       Experience       left: 480px Skills · right: fill Experience
+    4. Projects      — single column, 3-col card grid
+    5. Education     — single column, degree + certifications
+    6. Contact       — dark section, headline + links
+
+  Each component file manages its own <section> element, classes, IDs,
+  and aria-label. This file only:
+    a. Declares the layout
+    b. Includes each component in the correct order
+    c. Provides the Skills+Experience two-column wrapper div
+
+  The Skills+Experience wrapper:
+    .section               — provides width:100% and the border-top divider
+    .section--skills-experience — sets flex-row, padding:0 (panels own padding),
+                                  border-right between panels. Defined in layout.css.
+    The individual <section> children (skills-panel / experience-panel) carry
+    their own padding, background, and dimensions — they are direct flex children
+    of this wrapper.
+
+  Animations (task 17.x):
+    [data-animate] attributes will be added to sections in task 17.3.
+    No animation attributes added here to keep task 16.1 atomic.
 #}
 
-{# Temporary placeholder content — replaced in task 16.1 #}
-<section class="section" style="min-height: 60vh; display: flex; align-items: center;">
-  <div>
-    <h1>{{ site.name }}</h1>
-    <p>{{ site.title }} — CV site under construction.</p>
-    <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--color-text-light);">
-      Built with Eleventy {{ eleventy.version }} · base.njk layout active ✓
-    </p>
-  </div>
-</section>
+{# ==================================================================
+   1. HERO
+   src/_includes/components/hero.njk
+   Renders: <section id="hero" class="section section--hero">
+   Full-width two-column: prose left (flex:1) + profile photo right (440×520).
+   ================================================================== #}
+{% include "components/hero.njk" %}
+
+{# ==================================================================
+   2. ABOUT
+   src/_includes/components/about.njk
+   Renders: <section id="about" class="section section--about">
+   Single column: section-header · 40px h2 · bio · 3 stat boxes.
+   ================================================================== #}
+{% include "components/about.njk" %}
+
+{# ==================================================================
+   3. SKILLS + EXPERIENCE — two-column split
+   Skills and Experience share a single horizontal row:
+     Left  panel: <section id="skills"     class="skills-panel">     — 480px fixed
+     Right panel: <section id="experience" class="experience-panel"> — fill remaining
+
+   The .section class provides the border-top divider (same as other sections).
+   The .section--skills-experience class sets flex-row and padding:0 on the wrapper
+   (each panel carries its own asymmetric padding from the design).
+
+   On tablet (≤1024px) layout.css switches this to flex-column so the
+   skills panel stacks above the experience panel.
+   ================================================================== #}
+<div class="section section--skills-experience">
+  {% include "components/skills.njk" %}
+  {% include "components/experience.njk" %}
+</div>
+
+{# ==================================================================
+   4. PROJECTS
+   src/_includes/components/projects.njk
+   Renders: <section id="projects" class="section section--projects">
+   Single column: section-header · h2 · 3-col responsive card grid.
+   ================================================================== #}
+{% include "components/projects.njk" %}
+
+{# ==================================================================
+   5. EDUCATION
+   src/_includes/components/education.njk
+   Renders: <section id="education" class="section section--education">
+   Single column: section-header · h2 · degree sub-section · certs sub-section.
+   ================================================================== #}
+{% include "components/education.njk" %}
+
+{# ==================================================================
+   6. CONTACT
+   src/_includes/components/contact.njk
+   Renders: <section id="contact" class="section section--contact section--dark">
+   Dark section: section-header · 48px headline · subtitle · 4 links.
+   ================================================================== #}
+{% include "components/contact.njk" %}
