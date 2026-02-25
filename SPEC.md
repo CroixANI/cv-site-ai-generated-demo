@@ -787,7 +787,7 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 6 — Navigation Component
 
-- [ ] **6.1** Create `src/_includes/components/nav.njk`
+- [X] **6.1** Create `src/_includes/components/nav.njk`
   - Semantic `<nav aria-label="Main navigation">`
   - Left: `<a href="#hero" class="nav-logo">Aleksandr N.</a>`
   - Desktop links: `<ul>` with `<li><a href="#about">About</a></li>` × 6 sections
