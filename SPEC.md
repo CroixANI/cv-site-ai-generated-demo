@@ -809,19 +809,19 @@ in order. All tasks are assigned to the **Developer** role.
   - CSS in `base.css`: visually hidden by default; visible on `:focus` (position absolute, top/left, background `--color-primary`, white text)
   - **Done when:** Pressing Tab on page load shows the skip link; activating it moves focus to `<main id="main-content">`
 
-- [ ] **6.4** Implement mobile hamburger menu
+- [X] **6.4** Implement mobile hamburger menu
   - Create `src/js/nav.js`
   - Toggle `aria-expanded` on the hamburger button
   - Toggle `.nav-open` class on `<nav>` to show/close the mobile menu
   - Close menu when a nav link is clicked (smooth UX)
   - **Done when:** Hamburger opens/closes the mobile menu; closing on link click works; keyboard-accessible
 
-- [ ] **6.5** Implement smooth scroll with nav offset
+- [X] **6.5** Implement smooth scroll with nav offset
   - CSS: `html { scroll-behavior: smooth }` inside `@media (prefers-reduced-motion: no-preference)`
   - All `<section>` elements have `scroll-margin-top: var(--nav-height)` so content isn't hidden under the sticky nav
   - **Done when:** Clicking any nav link scrolls smoothly to the correct section with no content hidden under the nav
 
-- [ ] **6.6** Implement active section highlighting on scroll
+- [X] **6.6** Implement active section highlighting on scroll
   - In `src/js/nav.js`: IntersectionObserver watching all `<section[id]>` elements
   - When a section enters the viewport (threshold ~40%), add `.active` class and `aria-current="true"` to the corresponding nav link; remove from others
   - **Done when:** Active nav link visually highlights as the user scrolls through sections
