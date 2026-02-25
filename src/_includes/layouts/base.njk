@@ -34,24 +34,31 @@
 <head>
 
   {# ============================================================
-     THEME INITIALISATION — inline script (task 5.2)
-     Must appear BEFORE the CSS link to prevent a flash of the
-     wrong theme (FOUC) on dark-mode-preferred systems.
-     The script reads localStorage and prefers-color-scheme, then
-     sets data-theme on <html> synchronously, before paint.
-     Uncomment and replace this comment once theme.js is created.
+     THEME INITIALISATION — inline synchronous script (task 5.2)
+     Position: FIRST in <head>, before ALL stylesheets and fonts.
+     Runs synchronously so data-theme is set on <html> before the
+     browser makes a single paint — zero flash of wrong theme (FOUC).
+
+     Intentionally kept minimal (no functions, no imports) so parse
+     time is negligible. Full toggle logic lives in /js/theme.js
+     (loaded deferred at the bottom of <body>).
+
+     Logic mirrors getPreferredTheme() in theme.js:
+       1. Stored manual choice in localStorage → use it
+       2. OS prefers-color-scheme: dark → use 'dark'
+       3. Default → 'light'
      ============================================================ #}
-  {# <script>
+  <script>
     (function () {
       var stored = localStorage.getItem('theme');
-      var preferred = stored
+      var preferred = (stored === 'light' || stored === 'dark')
         ? stored
         : window.matchMedia('(prefers-color-scheme: dark)').matches
           ? 'dark'
           : 'light';
       document.documentElement.setAttribute('data-theme', preferred);
-    })();
-  </script> #}
+    }());
+  </script>
 
   {# ============================================================
      CHARACTER SET & VIEWPORT
@@ -158,9 +165,9 @@
        animations.js — task 17.1 (IntersectionObserver scroll animations)
      Uncomment each line as the corresponding file is created.
      ============================================================ #}
-  {# <script src="/js/theme.js" defer></script> #}
-  {# <script src="/js/nav.js" defer></script> #}
-  {# <script src="/js/animations.js" defer></script> #}
+  <script src="/js/theme.js" defer></script>
+  {# <script src="/js/nav.js" defer></script>       — task 6.4 #}
+  {# <script src="/js/animations.js" defer></script> — task 17.1 #}
 
 </body>
 </html>
