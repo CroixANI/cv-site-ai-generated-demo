@@ -759,7 +759,7 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 5 — Dark Mode
 
-- [ ] **5.1** Create dark mode JavaScript `src/js/theme.js`
+- [X] **5.1** Create dark mode JavaScript `src/js/theme.js`
   - On script load (inline in `<head>` to prevent FOUC):
     1. Read `localStorage.getItem('theme')`
     2. If not set, read `prefers-color-scheme` media query
