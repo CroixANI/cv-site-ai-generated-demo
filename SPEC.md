@@ -961,14 +961,14 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 12 — Projects Section
 
-- [ ] **12.1** Create `src/_includes/components/projects.njk`
+- [X] **12.1** Create `src/_includes/components/projects.njk`
   - `<section id="projects" aria-label="Projects">`
   - Loop `collections.projects`
   - Per card `<article class="project-card">`: `<h3>` title, date range (muted), rendered `content` body,
     tech tags loop: `{% for tech in project.data.technologies %}<span class="tech-tag">{{ tech }}</span>{% endfor %}`
   - **Done when:** All 5 project cards render with correct title, description, date range, and tech tags
 
-- [ ] **12.2** Create `src/css/components/projects.css`
+- [X] **12.2** Create `src/css/components/projects.css`
   - Container: `display: grid; gap: 1.5rem`
   - Mobile: `grid-template-columns: 1fr`
   - Tablet: `grid-template-columns: repeat(2, 1fr)`
@@ -977,7 +977,7 @@ in order. All tasks are assigned to the **Developer** role.
   - `.tech-tag`: small pill, `background: var(--color-accent)`, `font-size: 0.75rem`
   - **Done when:** Cards render in correct grid at all breakpoints; looks clean in both themes
 
-- [ ] **12.3** Add project card hover effects in `projects.css`
+- [X] **12.3** Add project card hover effects in `projects.css`
   - Card hover: `box-shadow: var(--shadow-md); transform: translateY(-2px)`
   - Wrap transform in `@media (prefers-reduced-motion: no-preference)`
   - Smooth transition: `transition: transform 0.2s ease, box-shadow 0.2s ease`
