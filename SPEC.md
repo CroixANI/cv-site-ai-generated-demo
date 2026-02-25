@@ -1003,14 +1003,14 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 14 — Contact Section
 
-- [ ] **14.1** Create `src/_includes/components/contact.njk`
+- [X] **14.1** Create `src/_includes/components/contact.njk`
   - `<section id="contact" aria-label="Contact">`
   - Read `(collections.contact | first).data`
   - Three link items: Email (`mailto:`), LinkedIn, Twitter/X — each with inline SVG icon + text label
   - All external links: `target="_blank" rel="noopener noreferrer"`
   - **Done when:** All 3 contact links render; email opens mail client; social links open in new tab
 
-- [ ] **14.2** Create `src/css/components/contact.css`
+- [X] **14.2** Create `src/css/components/contact.css`
   - Centred layout. Contact items: flex row, gap, icon + text.
   - Link colour: `--color-text` default, `--color-primary` hover; underline on hover
   - **Done when:** Section is visually prominent and welcoming; links clearly clickable
