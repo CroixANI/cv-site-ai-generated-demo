@@ -1,0 +1,380 @@
+/* nav.css
+   Styles for the sticky navigation bar component (nav.njk).
+
+   Design source: cv-designs/Designs.pen → "Nav" frame (L8IGt)
+     Height:     64px (--nav-height)
+     Padding:    0 120px (--section-padding-x)
+     Background: #FFFFFF light / #1E293B dark
+     Brand logo: 32×32 Indigo square, radius 4px, JetBrains Mono bold
+     Links:      Inter 13px, gap 24px, muted → primary on hover/active
+     Toggle:     JetBrains Mono 12px pill, bg #F8FAFC, radius 6px, padding 6/14px
+     Divider:    1px #E2E8F0 bottom border (navADivider in design)
+
+   Sections:
+     1.  Site header wrapper          — sticky positioning, z-index, bg
+     2.  Nav inner row                — flex, space-between, height
+     3.  Brand                        — monogram + name link
+     4.  Monogram square              — 32×32 Indigo, "AN" text
+     5.  Nav links (desktop)          — flex row, gap, link styles, active state
+     6.  Nav controls wrapper         — holds toggle + hamburger
+     7.  Theme toggle button          — pill shape, dark/light label swap
+     8.  Hamburger button             — three bars, mobile only
+     9.  Mobile menu panel            — dropdown, hidden by default
+    10.  Mobile menu links            — full-width stacked links
+    11.  Active section highlighting  — .active class added by nav.js (task 6.6)
+    12.  Dark mode overrides
+    13.  Responsive — tablet / mobile
+*/
+
+/* ============================================================
+   1. SITE HEADER WRAPPER
+   Sticky at top; sits above all page content (z-index 100).
+   backdrop-filter gives a frosted-glass effect when scrolled
+   over content — both bg and blur needed for full effect.
+   ============================================================ */
+
+.site-header {
+  position:   sticky;
+  top:        0;
+  z-index:    100;
+  background: var(--color-bg);
+  /* Subtle frosted-glass effect on scroll — progressively enhanced */
+  backdrop-filter:         blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  /* Bottom divider — matches navADivider 1px #E2E8F0 in design */
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* ============================================================
+   2. NAV INNER ROW
+   Flex row, full nav height, items centred vertically.
+   Padding matches design: 0 vertical, 120px horizontal.
+   ============================================================ */
+
+.nav {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  height:          var(--nav-height); /* 64px */
+  padding:         0 var(--section-padding-x); /* 0 120px */
+}
+
+/* ============================================================
+   3. BRAND — monogram + name
+   Flex row, gap 10px (matches design navABrand gap).
+   No underline; inherits cursor pointer from reset.css.
+   ============================================================ */
+
+.nav__brand {
+  display:     flex;
+  align-items: center;
+  gap:         10px; /* navABrand gap: 10px */
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   4. MONOGRAM SQUARE
+   32×32 Indigo (#4F46E5) square with "AN" in JetBrains Mono bold.
+   Design: navALogo (h4jLc) — cornerRadius 4px (--radius-sm).
+   ============================================================ */
+
+.nav__monogram {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  width:           32px;
+  height:          32px;
+  background:      var(--color-primary); /* Indigo #4F46E5 */
+  color:           #FFFFFF;
+  font-family:     var(--font-mono);
+  font-size:       0.75rem;   /* 12px — matches navALogoTxt fontSize */
+  font-weight:     700;       /* bold — matches navALogoTxt fontWeight */
+  border-radius:   var(--radius-sm); /* 4px */
+  flex-shrink:     0;
+  line-height:     1;
+  letter-spacing:  0.02em;
+}
+
+/* Full name — JetBrains Mono 13px weight 500, text colour */
+.nav__name {
+  font-family: var(--font-mono);
+  font-size:   0.8125rem;   /* 13px — matches navAName fontSize */
+  font-weight: 500;
+  color:       var(--color-text);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   5. DESKTOP NAV LINKS
+   Flex row, gap 24px (navARight gap), Inter 13px, muted colour.
+   On hover and when .active: Indigo primary colour, weight 500.
+   ============================================================ */
+
+.nav__links {
+  display:     flex;
+  align-items: center;
+  gap:         24px; /* navARight gap: 24px */
+  list-style:  none;
+  margin:      0;
+  padding:     0;
+}
+
+.nav__link {
+  font-family:     var(--font-sans);
+  font-size:       0.8125rem;  /* 13px — matches design navAL* fontSize */
+  font-weight:     400;
+  color:           var(--color-text-muted); /* #64748B — muted default */
+  text-decoration: none;
+  transition:      color 0.15s ease;
+  white-space:     nowrap;
+}
+
+.nav__link:hover {
+  color: var(--color-primary); /* Indigo on hover */
+}
+
+/* ============================================================
+   6. NAV CONTROLS WRAPPER
+   Groups theme toggle and hamburger button side-by-side.
+   ============================================================ */
+
+.nav__controls {
+  display:     flex;
+  align-items: center;
+  gap:         12px;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   7. THEME TOGGLE BUTTON
+   Pill shape matching design: navAToggle (rzNWG).
+     bg:      #F8FAFC (--color-surface)
+     padding: 6px 14px
+     radius:  6px (--radius-md)
+     gap:     6px between icon and label
+     font:    JetBrains Mono 12px normal, #64748B muted
+
+   Two inner spans swap visibility based on [data-theme="dark"]
+   on <html> — no JS required for the visual flip.
+   ============================================================ */
+
+.nav__toggle-theme {
+  display:         flex;
+  align-items:     center;
+  gap:             6px; /* navAToggle gap: 6px */
+  padding:         6px 14px; /* navAToggle padding: [6, 14] */
+  background:      var(--color-surface); /* #F8FAFC */
+  border:          1px solid var(--color-border);
+  border-radius:   var(--radius-md); /* 6px */
+  font-family:     var(--font-mono);
+  font-size:       0.75rem; /* 12px — navAToggleTxt fontSize */
+  font-weight:     400;
+  color:           var(--color-text-muted); /* #64748B */
+  cursor:          pointer;
+  white-space:     nowrap;
+  transition:      background 0.15s ease, border-color 0.15s ease,
+                   color 0.15s ease;
+}
+
+.nav__toggle-theme:hover {
+  background:    var(--color-surface-hover);
+  border-color:  var(--color-border-mid);
+  color:         var(--color-text);
+}
+
+/* Light mode: show "Dark" span, hide "Light" span */
+.nav__toggle-light {
+  display: none;
+}
+
+/* Dark mode: hide "Dark" span, show "Light" span */
+[data-theme="dark"] .nav__toggle-dark {
+  display: none;
+}
+
+[data-theme="dark"] .nav__toggle-light {
+  display: inline;
+}
+
+/* ============================================================
+   8. HAMBURGER BUTTON
+   Three horizontal bars. Hidden on desktop (≥1024px).
+   Shown only on mobile — nav.css controls visibility.
+   nav.js (task 6.4) toggles .nav-open on <header> which
+   rotates bars into an ✕ via the transforms below.
+   ============================================================ */
+
+.nav__hamburger {
+  display:        none; /* Hidden on desktop — shown in mobile breakpoint */
+  flex-direction: column;
+  justify-content: center;
+  align-items:    center;
+  gap:            5px;
+  width:          36px;
+  height:         36px;
+  background:     transparent;
+  border:         none;
+  cursor:         pointer;
+  padding:        4px;
+  border-radius:  var(--radius-sm);
+}
+
+.nav__hamburger:hover {
+  background: var(--color-surface-hover);
+}
+
+/* Each bar — 20px wide, 2px tall, Indigo accent */
+.nav__hamburger-bar {
+  display:          block;
+  width:            20px;
+  height:           2px;
+  background:       var(--color-text);
+  border-radius:    1px;
+  transition:       transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* When menu is open: bars animate into an ✕ */
+.nav-open .nav__hamburger-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav-open .nav__hamburger-bar:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.nav-open .nav__hamburger-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ============================================================
+   9. MOBILE MENU PANEL
+   Full-width dropdown below the nav bar.
+   Hidden by default (max-height 0, overflow hidden).
+   .nav-open added by nav.js reveals it via max-height animation.
+   Guarded by prefers-reduced-motion — instant show/hide if needed.
+   ============================================================ */
+
+.nav__mobile-menu {
+  overflow:   hidden;
+  max-height: 0;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+  transition: max-height 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__mobile-menu {
+    transition: none;
+  }
+}
+
+/* Revealed when nav.js adds .nav-open to .site-header */
+.nav-open .nav__mobile-menu {
+  max-height: 400px; /* Tall enough for 6 links + padding */
+}
+
+/* ============================================================
+   10. MOBILE MENU LINKS
+   Full-width stacked list — each link is a large tap target (≥44px).
+   ============================================================ */
+
+.nav__mobile-links {
+  list-style: none;
+  margin:     0;
+  padding:    12px 0;
+}
+
+.nav__mobile-link {
+  display:         block;
+  padding:         12px var(--section-padding-x); /* Match nav horizontal padding */
+  font-family:     var(--font-sans);
+  font-size:       0.9375rem; /* 15px — slightly larger than desktop for tap targets */
+  font-weight:     400;
+  color:           var(--color-text-muted);
+  text-decoration: none;
+  transition:      color 0.15s ease, background 0.15s ease;
+}
+
+.nav__mobile-link:hover,
+.nav__mobile-link:focus-visible {
+  color:      var(--color-primary);
+  background: var(--color-surface);
+}
+
+/* ============================================================
+   11. ACTIVE SECTION HIGHLIGHTING
+   .active class added by IntersectionObserver in nav.js (task 6.6).
+   Matching link becomes Indigo + weight 500 to indicate current section.
+   ============================================================ */
+
+.nav__link.active {
+  color:       var(--color-primary);
+  font-weight: 500;
+}
+
+.nav__mobile-link.active {
+  color:       var(--color-primary);
+  font-weight: 500;
+}
+
+/* ============================================================
+   12. DARK MODE OVERRIDES
+   site-header gets a slightly elevated surface bg in dark mode
+   so it reads as a distinct layer above the dark page bg.
+   ============================================================ */
+
+[data-theme="dark"] .site-header {
+  background: var(--color-surface); /* #1E293B Slate-800 in dark mode */
+}
+
+[data-theme="dark"] .nav__mobile-menu {
+  background: var(--color-surface);
+}
+
+/* ============================================================
+   13. RESPONSIVE — tablet and mobile
+   ============================================================ */
+
+/* Tablet and below (≤1024px): hide desktop links, show hamburger */
+@media (max-width: 1024px) {
+
+  /* Reduce horizontal padding to match section breakpoint */
+  .nav {
+    padding-left:  48px;
+    padding-right: 48px;
+  }
+
+  /* Hide desktop nav link list */
+  .nav__links {
+    display: none;
+  }
+
+  /* Show hamburger button */
+  .nav__hamburger {
+    display: flex;
+  }
+
+  /* Mobile menu links match reduced padding */
+  .nav__mobile-link {
+    padding-left:  48px;
+    padding-right: 48px;
+  }
+}
+
+/* Mobile (≤768px): further reduce padding */
+@media (max-width: 768px) {
+  .nav {
+    padding-left:  20px;
+    padding-right: 20px;
+  }
+
+  .nav__mobile-link {
+    padding-left:  20px;
+    padding-right: 20px;
+  }
+
+  /* Hide full name on small mobile — monogram alone is sufficient */
+  .nav__name {
+    display: none;
+  }
+}
