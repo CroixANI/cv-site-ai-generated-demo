@@ -1028,7 +1028,7 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 16 — Assemble Full Index Page
 
-- [ ] **16.1** Build `src/index.njk` — assemble all sections
+- [X] **16.1** Build `src/index.njk` — assemble all sections
   - Set `layout: "layouts/base.njk"` in frontmatter
   - Include all section components in order: hero → about → skills → experience → projects → education → contact
   - Each section wrapped in `<section id="[anchor]">` with `aria-label`
