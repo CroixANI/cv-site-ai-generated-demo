@@ -918,20 +918,20 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 10 — Skills Section
 
-- [ ] **10.1** Create `src/_includes/components/skills.njk`
+- [X] **10.1** Create `src/_includes/components/skills.njk`
   - `<section id="skills" aria-label="Skills and Technologies">`
   - Loop: `{% for skill in (collections.skills | first).data.skills %}`
   - Each skill: `<span class="skill-tag" style="--weight: {{ skill.weight }}">{{ skill.name }}</span>`
   - **Done when:** All 26 skill tags render
 
-- [ ] **10.2** Create `src/css/components/skills.css`
+- [X] **10.2** Create `src/css/components/skills.css`
   - Container: `display: flex; flex-wrap: wrap; gap: 0.5rem`
   - `.skill-tag`: `background: var(--color-accent); border-radius: var(--radius-full); padding: 0.25em 0.75em`
   - Font-size via CSS `clamp()` based on `--weight`: `font-size: calc(0.7rem + (var(--weight) - 1) * 0.075rem)`
   - Font-weight based on weight level (use CSS custom property math or class variants)
   - **Done when:** Tags visibly vary in size based on weight; layout wraps cleanly on all screen sizes
 
-- [ ] **10.3** Add skill tag hover effects in `skills.css`
+- [X] **10.3** Add skill tag hover effects in `skills.css`
   - Hover: `background: var(--color-surface-hover); transform: scale(1.05)`
   - Wrap transform in `@media (prefers-reduced-motion: no-preference)`
   - Transition: `transition: transform 0.15s ease, background 0.15s ease`
