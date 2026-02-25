@@ -1043,7 +1043,7 @@ in order. All tasks are assigned to the **Developer** role.
   - When element enters viewport (threshold: 0.15), add class `is-visible`
   - **Done when:** Sections gain `is-visible` class as they enter the viewport
 
-- [ ] **17.2** Create `src/css/animations.css`
+- [X] **17.2** Create `src/css/animations.css`
   - Default state for `[data-animate]`: `opacity: 0; transform: translateY(24px)`
   - `.is-visible` state: `opacity: 1; transform: translateY(0); transition: opacity 0.5s ease, transform 0.5s ease`
   - Entire animation rule block wrapped in `@media (prefers-reduced-motion: no-preference)`:
