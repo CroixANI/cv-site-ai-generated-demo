@@ -830,7 +830,7 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 7 — Content Markdown Files
 
-- [ ] **7.1** Create `src/content/about.md`
+- [X] **7.1** Create `src/content/about.md`
   - Frontmatter: `title: "About Me"`
   - Body: professional bio adapted from `original-cv.md` → "About" section
   - Mention 19+ years, .NET expertise, Microsoft ecosystem, team leadership, enterprise content management
@@ -841,7 +841,7 @@ in order. All tasks are assigned to the **Developer** role.
   - (26 skills with weight 1–10)
   - **Done when:** File exists; `collections.skills | first` in a template exposes the `data.skills` array
 
-- [ ] **7.3** Create `src/content/contact.md`
+- [X] **7.3** Create `src/content/contact.md`
   - Frontmatter: `email`, `linkedin`, `twitter`, `github` from site data
   - No body content needed
   - **Done when:** File exists; contact links accessible via `collections.contact | first`
