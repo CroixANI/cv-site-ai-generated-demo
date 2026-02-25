@@ -885,7 +885,7 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 8 — Hero Section
 
-- [ ] **8.1** Create `src/_includes/components/hero.njk`
+- [X] **8.1** Create `src/_includes/components/hero.njk`
   - Profile photo: `<img src="/assets/profile.jpg" alt="Aleksandr Nichiporovich — profile photo">`
   - `<h1>{{ site.name }}</h1>`, title `<p>`, tagline `<p>`
   - Social links row: email (`mailto:{{ site.email }}`), LinkedIn, Twitter, GitHub — each with
