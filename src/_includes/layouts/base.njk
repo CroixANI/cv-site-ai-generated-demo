@@ -88,7 +88,7 @@
      Single <link> loads the full CSS @import chain via styles.css:
        tokens → dark-mode → reset → base → layout → animations → components
      ============================================================ #}
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="{{ '/css/styles.css' | url }}">
 
   {# ============================================================
      TITLE
@@ -165,9 +165,9 @@
        animations.js — task 17.1 (IntersectionObserver scroll animations)
      Uncomment each line as the corresponding file is created.
      ============================================================ #}
-  <script src="/js/theme.js" defer></script>
-  <script src="/js/nav.js" defer></script>
-  {# <script src="/js/animations.js" defer></script> — task 17.1 #}
+  <script src="{{ '/js/theme.js' | url }}" defer></script>
+  <script src="{{ '/js/nav.js' | url }}" defer></script>
+  {# <script src="{{ '/js/animations.js' | url }}" defer></script> — task 17.3 #}
 
 </body>
 </html>
