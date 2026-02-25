@@ -1,0 +1,206 @@
+/* hero.css
+   Styles for the hero section component (hero.njk).
+
+   Design source: cv-designs/Designs.pen → "Hero" frame (x1uxI)
+   Layout structure (two-column flex) lives in layout.css (.section--hero).
+   This file styles the CONTENT elements within those columns.
+
+   Design measurements:
+     Comment:  JetBrains Mono 13px, Indigo #4F46E5
+     Name h1:  Inter 60px bold, lineHeight 1.1, #0F172A (base.css handles desktop)
+     Tagline:  Inter 18px normal, lineHeight 1.65, #64748B
+     Socials:  gap 10px row — Email (filled Indigo) + 3 secondary, padding [12,20], radius 4px
+
+   Sections:
+     1. Code comment line
+     2. Name (h1 override)
+     3. Tagline
+     4. Social links row
+     5. Social link — primary (Email, Indigo filled)
+     6. Social link — secondary (transparent)
+     7. Social icon
+     8. Profile photo
+     9. Dark mode overrides
+    10. Responsive — tablet / mobile
+*/
+
+/* ============================================================
+   1. CODE COMMENT LINE
+   JetBrains Mono 13px, Indigo primary.
+   Design: heroAComment — the "// …" code-comment aesthetic.
+   aria-hidden in HTML — decorative, not read by screen readers.
+   ============================================================ */
+
+.hero__comment {
+  font-family: var(--font-mono);
+  font-size:   0.8125rem;   /* 13px — matches heroAComment fontSize */
+  font-weight: 400;
+  color:       var(--color-primary); /* Indigo #4F46E5 */
+  line-height: 1.4;
+  margin:      0;
+}
+
+/* ============================================================
+   2. NAME (h1)
+   base.css sets h1 to 3.75rem (60px) on desktop — matching the
+   design heroAName fontSize 60, lineHeight 1.1.
+   No override needed at desktop; we add mobile adjustments below.
+   ============================================================ */
+
+.hero__name {
+  /* base.css: font-size 3.75rem desktop, 2.25rem mobile; weight 700; lh 1.1 */
+  /* No additional overrides needed at desktop — values match design exactly. */
+  color: var(--color-text); /* #0F172A — matches heroAName fill */
+}
+
+/* ============================================================
+   3. TAGLINE
+   Inter 18px normal, lineHeight 1.65, muted (#64748B).
+   Design: heroATagline. Override base.css p default (16px, lh 1.7).
+   ============================================================ */
+
+.hero__tagline {
+  font-family: var(--font-sans);
+  font-size:   1.125rem;   /* 18px — matches heroATagline fontSize */
+  font-weight: 400;
+  line-height: 1.65;       /* matches heroATagline lineHeight */
+  color:       var(--color-text-muted); /* #64748B */
+  margin:      0;
+}
+
+/* ============================================================
+   4. SOCIAL LINKS ROW
+   Flex row, gap 10px (heroASocials gap).
+   flex-wrap so links stack cleanly on narrow viewports.
+   ============================================================ */
+
+.hero__socials {
+  display:   flex;
+  flex-wrap: wrap;
+  gap:       10px; /* heroASocials gap: 10px */
+}
+
+/* ============================================================
+   5. SOCIAL LINK — PRIMARY (Email, Indigo filled)
+   Design: heroASocEmail — fill #4F46E5, white text, padding [12,20].
+   ============================================================ */
+
+.hero__social-link--primary {
+  background:      var(--color-primary); /* Indigo #4F46E5 */
+  color:           #FFFFFF !important;   /* White text on Indigo bg */
+  border:          1px solid var(--color-primary);
+}
+
+.hero__social-link--primary:hover {
+  background:      var(--color-primary-hover); /* Indigo-700 #4338CA */
+  border-color:    var(--color-primary-hover);
+  text-decoration: none;
+  color:           #FFFFFF !important;
+}
+
+/* ============================================================
+   6. SOCIAL LINK — ALL (shared base styles)
+   Design: cornerRadius 4px (--radius-sm), padding [12,20], Inter 14px.
+   Secondary links have transparent bg and muted text.
+   ============================================================ */
+
+.hero__social-link {
+  display:         inline-flex;
+  align-items:     center;
+  gap:             8px;            /* gap between icon and label text       */
+  padding:         12px 20px;      /* heroASoc* padding: [12, 20]           */
+  border-radius:   var(--radius-sm); /* 4px — matches heroASoc* cornerRadius */
+  font-family:     var(--font-sans);
+  font-size:       0.875rem;       /* 14px — matches heroASoc* fontSize 14  */
+  font-weight:     400;
+  color:           var(--color-text-muted); /* #64748B — secondary default  */
+  text-decoration: none;
+  border:          1px solid var(--color-border);
+  background:      transparent;
+  transition:      background 0.15s ease, color 0.15s ease,
+                   border-color 0.15s ease;
+  white-space:     nowrap;
+}
+
+.hero__social-link:hover {
+  background:      var(--color-surface);
+  color:           var(--color-text);
+  border-color:    var(--color-border-mid);
+  text-decoration: none;
+}
+
+/* ============================================================
+   7. SOCIAL ICON
+   16×16 SVG inline icons — inherits currentColor so they always
+   match the link text colour without needing separate fill/stroke.
+   ============================================================ */
+
+.hero__social-icon {
+  width:      16px;
+  height:     16px;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   8. PROFILE PHOTO
+   Layout dimensions (440×520px desktop) controlled in layout.css
+   (.hero__photo rule). This file adds the object-fit and styling.
+   ============================================================ */
+
+.hero__photo {
+  object-fit:    cover;
+  object-position: center top; /* Favour face/top of photo */
+  display:       block;
+}
+
+/* ============================================================
+   9. DARK MODE OVERRIDES
+   Secondary social links need a visible border in dark mode.
+   Primary (Email) inherits Indigo which works on both themes.
+   ============================================================ */
+
+[data-theme="dark"] .hero__social-link {
+  border-color: var(--color-border); /* Slate-700 in dark mode */
+}
+
+[data-theme="dark"] .hero__social-link:hover {
+  background:   var(--color-surface-hover);
+  border-color: var(--color-border-mid);
+}
+
+/* ============================================================
+   10. RESPONSIVE
+   Layout column stacking is handled in layout.css.
+   This file handles only the CONTENT element sizing changes.
+   ============================================================ */
+
+/* Tablet (≤1024px) */
+@media (max-width: 1024px) {
+
+  /* Tagline scales down slightly on tablet */
+  .hero__tagline {
+    font-size: 1rem; /* 16px */
+  }
+
+  /* Social links row: allow wrapping naturally — already flex-wrap */
+}
+
+/* Mobile (≤768px) */
+@media (max-width: 768px) {
+
+  /* Comment line font size */
+  .hero__comment {
+    font-size: 0.75rem; /* 12px on mobile */
+  }
+
+  /* Tagline compact on mobile */
+  .hero__tagline {
+    font-size: 0.9375rem; /* 15px */
+  }
+
+  /* Social link buttons: smaller padding on mobile */
+  .hero__social-link {
+    padding:   10px 16px;
+    font-size: 0.8125rem; /* 13px */
+  }
+}

@@ -892,7 +892,7 @@ in order. All tasks are assigned to the **Developer** role.
     an SVG icon and accessible label
   - **Done when:** All content renders with correct data from `site.json`
 
-- [ ] **8.2** Create `src/css/components/hero.css`
+- [X] **8.2** Create `src/css/components/hero.css`
   - Mobile: flex-column, photo centred, text centred
   - Tablet+: two-column grid (`grid-template-columns: auto 1fr`), photo left, text right, vertically centred
   - Photo: `width: 200px; height: 200px; border-radius: 50%; object-fit: cover`
