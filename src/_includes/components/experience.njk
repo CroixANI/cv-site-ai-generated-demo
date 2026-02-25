@@ -73,7 +73,8 @@
          exp1Wrap/exp2Wrap padding [0,0,40,0] — last entry has none.
          ============================================================ #}
       <article class="exp__entry{% if entry.data.current %} exp__entry--current{% endif %}"
-               aria-label="{{ entry.data.company }} — {{ entry.data.role }}">
+               aria-label="{{ entry.data.company }} — {{ entry.data.role }}"
+               data-animate data-animate-delay="{{ loop.index }}">
 
         {# Left 3px indicator bar — colour signals recency of the role #}
         {% if entry.data.current %}

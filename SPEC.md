@@ -1051,7 +1051,7 @@ in order. All tasks are assigned to the **Developer** role.
     — outside the guard (or in a `prefers-reduced-motion: reduce` block): `opacity: 1; transform: none` immediately
   - **Done when:** Sections fade-up on scroll; content is immediately visible with reduced motion preference
 
-- [ ] **17.3** Apply `data-animate` to all section components
+- [X] **17.3** Apply `data-animate` to all section components
   - Add `data-animate` attribute to the root element of: about, skills, experience entries,
     project cards, education entries, contact items
   - Load `animations.js` in `base.njk` with `defer` attribute

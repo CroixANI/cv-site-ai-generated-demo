@@ -81,7 +81,8 @@
     {# ------ Email — primary (Indigo filled) ------ #}
     <a class="contact-link contact-link--primary"
        href="mailto:{{ contact.email }}"
-       aria-label="Send email to {{ contact.email }}">
+       aria-label="Send email to {{ contact.email }}"
+       data-animate data-animate-delay="1">
       {# Envelope icon — currentColor inherits white from primary link #}
       <svg class="contact-link__icon" xmlns="http://www.w3.org/2000/svg"
            viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -98,7 +99,8 @@
        href="{{ contact.linkedin }}"
        target="_blank"
        rel="noopener noreferrer"
-       aria-label="Visit LinkedIn profile (opens in new tab)">
+       aria-label="Visit LinkedIn profile (opens in new tab)"
+       data-animate data-animate-delay="2">
       {# LinkedIn icon #}
       <svg class="contact-link__icon" xmlns="http://www.w3.org/2000/svg"
            viewBox="0 0 24 24" fill="currentColor"
@@ -115,7 +117,8 @@
        href="{{ contact.twitter }}"
        target="_blank"
        rel="noopener noreferrer"
-       aria-label="Visit Twitter / X profile (opens in new tab)">
+       aria-label="Visit Twitter / X profile (opens in new tab)"
+       data-animate data-animate-delay="3">
       {# X (Twitter) icon #}
       <svg class="contact-link__icon" xmlns="http://www.w3.org/2000/svg"
            viewBox="0 0 24 24" fill="currentColor"
@@ -130,7 +133,8 @@
        href="{{ contact.github }}"
        target="_blank"
        rel="noopener noreferrer"
-       aria-label="Visit GitHub profile (opens in new tab)">
+       aria-label="Visit GitHub profile (opens in new tab)"
+       data-animate data-animate-delay="4">
       {# GitHub icon #}
       <svg class="contact-link__icon" xmlns="http://www.w3.org/2000/svg"
            viewBox="0 0 24 24" fill="currentColor"
