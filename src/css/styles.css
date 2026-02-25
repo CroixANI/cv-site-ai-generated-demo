@@ -40,7 +40,7 @@
                projects → education → contact → footer
    ============================================================ */
 
-/* @import url("components/nav.css");        task 6.2  */
+@import url("components/nav.css");
 /* @import url("components/hero.css");       task 8.2  */
 /* @import url("components/about.css");      task 9.2  */
 /* @import url("components/skills.css");     task 10.2 */

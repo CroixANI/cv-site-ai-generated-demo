@@ -795,7 +795,7 @@ in order. All tasks are assigned to the **Developer** role.
   - Hamburger `<button id="menu-toggle" aria-label="Open menu" aria-expanded="false">` (hidden on desktop)
   - **Done when:** Nav renders with all links and both buttons at desktop width
 
-- [ ] **6.2** Style navigation in `src/css/components/nav.css`
+- [X] **6.2** Style navigation in `src/css/components/nav.css`
   - `position: sticky; top: 0; z-index: 100`
   - Background: `var(--color-surface)` with `backdrop-filter: blur(8px)`
   - Height: `var(--nav-height)` (64px); flex layout, space-between
@@ -804,7 +804,7 @@ in order. All tasks are assigned to the **Developer** role.
   - Bottom border: `1px solid var(--color-border)`
   - **Done when:** Nav sticks at top on scroll; looks correct at desktop and mobile
 
-- [ ] **6.3** Add skip-to-content link
+- [X] **6.3** Add skip-to-content link
   - `<a href="#main-content" class="skip-link">Skip to main content</a>` as first element in `<body>` in `base.njk`
   - CSS in `base.css`: visually hidden by default; visible on `:focus` (position absolute, top/left, background `--color-primary`, white text)
   - **Done when:** Pressing Tab on page load shows the skip link; activating it moves focus to `<main id="main-content">`
