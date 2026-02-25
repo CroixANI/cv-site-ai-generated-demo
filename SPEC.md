@@ -836,7 +836,7 @@ in order. All tasks are assigned to the **Developer** role.
   - Mention 19+ years, .NET expertise, Microsoft ecosystem, team leadership, enterprise content management
   - **Done when:** File created with accurate bio; renders correctly as HTML via `content` property in Eleventy
 
-- [ ] **7.2** Create `src/content/skills.md`
+- [X] **7.2** Create `src/content/skills.md`
   - Frontmatter: `title: "Skills & Technologies"` + full `skills:` array from Section 6.3
   - (26 skills with weight 1–10)
   - **Done when:** File exists; `collections.skills | first` in a template exposes the `data.skills` array
@@ -846,14 +846,14 @@ in order. All tasks are assigned to the **Developer** role.
   - No body content needed
   - **Done when:** File exists; contact links accessible via `collections.contact | first`
 
-- [ ] **7.4** Create experience markdown files
+- [X] **7.4** Create experience markdown files
   - Create 3 files in `src/content/experience/` using schema from Section 6.2:
     `luware.md` (order: 1, current: true), `notime.md` (order: 2), `itransition.md` (order: 3)
   - Body: responsibilities as markdown bullet lists (from `original-cv.md` → EXPERIENCE section)
   - Create `src/content/experience/experience.json` with `{ "permalink": false }`
   - **Done when:** All 3 files exist with accurate data; `collections.experience` has 3 items sorted order 1→3
 
-- [ ] **7.5** Create project markdown files
+- [X] **7.5** Create project markdown files
   - Create 5 files in `src/content/projects/` using schema from Section 6.2:
     `luware.md` (order: 1), `notime.md` (order: 2), `defibrillator-database.md` (order: 3),
     `work-permit-system.md` (order: 4), `student-loans.md` (order: 5)
@@ -861,13 +861,13 @@ in order. All tasks are assigned to the **Developer** role.
   - Create `src/content/projects/projects.json` with `{ "permalink": false }`
   - **Done when:** All 5 files exist with accurate data; `collections.projects` has 5 items sorted correctly
 
-- [ ] **7.6** Create education markdown file
+- [X] **7.6** Create education markdown file
   - Create `src/content/education/bsuir.md` using schema from Section 6.2
   - Data: BSUIR, Computer Systems and Networks, 2001–2006, Minsk, Belarus
   - Create `src/content/education/education.json` with `{ "permalink": false }`
   - **Done when:** File exists; `collections.education` has 1 item
 
-- [ ] **7.7** Create certification markdown files
+- [X] **7.7** Create certification markdown files
   - Create all 8 files in `src/content/certifications/` using schema from Section 6.2
   - List (name / issuer / code / date):
     1. React Development / HTML Academy / — / 2020-08-01
