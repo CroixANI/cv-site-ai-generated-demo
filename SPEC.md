@@ -772,13 +772,13 @@ in order. All tasks are assigned to the **Developer** role.
   - This prevents white flash when dark mode is active
   - **Done when:** No flash of wrong theme on page load in either mode
 
-- [ ] **5.3** Wire dark mode toggle button
+- [X] **5.3** Wire dark mode toggle button
   - Toggle button already placed in nav (see Phase 7)
   - Add `click` event listener to toggle button in `theme.js`: calls `toggleTheme()`
   - Update button icon/aria-label to reflect current state (moon for light mode, sun for dark mode)
   - **Done when:** Clicking the toggle switches theme; icon updates; preference persists across reload
 
-- [ ] **5.4** Add CSS transitions for theme switching
+- [X] **5.4** Add CSS transitions for theme switching
   - In `src/css/base.css`: apply `transition: var(--transition-theme)` to `body`, nav, cards, tags
   - Wrap transition rule in `@media (prefers-reduced-motion: no-preference)`
   - **Done when:** Theme switch is animated smoothly; users with reduced-motion preference see instant switch

@@ -158,9 +158,39 @@ function toggleTheme() {
 })();
 
 /* ============================================================
+   TOGGLE BUTTON WIRING (task 5.3)
+   Attaches the click listener to #theme-toggle once the DOM is ready.
+   The button is rendered by nav.njk (task 6.1). Using DOMContentLoaded
+   means this wiring works regardless of where theme.js is loaded —
+   the listener is always attached after the button exists in the DOM.
+   ============================================================ */
+
+/**
+ * wireToggleButton
+ * Finds #theme-toggle and attaches a click listener that calls toggleTheme().
+ * Safe to call before nav.njk exists — guards with a null check.
+ */
+function wireToggleButton() {
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return; // nav not yet created — will be wired when nav.njk exists
+
+  btn.addEventListener('click', function () {
+    toggleTheme();
+  });
+}
+
+// Wire on DOM ready. theme.js is loaded with `defer` (after HTML is parsed)
+// so DOMContentLoaded may have already fired — handle both cases.
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', wireToggleButton);
+} else {
+  wireToggleButton();
+}
+
+/* ============================================================
    EXPOSE ON WINDOW
    toggleTheme must be globally accessible so:
-     • the nav toggle button can call it via onclick (task 5.3)
+     • the nav toggle button can call it (wired above)
      • the inline <head> script (task 5.2) can call applyTheme
        without importing this module
    ============================================================ */
