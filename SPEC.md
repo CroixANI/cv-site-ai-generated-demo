@@ -1038,7 +1038,7 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 17 — Scroll Animations
 
-- [ ] **17.1** Create `src/js/animations.js`
+- [X] **17.1** Create `src/js/animations.js`
   - IntersectionObserver: observe all elements with `[data-animate]` attribute
   - When element enters viewport (threshold: 0.15), add class `is-visible`
   - **Done when:** Sections gain `is-visible` class as they enter the viewport
