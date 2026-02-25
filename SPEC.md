@@ -941,7 +941,7 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 11 — Work Experience Section
 
-- [ ] **11.1** Create `src/_includes/components/experience.njk`
+- [X] **11.1** Create `src/_includes/components/experience.njk`
   - `<section id="experience" aria-label="Work Experience">`
   - Loop `collections.experience`
   - Per entry: `<article>` with `<h3>` company + role, date range (showing "Present" when `current === true`),
@@ -949,7 +949,7 @@ in order. All tasks are assigned to the **Developer** role.
   - "Current" badge: `{% if entry.data.current %}<span class="badge">Current</span>{% endif %}`
   - **Done when:** All 3 experience entries render with correct data
 
-- [ ] **11.2** Create `src/css/components/experience.css`
+- [X] **11.2** Create `src/css/components/experience.css`
   - Timeline: `border-left: 2px solid var(--color-border)` on the entries container
   - Each entry: `position: relative; padding-left: 2rem; margin-bottom: 2.5rem`
   - Timeline dot: `::before` pseudo-element, circle `8px × 8px`, `background: var(--color-primary)`, positioned on the left border

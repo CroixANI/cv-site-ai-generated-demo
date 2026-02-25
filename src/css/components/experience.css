@@ -1,0 +1,320 @@
+/* experience.css
+   Styles for the Work Experience section component (experience.njk).
+
+   Design source: cv-designs/Designs.pen → "Experience" frame (rqk3W)
+   Panel layout (fill_container, padding 80/120/80/80px, gap 32px) is in
+   layout.css (.experience-panel). This file styles the timeline entries.
+
+   Design measurements:
+     Entry wrap:  flex row, gap 20px, padding-bottom 40px (last: 0)
+     Indicator:   3px wide × full height, cornerRadius 2px, colour by recency
+     Date:        JetBrains Mono 12px — Indigo if current, #94A3B8 if past
+     Company:     Inter 20px bold, #0F172A (--color-text)
+     Role:        Inter 14px 500 — #6366F1 if current, #64748B if past
+     Location:    Inter 13px normal, #94A3B8 (--color-text-light)
+     Body:        Inter 14px normal, #64748B (--color-text-muted), lh 1.65
+     Badge:       JetBrains Mono 11px, bg #4F46E5, white text, radius 3px
+
+   Sections:
+     1. Section title
+     2. Timeline container
+     3. Entry wrapper (flex row: indicator + content)
+     4. Indicator bar — base + colour variants
+     5. Content column
+     6. Date range
+     7. Company name
+     8. Role + Current badge
+     9. Location
+    10. Body (rendered markdown)
+    11. Dark mode overrides
+    12. Responsive
+*/
+
+/* ============================================================
+   1. SECTION TITLE
+   "Work Experience" — base.css h2 is 32px bold, lineHeight 1.2.
+   Inherits correctly; no override needed.
+   ============================================================ */
+
+.exp__title {
+  /* font-size: 2rem (32px) — inherited from base.css h2          */
+  /* font-weight: 700       — inherited from base.css h2          */
+  color: var(--color-text); /* #0F172A — matches expATitle fill   */
+}
+
+/* ============================================================
+   2. TIMELINE CONTAINER
+   Vertical flex stack — entries separated by their own padding-bottom.
+   Full width of the experience panel.
+   Design: expATimeline (GKscT) — vertical layout, fill_container.
+   ============================================================ */
+
+.exp__timeline {
+  display:        flex;
+  flex-direction: column;
+  width:          100%;
+}
+
+/* ============================================================
+   3. ENTRY WRAPPER
+   Each article is a flex row: [indicator bar] [content column].
+   Gap 20px between indicator and content — from design expNWrap gap 20.
+   Padding-bottom 40px creates space between entries (design: [0,0,40,0]).
+   The last entry has no bottom padding — matches design expATimeline
+   where exp3Wrap has no padding defined.
+   ============================================================ */
+
+.exp__entry {
+  display:    flex;
+  flex-direction: row;
+  gap:        20px;    /* gap between indicator and content — expNWrap gap 20  */
+  padding-bottom: 40px; /* space between entries — expNWrap padding [0,0,40,0] */
+}
+
+.exp__entry:last-child {
+  padding-bottom: 0;   /* No trailing space after the final entry             */
+}
+
+/* ============================================================
+   4. INDICATOR BAR — base + colour variants
+   A 3px wide vertical bar that stretches the full height of the
+   entry (align-self: stretch on a row-flex child does this).
+   cornerRadius: 2px — from design exp*Ind nodes.
+
+   Colour signals recency:
+     current   (#4F46E5 Indigo)    — active role (Luware)
+     past      (#CBD5E1 Slate-300) — recent past (Notime)
+     older     (#E2E8F0 Slate-200) — early career (Itransition)
+   ============================================================ */
+
+.exp__indicator {
+  width:         3px;              /* From design exp*Ind width: 3               */
+  flex-shrink:   0;
+  align-self:    stretch;          /* Stretches to full height of the entry      */
+  border-radius: 2px;              /* From design exp*Ind cornerRadius: 2        */
+}
+
+/* Current role — Indigo indicator (exp1Ind fill #4F46E5) */
+.exp__indicator--current {
+  background: var(--color-primary); /* #4F46E5                                    */
+}
+
+/* Recent past role — Slate-300 (exp2Ind fill #CBD5E1) */
+.exp__indicator--past {
+  background: var(--color-border-mid); /* #CBD5E1                                 */
+}
+
+/* Older past role — Slate-200 (exp3Ind fill #E2E8F0) */
+.exp__indicator--older {
+  background: var(--color-border); /* #E2E8F0                                     */
+}
+
+/* ============================================================
+   5. CONTENT COLUMN
+   Vertical flex, gap 8px between date/company/role/location/body.
+   Design: exp*Content — vertical layout, gap 8, fill_container width.
+   ============================================================ */
+
+.exp__content {
+  display:        flex;
+  flex-direction: column;
+  gap:            8px;    /* expNContent gap: 8px                               */
+  flex:           1;      /* fill_container — takes remaining width             */
+  min-width:      0;      /* Prevent overflow on long company names             */
+}
+
+/* ============================================================
+   6. DATE RANGE
+   JetBrains Mono 12px. Muted by default; Indigo when current.
+   Design:
+     exp1Date: JetBrains Mono 12px 500 fill #4F46E5 (Indigo, current)
+     exp2Date: JetBrains Mono 12px normal fill #94A3B8 (Slate-400, past)
+   ============================================================ */
+
+.exp__dates {
+  font-family: var(--font-mono);
+  font-size:   0.75rem;            /* 12px — matches design exp*Date fontSize   */
+  font-weight: 400;
+  color:       var(--color-text-light); /* #94A3B8 — muted default (past)      */
+  line-height: 1;
+  margin:      0;
+}
+
+/* Current role date — Indigo, slightly heavier weight */
+.exp__dates--current {
+  color:       var(--color-primary); /* #4F46E5 Indigo                         */
+  font-weight: 500;                  /* Matches exp1Date fontWeight 500        */
+}
+
+/* ============================================================
+   7. COMPANY NAME
+   Inter 20px bold, --color-text. Rendered as h3 for document
+   structure but styled to match the design's 20px bold treatment.
+   Design: exp*Company — fontSize 20, fontWeight bold, fill #0F172A.
+   ============================================================ */
+
+.exp__company {
+  font-family: var(--font-sans);
+  font-size:   1.25rem;  /* 20px — matches exp*Company fontSize 20             */
+  font-weight: 700;
+  color:       var(--color-text); /* #0F172A                                   */
+  line-height: 1.2;
+  margin:      0;
+}
+
+/* ============================================================
+   8. ROLE + CURRENT BADGE
+   Inter 14px 500. Muted by default; Indigo-500 when current.
+   Design:
+     exp1Role: Inter 14px 500 fill #6366F1 (Indigo-500, current)
+     exp2Role: Inter 14px 500 fill #64748B (Slate-500/muted, past)
+
+   .badge: small Indigo pill — signals active employment.
+   Inline-flex with the role text via flex-wrap on the parent p.
+   ============================================================ */
+
+.exp__role {
+  display:     flex;
+  flex-wrap:   wrap;
+  align-items: center;
+  gap:         8px;               /* Space between role text and badge          */
+  font-family: var(--font-sans);
+  font-size:   0.875rem;          /* 14px — matches exp*Role fontSize 14        */
+  font-weight: 500;
+  color:       var(--color-text-muted); /* #64748B — default (past roles)     */
+  line-height: 1.3;
+  margin:      0;
+}
+
+/* Current role — Indigo-500 to match design exp1Role fill #6366F1 */
+.exp__role--current {
+  color: var(--color-primary-mid); /* #6366F1 Indigo-500                       */
+}
+
+/* "Current" badge — small Indigo chip next to the role title */
+.badge {
+  display:       inline-block;
+  font-family:   var(--font-mono);
+  font-size:     0.6875rem;        /* 11px — compact label size                */
+  font-weight:   600;
+  color:         #FFFFFF;          /* White text on Indigo bg                  */
+  background:    var(--color-primary); /* #4F46E5 Indigo                      */
+  border-radius: var(--radius-xs);     /* 3px — Variant A sharp-corner style  */
+  padding:       3px 7px;
+  line-height:   1;
+  vertical-align: middle;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   9. LOCATION
+   Small muted line below the role. The design merged location into
+   the company name display but our content stores them separately.
+   Inter 13px, --color-text-light.
+   ============================================================ */
+
+.exp__location {
+  font-family: var(--font-sans);
+  font-size:   0.8125rem;          /* 13px — small supplementary info          */
+  font-weight: 400;
+  color:       var(--color-text-light); /* #94A3B8 muted                       */
+  line-height: 1.3;
+  margin:      0;
+}
+
+/* ============================================================
+  10. BODY — rendered markdown
+   Inter 14px normal, --color-text-muted, lineHeight 1.65.
+   Design: exp*Desc — fontSize 14, normal, fill #64748B, lh 1.65.
+   The markdown produces <p> and <ul> elements — style both.
+   ============================================================ */
+
+.exp__body {
+  font-family: var(--font-sans);
+  font-size:   0.875rem; /* 14px — matches exp*Desc fontSize 14               */
+  line-height: 1.65;     /* matches exp*Desc lineHeight 1.65                  */
+  color:       var(--color-text-muted); /* #64748B                            */
+  margin-top:  4px;      /* Small extra gap after the location line           */
+}
+
+/* Paragraphs inside body — remove default base.css margin overrides */
+.exp__body p {
+  font-size:   inherit;
+  line-height: inherit;
+  color:       inherit;
+  margin:      0 0 0.75em 0; /* Breathing room between paragraphs            */
+}
+
+.exp__body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Bullet lists from markdown rendering */
+.exp__body ul {
+  margin:      0 0 0.75em 0;
+  padding-left: 1.25em;        /* Left indent for bullets                     */
+}
+
+.exp__body li {
+  margin-bottom: 0.35em;
+}
+
+.exp__body li:last-child {
+  margin-bottom: 0;
+}
+
+/* Bold labels like **Junior .NET Developer** in Itransition entry */
+.exp__body strong {
+  font-weight: 600;
+  color:       var(--color-text); /* Slightly stronger than muted body text   */
+}
+
+/* ============================================================
+  11. DARK MODE OVERRIDES
+   Indicators: current stays Indigo (token auto-updates).
+   Past/older indicators: match darker border tokens.
+   Badge: Indigo bg stays legible (token updates primary to Indigo-500).
+   Company/body text: token cascade handles automatically.
+   ============================================================ */
+
+/* Past indicator — Slate-700 border on dark bg is more visible */
+[data-theme="dark"] .exp__indicator--past {
+  background: var(--color-border-mid); /* #475569 Slate-600 in dark mode       */
+}
+
+[data-theme="dark"] .exp__indicator--older {
+  background: var(--color-border);     /* #334155 Slate-700 in dark mode       */
+}
+
+/* ============================================================
+  12. RESPONSIVE
+   Layout stacking (experience panel goes full-width on tablet)
+   is handled in layout.css. This file handles content sizing.
+   ============================================================ */
+
+/* Tablet (≤1024px): slightly smaller company name */
+@media (max-width: 1024px) {
+  .exp__company {
+    font-size: 1.125rem; /* 18px — slightly smaller in full-width layout      */
+  }
+
+  .exp__entry {
+    padding-bottom: 32px;
+  }
+}
+
+/* Mobile (≤768px): compact layout */
+@media (max-width: 768px) {
+  .exp__company {
+    font-size: 1rem; /* 16px — compact on small screens                        */
+  }
+
+  .exp__entry {
+    padding-bottom: 28px;
+  }
+
+  .exp__body {
+    font-size: 0.8125rem; /* 13px — slightly smaller body on mobile            */
+  }
+}
