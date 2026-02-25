@@ -41,7 +41,7 @@
    ============================================================ */
 
 @import url("components/nav.css");
-/* @import url("components/hero.css");       task 8.2  */
+@import url("components/hero.css");
 /* @import url("components/about.css");      task 9.2  */
 /* @import url("components/skills.css");     task 10.2 */
 /* @import url("components/experience.css"); task 11.2 */

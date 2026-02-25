@@ -885,14 +885,14 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 8 — Hero Section
 
-- [ ] **8.1** Create `src/_includes/components/hero.njk`
+- [X] **8.1** Create `src/_includes/components/hero.njk`
   - Profile photo: `<img src="/assets/profile.jpg" alt="Aleksandr Nichiporovich — profile photo">`
   - `<h1>{{ site.name }}</h1>`, title `<p>`, tagline `<p>`
   - Social links row: email (`mailto:{{ site.email }}`), LinkedIn, Twitter, GitHub — each with
     an SVG icon and accessible label
   - **Done when:** All content renders with correct data from `site.json`
 
-- [ ] **8.2** Create `src/css/components/hero.css`
+- [X] **8.2** Create `src/css/components/hero.css`
   - Mobile: flex-column, photo centred, text centred
   - Tablet+: two-column grid (`grid-template-columns: auto 1fr`), photo left, text right, vertically centred
   - Photo: `width: 200px; height: 200px; border-radius: 50%; object-fit: cover`
