@@ -1,0 +1,63 @@
+/* footer.css
+   Styles for the site footer component (footer.njk).
+
+   Design source: cv-designs/Designs.pen → "footerA" frame (1Nu9u)
+     Bg:      #080F1E  (--color-footer-bg) — always deep dark
+     Text:    #334155  (--color-footer-text Slate-700 light / Slate-600 dark)
+     Font:    JetBrains Mono 13px normal
+     Layout:  flex row, space-between, padding [24,120]
+
+   IMPORTANT: The structural footer rules (display flex, justify-content
+   space-between, padding, background, font, colour) all live in layout.css
+   under the `footer` selector. This file only adds:
+     1. Link styles within the footer (attribution links)
+     2. Dark mode — token cascade already handles bg/text changes
+     3. Responsive adjustments beyond what layout.css provides
+
+   Sections:
+     1. Footer attribution links
+     2. Dark mode (token-driven — minimal overrides)
+     3. Responsive
+*/
+
+/* ============================================================
+   1. FOOTER ATTRIBUTION LINKS
+   The "Eleventy" and "GitHub Pages" links in the right-side paragraph.
+   They should look like the surrounding footer text — same font, same
+   colour — but reveal a subtle hover state to signal interactivity.
+   layout.css already sets: font-family, font-size, colour on
+   `footer a` elements, so we only need to handle the hover.
+
+   Note: base.css sets global `a` colour to --color-primary and
+   underline on hover. layout.css overrides colour with --color-footer-text.
+   We keep text-decoration: none at rest; add it on hover for affordance.
+   ============================================================ */
+
+.footer__link {
+  /* Inherits font-family, font-size, colour from layout.css `footer a` */
+  text-decoration: none;        /* No underline at rest — clean footer look  */
+  border-bottom:   1px solid transparent; /* Reserve space — no layout jump  */
+  transition:      color 0.15s ease, border-color 0.15s ease;
+}
+
+.footer__link:hover {
+  color:        var(--color-footer-text); /* Stays same colour                */
+  border-color: var(--color-footer-text); /* Underline via border (not decoration) */
+  opacity:      0.75;                     /* Slight dimming signals hover      */
+}
+
+/* ============================================================
+   2. DARK MODE
+   --color-footer-bg  → #040810 (even deeper) in dark mode
+   --color-footer-text → #475569 (Slate-600) in dark mode
+   Both are already overridden in dark-mode.css — no rules needed here.
+   ============================================================ */
+
+/* Token cascade handles all dark mode changes. */
+
+/* ============================================================
+   3. RESPONSIVE
+   layout.css stacks the footer vertically on mobile (flex-direction
+   column, align flex-start, gap 8px, padding 20px).
+   No additional overrides needed here.
+   ============================================================ */
