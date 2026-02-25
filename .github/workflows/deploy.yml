@@ -53,7 +53,13 @@ jobs:
       - run: npm ci
 
       # Step 4 — Run Eleventy build; output written to ./_site/
+      # ELEVENTY_PATH_PREFIX tells the url filter to prefix all local asset
+      # paths with the GitHub Pages subdirectory (/<repo-name>/).
+      # When using a custom domain (served from /), remove this env var
+      # or set it to / — the pathPrefix in .eleventy.js defaults to /.
       - run: npm run build
+        env:
+          ELEVENTY_PATH_PREFIX: /cv-site-ai-generated-demo/
 
       # Step 5 — Prepare the GitHub Pages environment for upload
       - uses: actions/configure-pages@v4

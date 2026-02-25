@@ -147,5 +147,12 @@ module.exports = function (eleventyConfig) {
     // "md"  = Markdown content files
     // "html"= Plain HTML files (processed through Nunjucks engine above)
     templateFormats: ["njk", "md", "html"],
+
+    // Path prefix — used by the built-in `url` filter in templates.
+    // Set ELEVENTY_PATH_PREFIX in the environment to serve from a subdirectory
+    // (e.g. GitHub Pages repo sites: /cv-site-ai-generated-demo/).
+    // Leave unset (or set to /) for custom domains and root deployments.
+    // Usage in templates: {{ '/css/styles.css' | url }}
+    pathPrefix: process.env.ELEVENTY_PATH_PREFIX || "/",
   };
 };
