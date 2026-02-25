@@ -58,12 +58,14 @@
   gap:         12px;               /* From design: gap 12px on all Hdr frames */
 }
 
-/* Section number — 01, 02 … — JetBrains Mono, muted */
+/* Section number — 01, 02 … — JetBrains Mono, Indigo
+   Design: all section number nodes (aboutANum, skillsANum, expANum …)
+   use fill #4F46E5 (--color-primary), NOT muted/slate. */
 .section-number {
   font-family: var(--font-mono);
   font-size:   0.75rem;            /* 12px — matches design section number size */
   font-weight: 600;
-  color:       var(--color-text-light);
+  color:       var(--color-primary); /* #4F46E5 Indigo — matches design fill   */
   line-height: 1;
   flex-shrink: 0;
 }

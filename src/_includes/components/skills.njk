@@ -1,0 +1,104 @@
+{#
+  skills.njk
+  Skills section — Variant A — Code Native.
+
+  Design source: cv-designs/Designs.pen → "Skills" frame (wAlOj)
+    Width:   480px fixed left panel (via .skills-panel in layout.css)
+    Padding: 80/60/80/120px           (via .skills-panel in layout.css)
+    Gap:     28px between elements    (via .skills-panel in layout.css)
+    Bg:      #F8FAFC / --color-surface
+
+  Structure:
+    1. Section header row — "02" · Indigo line · "Skills" label
+    2. Section title       — "Technical Expertise" (h2, 32px)
+    3. Tags cloud          — flex-wrap, 26 skill tags with weight-based
+                             visual hierarchy (5 tiers via CSS classes)
+
+  Data source:
+    collections.skills | first → skills.md frontmatter array
+
+  Tier mapping (weight → class → visual treatment):
+    t1 (weight ≥ 9): dark navy bg · Indigo text   · 14–15px bold (Expert)
+    t2 (weight ≥ 7): dark navy bg · Indigo-400 txt · 13–14px 600  (Strong)
+    t3 (weight ≥ 5): Indigo-50 bg · Indigo text   · 12–14px norm (Working)
+    t4 (weight ≥ 3): no fill      · Indigo-500 txt · 11–12px norm (Familiar)
+    t5 (weight < 3): no fill      · Slate-400 txt  · 11px    norm (Basic)
+
+  This section is placed inside .section--skills-experience wrapper in
+  index.njk alongside experience.njk (assembled in task 16.1).
+#}
+
+<section id="skills" class="skills-panel" aria-label="Skills and Technologies">
+
+  {# ============================================================
+     1. SECTION HEADER ROW
+     Same .section-header pattern used across all sections.
+     Number: "02" — Indigo JetBrains Mono 12px 600.
+     Line:   Indigo 2px horizontal bar (flex: 1).
+     Label:  "Skills" — muted JetBrains Mono 12px uppercase.
+     Design: skillsAHdr (qQA26) — gap 12px.
+     ============================================================ #}
+  <div class="section-header" aria-hidden="true">
+    <span class="section-number">02</span>
+    <span class="section-line"></span>
+    <span class="section-label">Skills</span>
+  </div>
+
+  {# ============================================================
+     2. SECTION TITLE (h2)
+     Design: skillsATitle (YACYS) — Inter 32px bold, lineHeight 1.2.
+     base.css h2 is already 2rem (32px) bold — no override needed.
+     Two-line break is intentional: the 480px panel is narrow enough
+     that "Technical Expertise" wraps naturally, but the <br> makes
+     it explicit regardless of viewport rounding differences.
+     ============================================================ #}
+  <h2 class="skills__title">Technical<br>Expertise</h2>
+
+  {# ============================================================
+     3. TAGS CLOUD
+     Design: skillsATags (6M74e) — flex-wrap, gap 8px between tags.
+     (The design used stacked rows with gap 10px row / 8px col;
+     a single flex-wrap with gap 8px produces equivalent wrapping.)
+
+     Each tag carries:
+       --weight (1–10) — custom property drives font-size via clamp()
+       skill-tag--tN   — tier class drives bg/text/weight/padding
+
+     Tier thresholds:
+       t1 ≥ 9 : C# (10), .NET (10), Azure (9)
+       t2 ≥ 7 : SharePoint (8), ASP.NET MVC (8), SQL Server (7),
+                JavaScript (7), Git (7), .NET Core (7)
+       t3 ≥ 5 : CI/CD (6), Azure DevOps (6), Docker (6),
+                Kubernetes (6), Entity Framework (6), jQuery (6),
+                HTML (6), CSS (5), REST APIs (5), Redis (5)
+       t4 ≥ 3 : xUnit/Moq (4), WPF (4), PowerShell (4),
+                Akka.NET (4), NATS (4)
+       t5 < 3 : WCF (3→t5 boundary), Windows Forms (2)
+     ============================================================ #}
+  <div class="skills__tags" role="list" aria-label="Technology skills">
+
+    {% for skill in (collections.skills | first).data.skills %}
+
+      {# Compute the visual tier from the numeric skill weight #}
+      {% if skill.weight >= 9 %}
+        {% set tier = "t1" %}
+      {% elif skill.weight >= 7 %}
+        {% set tier = "t2" %}
+      {% elif skill.weight >= 5 %}
+        {% set tier = "t3" %}
+      {% elif skill.weight >= 3 %}
+        {% set tier = "t4" %}
+      {% else %}
+        {% set tier = "t5" %}
+      {% endif %}
+
+      {# --weight drives font-size; tier class drives colour + padding #}
+      <span class="skill-tag skill-tag--{{ tier }}"
+            style="--weight: {{ skill.weight }}"
+            role="listitem">{{ skill.name }}</span>
+
+    {% endfor %}
+
+  </div>{# /.skills__tags #}
+
+</section>
