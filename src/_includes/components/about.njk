@@ -1,0 +1,91 @@
+{#
+  about.njk
+  About section — Variant A — Code Native.
+
+  Design source: cv-designs/Designs.pen → "About" frame (QQ0U2)
+    Padding:  80px top/bottom · 120px left/right (via .section--about in layout.css)
+    Gap:      28px between header / title / bio / stats
+    Bg:       #FFFFFF / --color-bg
+
+  Structure:
+    1. Section header row  — "01" · Indigo line · "About" label
+    2. Section title        — dynamic "X+ years building enterprise…" (h2, 40px)
+    3. Bio paragraph        — rendered markdown from collections.about | first
+    4. Stats row            — 3 boxes: years · companies · key projects
+
+  Data sources:
+    - Bio content:  collections.about | first (about.md → rendered HTML)
+    - Year count:   {% yearsOfExperience %} shortcode (build-time calculation)
+    - Static counts: 3 companies, 5 key projects (from original-cv.md)
+#}
+
+<section id="about" class="section section--about" aria-label="About Me">
+
+  {# ============================================================
+     1. SECTION HEADER ROW
+     Uses .section-header pattern from layout.css:
+       .section-number → "01" (JetBrains Mono, Indigo)
+       .section-line   → 1px Indigo accent line (flex: 1)
+       .section-label  → "About" (JetBrains Mono, muted ALL-CAPS)
+     Design: aboutAHdr (k2aMB) — gap 12px
+     ============================================================ #}
+  <div class="section-header" aria-hidden="true">
+    <span class="section-number">01</span>
+    <span class="section-line"></span>
+    <span class="section-label">About</span>
+  </div>
+
+  {# ============================================================
+     2. SECTION TITLE (h2)
+     Design: aboutATitle (laCmg) — Inter 40px bold, lineHeight 1.2.
+     Override from layout.css .section--about h2 sets 40px.
+     {% yearsOfExperience %} is calculated at build time in .eleventy.js
+     as new Date().getFullYear() - 2006.
+     ============================================================ #}
+  <h2 class="about__title">
+    {% yearsOfExperience %}+ years building enterprise<br>Microsoft-stack solutions
+  </h2>
+
+  {# ============================================================
+     3. BIO PARAGRAPH
+     Rendered HTML from src/content/about.md via collections.about.
+     | safe filter outputs the pre-rendered markdown HTML directly.
+     Design: aboutABio (WPoKq) — Inter 16px, lineHeight 1.7, #64748B.
+     ============================================================ #}
+  <div class="about__bio">
+    {{ (collections.about | first).content | safe }}
+  </div>
+
+  {# ============================================================
+     4. STATS ROW
+     Design: aboutAStats (38lYe) — gap 20px, 3 equal-width boxes.
+     Each box: cornerRadius 8px (--radius-lg), padding 28px, gap 4px vertical.
+       Stat 1: bg #EEF2FF (--color-accent)       — years experience
+       Stat 2: bg #F1F5F9 (--color-surface-hover) — companies
+       Stat 3: bg #F5F3FF (--color-accent-alt)   — key projects
+     Value: JetBrains Mono 32px bold, Indigo.
+     Label: Inter 13px normal, #94A3B8 (--color-text-light).
+     ============================================================ #}
+  <div class="about__stats" role="list" aria-label="Career highlights">
+
+    {# Years of experience — dynamic #}
+    <div class="about__stat about__stat--accent" role="listitem">
+      <span class="about__stat-value">{% yearsOfExperience %}+</span>
+      <span class="about__stat-label">years experience</span>
+    </div>
+
+    {# Companies — static (Luware, Notime, Itransition) #}
+    <div class="about__stat about__stat--surface" role="listitem">
+      <span class="about__stat-value">3</span>
+      <span class="about__stat-label">companies</span>
+    </div>
+
+    {# Key projects — static (5 featured in projects collection) #}
+    <div class="about__stat about__stat--alt" role="listitem">
+      <span class="about__stat-value">5</span>
+      <span class="about__stat-label">key projects</span>
+    </div>
+
+  </div>{# /.about__stats #}
+
+</section>
