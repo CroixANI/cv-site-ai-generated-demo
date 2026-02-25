@@ -767,7 +767,7 @@ in order. All tasks are assigned to the **Developer** role.
   - Export `toggleTheme()` function: flips current theme and saves to `localStorage`
   - **Done when:** Refreshing the page preserves the chosen theme; first visit applies OS preference
 
-- [ ] **5.2** Add inline theme initialisation script to `base.njk`
+- [X] **5.2** Add inline theme initialisation script to `base.njk`
   - Place a `<script>` block in `<head>` (before CSS link) that runs the localStorage/media-query check synchronously
   - This prevents white flash when dark mode is active
   - **Done when:** No flash of wrong theme on page load in either mode
