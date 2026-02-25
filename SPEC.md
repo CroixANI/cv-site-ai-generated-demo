@@ -987,13 +987,13 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 13 — Education & Certifications Section
 
-- [ ] **13.1** Create `src/_includes/components/education.njk`
+- [X] **13.1** Create `src/_includes/components/education.njk`
   - `<section id="education" aria-label="Education and Certifications">`
   - **Education sub-section** `<h3>`: loop `collections.education`, render institution, degree, field, years, location
   - **Certifications sub-section** `<h3>`: loop `collections.certifications`, render name, issuer, exam code, display date
   - **Done when:** BSUIR degree and all 8 certifications render with correct data
 
-- [ ] **13.2** Create `src/css/components/education.css`
+- [X] **13.2** Create `src/css/components/education.css`
   - Simple list layout (no timeline)
   - Each entry: `padding: 0.75rem 0; border-bottom: 1px solid var(--color-border)`
   - Degree/cert name: bold. Institution + date: muted, small.

@@ -1,0 +1,145 @@
+{#
+  education.njk
+  Education & Certifications section — Variant A — Code Native.
+
+  Design source: cv-designs/Designs.pen → "Education" frame (ZeOdz)
+    Padding: 80/120px          (via .section--education + .section in layout.css)
+    Gap:     32px h/t/grid     (via .section--education in layout.css)
+    Bg:      #FFFFFF / --color-bg
+
+  Structure:
+    1. Section header row   — "05" · Indigo line · "Education & Certifications"
+    2. Section title         — "Education & Certifications" (h2, 32px)
+    3. Content area          — two sub-sections with 60px gap between them
+                               (layout.css .education-content gap: 60px)
+       a. University degree  — code-comment label · institution title · detail line
+       b. Certifications     — code-comment label · list of 8 cert entries
+
+  Design measurements (from Pencil nodes):
+    edu sub-section:  vertical flex, gap 8px
+      Label:          JetBrains Mono 12px Indigo — "// University Degree"
+      Title:          Inter 18px bold, #0F172A  — shortName — institution
+      Detail:         Inter 14px normal, #64748B — field · years · location
+
+    certs sub-section: vertical flex, gap 16px
+      Label:           JetBrains Mono 12px Indigo — "// Certifications"
+      Cert entry:      vertical flex, gap 4px
+        Name:          Inter 16px 600, #0F172A
+        Detail:        JetBrains Mono 13px normal, #64748B — issuer · date
+
+  Data sources:
+    collections.education      sorted by data.order
+    collections.certifications sorted by data.date descending (most recent first)
+#}
+
+<section id="education" class="section section--education" aria-label="Education and Certifications">
+
+  {# ============================================================
+     1. SECTION HEADER ROW
+     Design: eduAHdr (wjbV5) — gap 12px.
+     "05" JetBrains Mono 12px 600 Indigo · line · label muted.
+     ============================================================ #}
+  <div class="section-header" aria-hidden="true">
+    <span class="section-number">05</span>
+    <span class="section-line"></span>
+    <span class="section-label">Education &amp; Certifications</span>
+  </div>
+
+  {# ============================================================
+     2. SECTION TITLE (h2)
+     Design: eduATitle (dXnjg) — Inter 32px bold, #0F172A.
+     base.css h2 is already 32px bold — no override needed.
+     ============================================================ #}
+  <h2 class="edu__title">Education &amp; Certifications</h2>
+
+  {# ============================================================
+     3. CONTENT AREA
+     .education-content in layout.css: flex column, gap 60px.
+     The 60px gap creates clear visual separation between the
+     university degree block and the certifications block.
+     ============================================================ #}
+  <div class="education-content">
+
+    {# ===========================================================
+       3a. UNIVERSITY DEGREE SUB-SECTION
+       Design: eduAEdu (Nl4rn) — vertical, gap 8px.
+       Starts with a code-comment label (Variant A aesthetic),
+       then the institution name and degree details.
+       =========================================================== #}
+    <div class="edu-degree">
+
+      {# Code-comment label — JetBrains Mono 12px Indigo #}
+      <p class="edu-label" aria-hidden="true">// University Degree</p>
+
+      {# Loop education collection (only BSUIR in v1) #}
+      {% for edu in collections.education | sort(false, false, 'data.order') %}
+
+        <div class="edu-degree__entry">
+
+          {# Institution title — shortName · full institution name
+             Design: eduAEduTitle — Inter 18px bold, lineHeight 1.3.
+             "BSUIR — Belarusian State University of Informatics…"  #}
+          <h3 class="edu-degree__title">
+            {{ edu.data.shortName }} — {{ edu.data.institution }}
+          </h3>
+
+          {# Detail line — field · years · location
+             Design: eduAEduDet — Inter 14px normal, #64748B muted. #}
+          <p class="edu-degree__detail">
+            {{ edu.data.field }} · {{ edu.data.startYear }} — {{ edu.data.endYear }} · {{ edu.data.location }}
+          </p>
+
+        </div>
+
+      {% endfor %}
+
+    </div>{# /.edu-degree #}
+
+    {# ===========================================================
+       3b. CERTIFICATIONS SUB-SECTION
+       Design: eduACerts (e9Y9N) — vertical, gap 16px.
+       Sorted most-recent first by data.date (ISO date strings
+       support lexicographic sort: "2020-08-01" > "2015-02-01").
+       Each cert: name (16px 600) + issuer·date (JM 13px muted).
+       =========================================================== #}
+    <div class="edu-certs">
+
+      {# Code-comment label — JetBrains Mono 12px Indigo #}
+      <p class="edu-label" aria-hidden="true">// Certifications</p>
+
+      {# List container — gap 16px between certs (design: eduACerts gap 16) #}
+      <div class="edu-certs__list" role="list">
+
+        {% for cert in collections.certifications | sort(true, false, 'data.date') %}
+
+          {# -------------------------------------------------------
+             CERT ENTRY
+             Design: certN — vertical flex, gap 4px.
+             Border-bottom separates entries visually (SPEC).
+             ------------------------------------------------------- #}
+          <div class="edu-cert" role="listitem">
+
+            {# Cert name — Inter 16px 600, #0F172A
+               Design: certNTitle — fontSize 16, fontWeight 600. #}
+            <h3 class="edu-cert__name">{{ cert.data.name }}</h3>
+
+            {# Detail — issuer (if present) · display date
+               Design: certNDet — JetBrains Mono 13px normal, #64748B.
+               Issuer omitted for certs without one (App Builder, Web Apps). #}
+            <p class="edu-cert__detail">
+              {%- if cert.data.issuer %}{{ cert.data.issuer }} · {% endif -%}
+              {{ cert.data.displayDate }}
+              {%- if cert.data.examCode %} <span class="edu-cert__code">(Exam {{ cert.data.examCode }})</span>{% endif -%}
+            </p>
+
+          </div>
+
+        {% endfor %}
+
+      </div>{# /.edu-certs__list #}
+
+    </div>{# /.edu-certs #}
+
+  </div>{# /.education-content #}
+
+</section>

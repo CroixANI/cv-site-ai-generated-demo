@@ -1,0 +1,220 @@
+/* education.css
+   Styles for the Education & Certifications section (education.njk).
+
+   Design source: cv-designs/Designs.pen → "Education" frame (ZeOdz)
+   Section structure (padding 80/120px, gap 32px, education-content gap 60px)
+   is in layout.css. This file styles both sub-sections and their entries.
+
+   Design measurements:
+     edu sub-section:  flex column, gap 8px between label/title/detail
+       edu-label:      JetBrains Mono 12px Indigo  "// University Degree"
+       degree title:   Inter 18px bold, #0F172A, lineHeight 1.3
+       degree detail:  Inter 14px normal, #64748B (field · years · location)
+     cert sub-section: flex column, gap 16px between label and each cert entry
+       cert entry:     flex column, gap 4px; border-bottom separates entries
+       cert name:      Inter 16px 600, #0F172A
+       cert detail:    JetBrains Mono 13px normal, #64748B (issuer · date)
+       cert code:      muted suffix for exam codes where present
+
+   Sections:
+     1.  Section title
+     2.  Code-comment labels
+     3.  Degree sub-section
+     4.  Degree entry — title + detail
+     5.  Certifications sub-section
+     6.  Cert list container
+     7.  Cert entry
+     8.  Cert name
+     9.  Cert detail + exam code
+    10.  Dark mode overrides
+    11.  Responsive
+*/
+
+/* ============================================================
+   1. SECTION TITLE
+   "Education & Certifications" — base.css h2 is 32px bold.
+   No size override needed; colour confirmed from design.
+   ============================================================ */
+
+.edu__title {
+  color: var(--color-text); /* #0F172A — matches eduATitle fill              */
+}
+
+/* ============================================================
+   2. CODE-COMMENT LABELS
+   "// University Degree" and "// Certifications"
+   Variant A code-aesthetic: JetBrains Mono 12px Indigo.
+   Design: eduAEduLabel / eduACertsLabel — fontSize 12, fill #4F46E5.
+   aria-hidden in the template — decorative, not read by screen readers.
+   ============================================================ */
+
+.edu-label {
+  font-family: var(--font-mono);
+  font-size:   0.75rem;               /* 12px — matches design label nodes    */
+  font-weight: 400;
+  color:       var(--color-primary);  /* #4F46E5 Indigo                       */
+  line-height: 1;
+  margin:      0;
+}
+
+/* ============================================================
+   3. DEGREE SUB-SECTION
+   Vertical flex, gap 8px — matches design eduAEdu (Nl4rn) gap 8.
+   The 8px gap applies between: label → title → detail.
+   ============================================================ */
+
+.edu-degree {
+  display:        flex;
+  flex-direction: column;
+  gap:            8px;   /* design: eduAEdu gap 8px                          */
+}
+
+/* ============================================================
+   4. DEGREE ENTRY — title + detail
+   Only one entry in v1 (BSUIR), but the loop supports more.
+   ============================================================ */
+
+/* Degree title — "BSUIR — Belarusian State University …"
+   Design: eduAEduTitle — Inter 18px bold, fill #0F172A, lineHeight 1.3. */
+.edu-degree__title {
+  font-family: var(--font-sans);
+  font-size:   1.125rem;              /* 18px — matches eduAEduTitle fontSize */
+  font-weight: 700;
+  color:       var(--color-text);     /* #0F172A                              */
+  line-height: 1.3;                   /* matches eduAEduTitle lineHeight 1.3  */
+  margin:      0;
+}
+
+/* Degree detail — "Computer Systems and Networks · 2001 — 2006 · Minsk"
+   Design: eduAEduDet — Inter 14px normal, fill #64748B. */
+.edu-degree__detail {
+  font-family: var(--font-sans);
+  font-size:   0.875rem;              /* 14px — matches eduAEduDet fontSize   */
+  font-weight: 400;
+  color:       var(--color-text-muted); /* #64748B                            */
+  line-height: 1.5;
+  margin:      0;
+}
+
+/* ============================================================
+   5. CERTIFICATIONS SUB-SECTION
+   Vertical flex, gap 16px — matches design eduACerts (e9Y9N) gap 16.
+   The 16px gap applies between: label → cert1 → cert2 → …
+   ============================================================ */
+
+.edu-certs {
+  display:        flex;
+  flex-direction: column;
+  gap:            16px;  /* design: eduACerts gap 16px                       */
+}
+
+/* ============================================================
+   6. CERT LIST CONTAINER
+   Inner wrapper for the cert entries. Inherits the 16px gap from
+   .edu-certs so each cert is 16px apart (same as label-to-first-cert).
+   ============================================================ */
+
+.edu-certs__list {
+  display:        flex;
+  flex-direction: column;
+  gap:            0;     /* Gap handled by padding-bottom + border on entries */
+}
+
+/* ============================================================
+   7. CERT ENTRY
+   Vertical flex, gap 4px between name and detail.
+   Design: certN — vertical layout, gap 4.
+   Border-bottom from SPEC separates each entry from the next.
+   Padding-bottom creates breathing room before the border.
+   ============================================================ */
+
+.edu-cert {
+  display:        flex;
+  flex-direction: column;
+  gap:            4px;         /* design: certN gap 4px — name→detail        */
+  padding-bottom: 16px;        /* space above the border-bottom divider       */
+  border-bottom:  1px solid var(--color-border); /* Slate-200 divider        */
+}
+
+/* Remove bottom border and padding from the last cert — clean close */
+.edu-cert:last-child {
+  border-bottom:  none;
+  padding-bottom: 0;
+}
+
+/* ============================================================
+   8. CERT NAME
+   Inter 16px 600, --color-text.
+   Design: certNTitle — fontSize 16, fontWeight 600, fill #0F172A.
+   ============================================================ */
+
+.edu-cert__name {
+  font-family: var(--font-sans);
+  font-size:   1rem;               /* 16px — matches certNTitle fontSize 16   */
+  font-weight: 600;
+  color:       var(--color-text);  /* #0F172A                                 */
+  line-height: 1.3;
+  margin:      0;
+}
+
+/* ============================================================
+   9. CERT DETAIL + EXAM CODE
+   JetBrains Mono 13px normal, --color-text-muted.
+   Design: certNDet — JetBrains Mono 13px, fill #64748B.
+   Format: "Issuer · Month Year" (issuer omitted if empty).
+   Exam code shown as a lighter suffix where present.
+   ============================================================ */
+
+.edu-cert__detail {
+  font-family: var(--font-mono);
+  font-size:   0.8125rem;              /* 13px — matches certNDet fontSize 13 */
+  font-weight: 400;
+  color:       var(--color-text-muted); /* #64748B                            */
+  line-height: 1.3;
+  margin:      0;
+}
+
+/* Exam code — lighter than the issuer/date, purely supplementary info */
+.edu-cert__code {
+  color:     var(--color-text-light);  /* #94A3B8 Slate-400 — softer         */
+  font-size: 0.75rem;                  /* 12px — slightly smaller            */
+}
+
+/* ============================================================
+  10. DARK MODE OVERRIDES
+   Most styles use tokens that auto-update for dark mode.
+   Border-bottom on cert entries updates via --color-border token.
+   No additional rules needed — the token cascade handles it.
+   ============================================================ */
+
+/* Cert entry borders already use var(--color-border) which is
+   overridden to Slate-700 (#334155) in dark mode via dark-mode.css.
+   No explicit overrides needed here. */
+
+/* ============================================================
+  11. RESPONSIVE
+   Section padding is handled by layout.css. This file handles
+   text sizing at smaller breakpoints.
+   ============================================================ */
+
+/* Tablet (≤1024px): slightly reduced type */
+@media (max-width: 1024px) {
+  .edu-degree__title {
+    font-size: 1rem; /* 16px — condensed on tablet */
+  }
+}
+
+/* Mobile (≤768px): compact cert list */
+@media (max-width: 768px) {
+  .edu-degree__title {
+    font-size: 1rem; /* 16px */
+  }
+
+  .edu-cert__name {
+    font-size: 0.9375rem; /* 15px — slight reduction on mobile */
+  }
+
+  .edu-cert {
+    padding-bottom: 12px;
+  }
+}
