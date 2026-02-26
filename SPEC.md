@@ -1076,7 +1076,7 @@ in order. All tasks are assigned to the **Developer** role.
   - `twitter:card: summary_large_image`, `twitter:site`, `twitter:title`, `twitter:description`, `twitter:image`
   - **Done when:** Twitter card tags present; verify with [Twitter Card Validator](https://cards-dev.twitter.com/validator)
 
-- [ ] **18.4** Add JSON-LD Person structured data to `base.njk`
+- [X] **18.4** Add JSON-LD Person structured data to `base.njk`
   - `<script type="application/ld+json">` in `<head>` with the Person schema from Section 8
   - `knowsAbout`: array of skill names from `site.json` or hardcoded top skills
   - **Done when:** JSON-LD is valid; tested with [Google Rich Results Test](https://search.google.com/test/rich-results)
