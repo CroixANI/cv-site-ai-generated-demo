@@ -25,10 +25,11 @@
      ============================================================ */
 
   /* --- Brand / interactive --- */
-  --color-primary:       #4F46E5; /* Indigo-600 — buttons, links, active nav, accents  */
+  --color-primary:       #4F46E5; /* Indigo-600 — buttons, active nav, accents         */
   --color-primary-hover: #4338CA; /* Indigo-700 — hover state for links/buttons        */
   --color-primary-mid:   #6366F1; /* Indigo-500 — role text, secondary skill tags      */
   --color-primary-soft:  #818CF8; /* Indigo-400 — tertiary skill tags, muted accents   */
+  --color-link:          var(--color-primary); /* #4F46E5 light — 6.29:1 on white ✓   */
 
   /* --- Page backgrounds --- */
   --color-bg:            #FFFFFF; /* Main page background                               */
@@ -42,7 +43,8 @@
   /* --- Dark sections (Contact + Footer are dark in Variant A design) --- */
   --color-dark-section:  #0F172A; /* Slate-900 — contact section dark background        */
   --color-footer-bg:     #080F1E; /* Deeper dark — footer background                    */
-  --color-footer-text:   #334155; /* Slate-700 — footer copyright text                  */
+  --color-footer-text:   #94A3B8; /* Slate-400 — footer copyright text — high contrast
+                                     on dark footer bg (#080F1E) — WCAG AA ≥4.5:1 ✓  */
 
   /* --- Text --- */
   --color-text:          #0F172A; /* Slate-900 — headings, body text                    */

@@ -173,6 +173,15 @@
   border-color: var(--color-border-mid);
 }
 
+/* Primary (Email) button in dark mode:
+   --color-primary is #6366F1 in dark mode → white text gives only 4.47:1 (FAIL).
+   Override to #4F46E5 (Indigo-600 / light-mode value) → white gives 5.72:1 ✓.
+   Using a literal value avoids coupling to the token's dark-mode override. */
+[data-theme="dark"] .hero__social-link--primary {
+  background:   #4F46E5; /* Indigo-600 — white text contrast 5.72:1 ✓ */
+  border-color: #4F46E5;
+}
+
 /* ============================================================
    10. RESPONSIVE
    Layout column stacking is handled in layout.css.

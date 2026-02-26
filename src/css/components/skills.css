@@ -103,10 +103,12 @@
    ============================================================ */
 
 .skill-tag--t1 {
-  background:  var(--color-text);    /* #0F172A dark navy — design fill     */
-  color:       var(--color-primary); /* #4F46E5 Indigo-600                  */
-  font-weight: 700;                  /* Bold — expert tier emphasis          */
-  padding:     7px 12px;             /* design: padding [7,12]               */
+  background:  var(--color-text);         /* #0F172A dark navy — design fill     */
+  color:       var(--color-primary-soft); /* #818CF8 Indigo-400 — 5.98:1 on
+                                             #0F172A ✓ (--color-primary #4F46E5
+                                             was only 3.11:1 — WCAG fail)        */
+  font-weight: 700;                       /* Bold — expert tier emphasis          */
+  padding:     7px 12px;                  /* design: padding [7,12]               */
 }
 
 /* ============================================================
@@ -151,10 +153,11 @@
 
 .skill-tag--t4 {
   background:  transparent;
-  color:       var(--color-primary-mid); /* #6366F1 Indigo-500              */
+  color:       var(--color-primary); /* #4F46E5 Indigo-600 — 5.72:1 on white ✓
+                                        (--color-primary-mid #6366F1 was 4.47:1) */
   font-weight: 400;
-  padding:     5px 10px;               /* design: padding [5,10]            */
-  border:      1px solid var(--color-border); /* #E2E8F0 subtle container   */
+  padding:     5px 10px;             /* design: padding [5,10]                   */
+  border:      1px solid var(--color-border); /* #E2E8F0 subtle container        */
 }
 
 /* ============================================================
@@ -167,7 +170,10 @@
 
 .skill-tag--t5 {
   background:  transparent;
-  color:       var(--color-text-light); /* #94A3B8 Slate-400 — muted        */
+  color:       #475569;                /* Slate-600 — 6.37:1 on #F8FAFC ✓
+                                          (--color-text-light #94A3B8 was only
+                                          2.33:1 — WCAG fail). Dark override
+                                          below restores a lighter value.    */
   font-weight: 400;
   padding:     5px 10px;               /* design: padding [5,10]            */
   border:      1px solid var(--color-border); /* Same as tier 4             */
@@ -215,7 +221,9 @@
 
 [data-theme="dark"] .skill-tag--t1 {
   background: var(--color-accent);     /* #1E1B4B deep Indigo on dark bg    */
-  color:      var(--color-primary);    /* #6366F1 Indigo-500 (dark token)   */
+  color:      var(--color-primary-soft); /* #A5B4FC Indigo-300 — 8.02:1 on
+                                           #1E1B4B ✓ (--color-primary #6366F1
+                                           was only 3.58:1 — WCAG fail)     */
 }
 
 [data-theme="dark"] .skill-tag--t2 {

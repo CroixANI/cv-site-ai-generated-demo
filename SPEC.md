@@ -1117,7 +1117,7 @@ in order. All tasks are assigned to the **Developer** role.
   - Each `<section>` has either `aria-label` or is preceded by a heading
   - **Done when:** Zero axe landmark violations
 
-- [ ] **20.2** Audit colour contrast
+- [X] **20.2** Audit colour contrast
   - Check all text/background combinations in both light and dark mode using browser DevTools or Colour Contrast Analyser
   - Normal text: ≥ 4.5:1; large text (≥ 18px bold or ≥ 24px regular): ≥ 3:1
   - Fix any failing combinations by adjusting token values
