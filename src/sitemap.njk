@@ -1,0 +1,26 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{#
+  sitemap.njk
+  Generates /sitemap.xml at build time — a single-page site has one URL entry.
+
+  <loc>         — canonical URL from site.json (absolute, no trailing slash)
+  <lastmod>     — ISO 8601 date of the build; tells search engines when to re-crawl.
+                  Uses Nunjucks' built-in `now` object via the date filter.
+                  Format: YYYY-MM-DD (W3C datetime, date-only is valid for sitemaps).
+  <changefreq>  — "monthly" suits a CV that updates occasionally, not daily.
+  <priority>    — 1.0 is the maximum; appropriate for the only page on the site.
+
+  Spec: https://www.sitemaps.org/protocol.html
+#}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>{{ site.siteUrl }}</loc>
+    <lastmod>{{ build.date }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

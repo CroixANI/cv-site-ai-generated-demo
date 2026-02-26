@@ -1,0 +1,20 @@
+---
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
+{#
+  robots.njk
+  Processed by Eleventy to /robots.txt at build time.
+  Using a Nunjucks template (not a plain .txt passthrough) so that
+  {{ site.siteUrl }} resolves to the correct absolute sitemap URL.
+
+  Rules:
+    User-agent: *   — applies to all crawlers
+    Allow: /        — allow crawling the entire site
+    Sitemap:        — tells crawlers where to find the sitemap
+
+  Update siteUrl in src/_data/site.json if the domain changes.
+#}
+User-agent: *
+Allow: /
+Sitemap: {{ site.siteUrl }}/sitemap.xml
