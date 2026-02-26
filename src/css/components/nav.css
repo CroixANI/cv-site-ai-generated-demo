@@ -252,14 +252,27 @@
    Hidden by default (max-height 0, overflow hidden).
    .nav-open added by nav.js reveals it via max-height animation.
    Guarded by prefers-reduced-motion — instant show/hide if needed.
+
+   KEYBOARD ACCESSIBILITY — visibility pattern:
+   overflow:hidden alone does NOT prevent keyboard focus on child links.
+   A Tab press while the menu is "hidden" would focus an invisible link.
+   Fix: use visibility:hidden on the closed menu so its links are removed
+   from the tab order entirely. The visibility transition is delayed by the
+   same 0.25s as max-height so the element only becomes invisible AFTER
+   the close animation finishes — content remains visible while collapsing.
+   On open, visibility switches to visible immediately (delay 0s) so links
+   become focusable the moment the menu starts opening.
    ============================================================ */
 
 .nav__mobile-menu {
-  overflow:   hidden;
-  max-height: 0;
-  background: var(--color-bg);
-  border-top: 1px solid var(--color-border);
-  transition: max-height 0.25s ease;
+  overflow:    hidden;
+  max-height:  0;
+  visibility:  hidden;          /* Removes links from tab order when closed  */
+  background:  var(--color-bg);
+  border-top:  1px solid var(--color-border);
+  /* max-height animates instantly open, then visibility hides after delay */
+  transition:  max-height 0.25s ease,
+               visibility 0s linear 0.25s; /* delay = animation duration    */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -270,7 +283,10 @@
 
 /* Revealed when nav.js adds .nav-open to .site-header */
 .nav-open .nav__mobile-menu {
-  max-height: 400px; /* Tall enough for 6 links + padding */
+  max-height:  400px;           /* Tall enough for 6 links + padding         */
+  visibility:  visible;         /* Links immediately enter tab order on open  */
+  transition:  max-height 0.25s ease,
+               visibility 0s linear; /* No delay — visible immediately        */
 }
 
 /* ============================================================
