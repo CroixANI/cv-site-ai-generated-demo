@@ -1067,7 +1067,7 @@ in order. All tasks are assigned to the **Developer** role.
   - `<link rel="canonical" href="{{ site.siteUrl }}">`
   - **Done when:** Correct title and description visible in browser tab and page source
 
-- [ ] **18.2** Add Open Graph meta tags to `base.njk`
+- [X] **18.2** Add Open Graph meta tags to `base.njk`
   - `og:title`, `og:description`, `og:image`, `og:url`, `og:type: website`
   - All populated from `site.json`
   - **Done when:** OG tags present; verify with [Open Graph Debugger](https://developers.facebook.com/tools/debug/)
