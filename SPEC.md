@@ -1072,7 +1072,7 @@ in order. All tasks are assigned to the **Developer** role.
   - All populated from `site.json`
   - **Done when:** OG tags present; verify with [Open Graph Debugger](https://developers.facebook.com/tools/debug/)
 
-- [ ] **18.3** Add Twitter Card meta tags to `base.njk`
+- [X] **18.3** Add Twitter Card meta tags to `base.njk`
   - `twitter:card: summary_large_image`, `twitter:site`, `twitter:title`, `twitter:description`, `twitter:image`
   - **Done when:** Twitter card tags present; verify with [Twitter Card Validator](https://cards-dev.twitter.com/validator)
 

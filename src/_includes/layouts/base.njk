@@ -139,7 +139,27 @@
   <meta property="og:description" content="{{ site.description }}">
   <meta property="og:image"       content="{{ site.siteUrl }}{{ site.ogImage }}">
 
-  {# Twitter Card — task 18.3 #}
+  {# ============================================================
+     TWITTER CARD
+     Controls the rich preview shown when this URL is shared on
+     Twitter / X. Twitter reads OG tags as fallbacks, but explicit
+     twitter:* tags give more reliable control.
+
+     twitter:card        — "summary_large_image" shows a big hero image
+                           above the title + description in the tweet card.
+     twitter:site        — the account @handle of the site owner.
+     twitter:title       — same as og:title (≤70 chars recommended).
+     twitter:description — same as og:description (≤200 chars recommended).
+     twitter:image       — same absolute URL as og:image.
+
+     All values come from site.json — update there to propagate everywhere.
+     ============================================================ #}
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:site"        content="{{ site.twitterHandle }}">
+  <meta name="twitter:title"       content="{{ site.name }} — {{ site.title }}">
+  <meta name="twitter:description" content="{{ site.description }}">
+  <meta name="twitter:image"       content="{{ site.siteUrl }}{{ site.ogImage }}">
+
   {# JSON-LD structured data — task 18.4 #}
 
 </head>
