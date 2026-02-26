@@ -164,6 +164,10 @@
       type="image/webp"
     >
     {# JPEG fallback — for browsers without WebP support #}
+    {# fetchpriority="high" tells the browser to fetch this at highest
+       priority. Lighthouse lcp-discovery-insight flagged its absence in
+       both before/after reports. Without it the browser gives the image
+       normal priority, delaying paint by ~1.9 s (Element Render Delay). #}
     <img
       class="hero__photo"
       src="{{ '/assets/profile.jpg' | url }}"
@@ -171,6 +175,7 @@
       width="440"
       height="520"
       loading="eager"
+      fetchpriority="high"
     >
   </picture>
 
