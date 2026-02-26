@@ -110,10 +110,16 @@
   <meta name="description" content="{{ site.description }}">
 
   {# ============================================================
-     SEO: CANONICAL, OPEN GRAPH, TWITTER CARD, JSON-LD
-     These are added in tasks 18.1–18.4. Placeholders only.
+     SEO: CANONICAL
+     Points search engines at the single authoritative URL for this
+     CV page. siteUrl is set in src/_data/site.json and should be
+     updated if the site moves to a custom domain.
      ============================================================ #}
-  {# <link rel="canonical" href="{{ site.siteUrl }}"> #}
+  <link rel="canonical" href="{{ site.siteUrl }}">
+
+  {# ============================================================
+     OPEN GRAPH, TWITTER CARD, JSON-LD — task 18.2 / 18.3 / 18.4
+     ============================================================ #}
   {# Open Graph — task 18.2 #}
   {# Twitter Card — task 18.3 #}
   {# JSON-LD structured data — task 18.4 #}

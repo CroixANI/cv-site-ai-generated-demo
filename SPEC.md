@@ -1061,7 +1061,7 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 18 — SEO, Meta Tags & Structured Data
 
-- [ ] **18.1** Add `<title>` and `<meta description>` to `base.njk`
+- [X] **18.1** Add `<title>` and `<meta description>` to `base.njk`
   - `<title>{{ site.name }} — {{ site.title }}</title>`
   - `<meta name="description" content="{{ site.description }}">`
   - `<link rel="canonical" href="{{ site.siteUrl }}">`
