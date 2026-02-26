@@ -1157,7 +1157,7 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 22 — Custom Domain Reference (Documentation Only)
 
-- [ ] **22.1** Create `CUSTOM_DOMAIN_GUIDE.md`
+- [X] **22.1** Create `CUSTOM_DOMAIN_GUIDE.md`
   - **Step 1 — Purchase a domain:**
     Recommended registrars: Cloudflare Registrar (at-cost), Namecheap, or Google Domains.
     Suggested domain: `nichiporovich.dev` or `nichiporovich.com` (check availability).

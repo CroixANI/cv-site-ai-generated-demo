@@ -123,6 +123,13 @@ module.exports = function (eleventyConfig) {
   // Vanilla JS ES module files — served directly from /js/
   eleventyConfig.addPassthroughCopy("src/js");
 
+  // CNAME file for GitHub Pages custom domain (task 22.1).
+  // The file does not exist in the repo by default — it must be created
+  // by the developer when a custom domain is configured, following the
+  // steps in CUSTOM_DOMAIN_GUIDE.md. Eleventy will copy it to _site/CNAME
+  // automatically once the file exists in src/.
+  eleventyConfig.addPassthroughCopy("src/CNAME");
+
   // ------------------------------------------------------------------
   // SHORTCODES
   // Both shortcodes are evaluated at build time — the output is a
