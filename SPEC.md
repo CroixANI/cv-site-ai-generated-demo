@@ -1081,7 +1081,7 @@ in order. All tasks are assigned to the **Developer** role.
   - `knowsAbout`: array of skill names from `site.json` or hardcoded top skills
   - **Done when:** JSON-LD is valid; tested with [Google Rich Results Test](https://search.google.com/test/rich-results)
 
-- [ ] **18.5** Add `robots.txt` and generate `sitemap.xml`
+- [X] **18.5** Add `robots.txt` and generate `sitemap.xml`
   - Create `src/robots.txt` (passthrough copied): `User-agent: * \nAllow: /\nSitemap: {{ site.siteUrl }}/sitemap.xml`
   - Create `src/sitemap.njk` with `permalink: /sitemap.xml` outputting XML with the site URL and last-modified date
   - **Done when:** `/robots.txt` and `/sitemap.xml` accessible after deployment; sitemap contains the site URL
