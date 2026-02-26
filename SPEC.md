@@ -1111,7 +1111,7 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 20 — Accessibility Audit
 
-- [ ] **20.1** Audit ARIA landmarks and semantic structure
+- [X] **20.1** Audit ARIA landmarks and semantic structure
   - Open axe DevTools browser extension on the deployed site
   - Verify: `<header>`, `<nav aria-label>`, `<main id="main-content">`, `<footer>` all present
   - Each `<section>` has either `aria-label` or is preceded by a heading
