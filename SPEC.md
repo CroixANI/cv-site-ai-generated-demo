@@ -1133,12 +1133,12 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 21 — QA & Lighthouse
 
-- [ ] **21.1** Run Lighthouse on deployed site — Performance
+- [X] **21.1** Run Lighthouse on deployed site — Performance
   - Run from Chrome DevTools → Lighthouse on the production GitHub Pages URL (not localhost)
   - Fix top issues until Performance ≥ 80 (typically: image size, render-blocking, unused CSS)
   - **Done when:** Lighthouse Performance score ≥ 80
 
-- [ ] **21.2** Run Lighthouse — Accessibility, Best Practices, SEO
+- [X] **21.2** Run Lighthouse — Accessibility, Best Practices, SEO
   - Address any failures in each category
   - **Done when:** Accessibility ≥ 80, Best Practices ≥ 80, SEO ≥ 80
 

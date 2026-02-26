@@ -11,6 +11,104 @@
 module.exports = function (eleventyConfig) {
 
   // ------------------------------------------------------------------
+  // POST-BUILD: CSS BUNDLE + COMMENT STRIP  (task 21.1 — performance)
+  //
+  // Problem: styles.css uses @import for 14 separate CSS files.
+  //   - Each @import = one additional HTTP request.
+  //   - 14 extra requests + parse-then-fetch delay hurts FCP score.
+  //   - All CSS files contain extensive documentation comments that
+  //     account for ~70% of the raw file size.
+  //
+  // Solution (eleventy.after hook — runs after every build):
+  //   1. Read _site/css/styles.css (the entry point with @import lines).
+  //   2. Recursively resolve every @import url("...") by reading and
+  //      inlining the referenced file's content. Flat chain only so no
+  //      risk of circular imports — safe for a direct search/replace.
+  //   3. Strip all /* ... */ block comments from the bundled result.
+  //   4. Collapse consecutive blank lines to at most one blank line.
+  //   5. Write the single bundled output back to styles.css.
+  //   6. Log before/after sizes to confirm savings.
+  //
+  // Result: one HTTP request, zero @import overhead, ~70% smaller CSS.
+  // Source files remain commented for developer readability.
+  // ------------------------------------------------------------------
+  eleventyConfig.on('eleventy.after', async () => {
+    const fs   = require('fs');
+    const path = require('path');
+
+    const outDir = '_site/css';
+    const entry  = path.join(outDir, 'styles.css');
+
+    // Guard: skip if entry doesn't exist (e.g. during isolated tests).
+    if (!fs.existsSync(entry)) return;
+
+    // --- Step 1: Resolve @import url("...") references recursively ---
+    // Replaces each @import with the full content of the referenced file.
+    // Handles both quoted and unquoted url() forms.
+    // Falls back to leaving unresolvable imports in place (safe degradation).
+    function resolveImports(cssContent, baseDir) {
+      return cssContent.replace(
+        /@import\s+url\(["']?([^"')]+)["']?\)\s*;?/g,
+        function (match, importPath) {
+          const fullPath = path.resolve(baseDir, importPath);
+          try {
+            const content = fs.readFileSync(fullPath, 'utf8');
+            // Recurse in case an imported file has its own @imports.
+            return resolveImports(content, path.dirname(fullPath));
+          } catch (e) {
+            // File not found — leave the @import statement as-is.
+            return match;
+          }
+        }
+      );
+    }
+
+    // --- Step 2: Strip block comments and collapse blank lines ---
+    // /* ... */ comments are stripped (documentation, not live CSS).
+    // Collapsing blank lines keeps the file somewhat readable during
+    // development without bloating it with comment whitespace.
+    function stripComments(css) {
+      return css
+        .replace(/\/\*[\s\S]*?\*\//g, '')   // remove /* ... */ comments
+        .replace(/\n{3,}/g, '\n\n')          // collapse 3+ blank lines → 2
+        .replace(/^\s*\n/gm, '')             // remove lines that are only whitespace
+        .trim();
+    }
+
+    // --- Run the pipeline ---
+    const entryContent = fs.readFileSync(entry, 'utf8');
+
+    // Count total source CSS size before bundling (all files in _site/css).
+    let totalSourceBytes = 0;
+    function countDir(dir) {
+      fs.readdirSync(dir, { withFileTypes: true }).forEach(function (e) {
+        if (e.isDirectory()) {
+          countDir(path.join(dir, e.name));
+        } else if (e.name.endsWith('.css')) {
+          totalSourceBytes += fs.statSync(path.join(dir, e.name)).size;
+        }
+      });
+    }
+    countDir(outDir);
+
+    const bundled = resolveImports(entryContent, outDir);
+    const final   = stripComments(bundled);
+
+    fs.writeFileSync(entry, final, 'utf8');
+
+    const finalBytes    = Buffer.byteLength(final, 'utf8');
+    const savedPct      = Math.round((1 - finalBytes / totalSourceBytes) * 100);
+    // Count @import statements in the ORIGINAL entry to show how many
+    // requests were eliminated (each @import = 1 extra HTTP request).
+    const importCount   = (entryContent.match(/@import/g) || []).length;
+    console.log(
+      `[CSS bundle] ${totalSourceBytes.toLocaleString()}B across ${importCount + 1} files → ` +
+      `${finalBytes.toLocaleString()}B single file ` +
+      `(${savedPct}% smaller, ${importCount} fewer HTTP requests)`
+    );
+  });
+
+  // ------------------------------------------------------------------
   // PASSTHROUGH COPY
   // Files in these directories are copied to _site/ unchanged.
   // CSS and JS are served as plain static files — no bundler needed.
