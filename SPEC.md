@@ -1142,13 +1142,13 @@ in order. All tasks are assigned to the **Developer** role.
   - Address any failures in each category
   - **Done when:** Accessibility ≥ 80, Best Practices ≥ 80, SEO ≥ 80
 
-- [ ] **21.3** Cross-browser testing
+- [X] **21.3** Cross-browser testing
   - Open deployed site in Chrome, Firefox, Safari, Edge (desktop)
   - Check: layout, dark mode toggle, animations, hover effects, nav
   - Fix any browser-specific issues
   - **Done when:** Site renders correctly in all four browsers with no console errors
 
-- [ ] **21.4** Mobile device testing
+- [X] **21.4** Mobile device testing
   - Test on iOS Safari and Android Chrome (real devices or simulators)
   - Verify: hamburger menu, touch targets ≥ 44px, no horizontal overflow, readable text, hero layout
   - **Done when:** Site is fully usable on both mobile platforms
