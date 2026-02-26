@@ -1090,20 +1090,20 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 19 — Performance Optimisation
 
-- [ ] **19.1** Optimise profile photo
+- [X] **19.1** Optimise profile photo
   - Resize `profile.jpg` to max 600px × 600px if larger (use any image tool)
   - Compress to ≤ 150KB
   - Create a WebP version (`profile.webp`) using a conversion tool (e.g., `cwebp`, Squoosh, or online converter)
   - Update `hero.njk` to use `<picture>`: WebP source + JPEG fallback
   - **Done when:** WebP served to supporting browsers; photo file ≤ 150KB; hero image loads quickly
 
-- [ ] **19.2** Optimise font loading
+- [X] **19.2** Optimise font loading
   - Verify Google Fonts URL includes `&display=swap`
   - Profile photo `<img>` tag: add `loading="eager"` (it's LCP, should not be lazy-loaded)
   - All other images below the fold: `loading="lazy"`
   - **Done when:** Inter font loads without layout shift; no CLS from font loading
 
-- [ ] **19.3** Load JavaScript files with `defer`
+- [X] **19.3** Load JavaScript files with `defer`
   - All `<script>` tags in `base.njk` (except the inline theme initialisation) use `defer` attribute
   - **Done when:** No render-blocking JavaScript; scripts load after HTML parsing
 

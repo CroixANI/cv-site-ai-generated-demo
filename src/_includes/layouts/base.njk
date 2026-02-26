@@ -84,6 +84,19 @@
   >
 
   {# ============================================================
+     LCP IMAGE PRELOAD
+     The profile photo is the Largest Contentful Paint element.
+     Preloading it tells the browser to fetch it immediately during
+     HTML parsing — before the CSS and hero.njk are processed.
+     as="image" + type="image/webp" targets only WebP-capable browsers;
+     non-WebP browsers will ignore this hint and fetch the JPEG fallback.
+     ============================================================ #}
+  <link rel="preload"
+        href="{{ '/assets/profile.webp' | url }}"
+        as="image"
+        type="image/webp">
+
+  {# ============================================================
      MAIN STYLESHEET
      Single <link> loads the full CSS @import chain via styles.css:
        tokens → dark-mode → reset → base → layout → animations → components
