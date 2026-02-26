@@ -118,9 +118,27 @@
   <link rel="canonical" href="{{ site.siteUrl }}">
 
   {# ============================================================
-     OPEN GRAPH, TWITTER CARD, JSON-LD — task 18.2 / 18.3 / 18.4
+     OPEN GRAPH
+     Controls how this page appears when shared on Facebook, LinkedIn,
+     Slack, iMessage, and any other OG-aware platform.
+
+     og:title       — full "Name — Role" label shown in link previews
+     og:description — the site.description summary sentence
+     og:image       — absolute URL to the profile photo (1200×630 ideal;
+                       profile.jpg is 440×520 — acceptable for most platforms)
+     og:url         — canonical URL, matches <link rel="canonical">
+     og:type        — "website" (not "article") — correct for a CV page
+
+     Note: og:image must be an absolute URL. We prepend site.siteUrl
+     (no trailing slash) to the asset path so it resolves correctly on
+     both GitHub Pages and a future custom domain.
      ============================================================ #}
-  {# Open Graph — task 18.2 #}
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="{{ site.siteUrl }}">
+  <meta property="og:title"       content="{{ site.name }} — {{ site.title }}">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:image"       content="{{ site.siteUrl }}{{ site.ogImage }}">
+
   {# Twitter Card — task 18.3 #}
   {# JSON-LD structured data — task 18.4 #}
 
