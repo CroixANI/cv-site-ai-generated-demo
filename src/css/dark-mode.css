@@ -20,10 +20,11 @@
      Indigo shifts lighter to maintain WCAG AA contrast on dark surfaces.
      ============================================================ */
 
-  --color-primary:       #6366F1; /* Indigo-500 — lighter indigo for dark bg contrast   */
+  --color-primary:       #6366F1; /* Indigo-500 — buttons on dark bg                    */
   --color-primary-hover: #818CF8; /* Indigo-400 — hover state on dark bg                */
   --color-primary-mid:   #818CF8; /* Indigo-400 — role text on dark surfaces             */
   --color-primary-soft:  #A5B4FC; /* Indigo-300 — softer accents on dark                 */
+  --color-link:          var(--color-primary-mid); /* #818CF8 — 5.98:1 on #0F172A ✓    */
 
   /* ============================================================
      COLOURS — backgrounds
@@ -50,7 +51,7 @@
 
   --color-dark-section:  #080F1E; /* Deeper dark — contact section in dark mode          */
   --color-footer-bg:     #040810; /* Deepest dark — footer in dark mode                  */
-  --color-footer-text:   #475569; /* Slate-600 — footer text in dark mode                */
+  --color-footer-text:   #94A3B8; /* Slate-400 — footer text in dark mode — 7.82:1 ✓    */
 
   /* ============================================================
      COLOURS — text

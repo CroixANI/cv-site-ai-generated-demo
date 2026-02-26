@@ -118,7 +118,8 @@ small,
    ============================================================ */
 
 a {
-  color:           var(--color-primary);
+  /* --color-link: #4F46E5 light (6.29:1 on white) / #818CF8 dark (5.98:1 on #0F172A) */
+  color:           var(--color-link);
   text-decoration: none;
   transition:      color 0.15s ease;
 }
@@ -226,7 +227,10 @@ section[id] {
 }
 
 .section--dark p {
-  color: var(--color-text-muted); /* Muted text stays readable on dark  */
+  /* Hardcoded Slate-400 (#94A3B8) — .section--dark always has a dark background
+     (#0F172A / #080F1E) regardless of theme, so we need a light colour here.
+     Using a token would invert in dark mode; direct value ensures WCAG AA ≥4.5:1. */
+  color: #94A3B8; /* 6.96:1 on #0F172A · >10:1 on #080F1E ✓ */
 }
 
 /* ============================================================

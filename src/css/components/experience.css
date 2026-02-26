@@ -186,9 +186,10 @@
   margin:      0;
 }
 
-/* Current role — Indigo-500 to match design exp1Role fill #6366F1 */
+/* Current role — Indigo-600 (#4F46E5) on surface bg (#F8FAFC) = 5.47:1 ✓
+   Original design calls for #6366F1 (Indigo-500) but that gives 4.27:1 — WCAG fail. */
 .exp__role--current {
-  color: var(--color-primary-mid); /* #6366F1 Indigo-500                       */
+  color: var(--color-primary); /* #4F46E5 Indigo-600 — 5.47:1 on #F8FAFC ✓  */
 }
 
 /* "Current" badge — small Indigo chip next to the role title */
