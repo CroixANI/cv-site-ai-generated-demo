@@ -660,11 +660,11 @@ in order. All tasks are assigned to the **Developer** role.
   - Create `.github/workflows/deploy.yml` with the full content from Section 11
   - **Done when:** File exists with valid YAML; workflow triggers on push to `main`
 
-- [ ] **1.2** Enable GitHub Pages via Actions in repository settings
+- [X] **1.2** Enable GitHub Pages via Actions in repository settings
   - Navigate to repository Settings → Pages → Source → select **GitHub Actions**
   - **Done when:** GitHub Pages source is set to "GitHub Actions" (not a branch)
 
-- [ ] **1.3** Push to `main` and verify first deployment
+- [X] **1.3** Push to `main` and verify first deployment
   - Commit and push all files created in Phase 0
   - Monitor the Actions tab — confirm workflow runs and succeeds
   - **Done when:** Site is accessible at `https://CroixANI.github.io/[repo-name]/` and displays the placeholder page
@@ -1157,7 +1157,7 @@ in order. All tasks are assigned to the **Developer** role.
 
 ### Phase 22 — Custom Domain Reference (Documentation Only)
 
-- [ ] **22.1** Create `CUSTOM_DOMAIN_GUIDE.md`
+- [X] **22.1** Create `CUSTOM_DOMAIN_GUIDE.md`
   - **Step 1 — Purchase a domain:**
     Recommended registrars: Cloudflare Registrar (at-cost), Namecheap, or Google Domains.
     Suggested domain: `nichiporovich.dev` or `nichiporovich.com` (check availability).
