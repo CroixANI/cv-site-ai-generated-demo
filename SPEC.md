@@ -1123,7 +1123,7 @@ in order. All tasks are assigned to the **Developer** role.
   - Fix any failing combinations by adjusting token values
   - **Done when:** All text passes contrast requirements in both themes
 
-- [ ] **20.3** Audit keyboard navigation and focus indicators
+- [X] **20.3** Audit keyboard navigation and focus indicators
   - Tab through the entire page — verify: skip link appears first, all links/buttons reachable, no focus traps
   - Focus ring must be visible on every interactive element (nav links, toggle, cards with links)
   - Hamburger menu must be fully keyboard-operable (open, navigate links, close with Escape)
