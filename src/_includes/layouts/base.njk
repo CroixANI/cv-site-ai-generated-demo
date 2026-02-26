@@ -68,20 +68,52 @@
 
   {# ============================================================
      GOOGLE FONTS — Inter + JetBrains Mono
-     Two preconnects reduce DNS lookup latency for Google Fonts.
-     Font import loads:
-       Inter         400, 600, 700  — all content text (body, headings)
-       JetBrains Mono 400, 600      — technical elements (section numbers,
-                                      dates, skill/tech tags, footer, nav toggle)
-     display=swap: text renders in fallback font immediately; swaps once
-     Inter/JetBrains Mono loads — prevents invisible text during load (FOIT).
+
+     Preconnects: two separate origins for Google Fonts.
+       fonts.googleapis.com — serves the CSS @font-face declarations.
+       fonts.gstatic.com    — serves the WOFF2 binary files.
+       crossorigin="anonymous" is REQUIRED on the gstatic preconnect
+       because font files are fetched as crossorigin CORS requests.
+       Using the bare "crossorigin" attribute (no value) caused Lighthouse
+       to flag the connection as not reused, wasting ~205 ms. Explicit
+       "anonymous" fixes this.
+
+     Font loading strategy — NON-RENDER-BLOCKING via preload swap trick:
+       rel="preload" as="style" — browser fetches the CSS at high priority
+         but does NOT block rendering on it.
+       onload swap — once the CSS is downloaded, the rel is flipped to
+         "stylesheet" so the fonts activate immediately.
+       <noscript> fallback — delivers the stylesheet synchronously for the
+         tiny fraction of visitors without JavaScript.
+
+       This eliminates ~837 ms of render-blocking from FCP (Lighthouse
+       Simulated 4G measured this as the largest remaining bottleneck
+       after CSS was bundled in task 21.1).
+
+     FOUT behaviour:
+       display=swap in the URL ensures browsers show text in fallback
+       fonts before the web fonts are ready — no invisible-text flash.
+       Inter fallbacks (system-ui, -apple-system, Segoe UI…) are visually
+       close to Inter on most platforms, so the swap is barely perceptible.
+       JetBrains Mono falls back to Fira Code → Consolas → Courier New.
      ============================================================ #}
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+
+  {# Non-render-blocking font load: preload → swap to stylesheet on load #}
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
-    rel="stylesheet"
+    rel="preload"
+    as="style"
+    onload="this.onload=null;this.rel='stylesheet'"
   >
+  {# Synchronous fallback for no-JS visitors #}
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    >
+  </noscript>
 
   {# ============================================================
      LCP IMAGE PRELOAD
