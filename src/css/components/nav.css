@@ -63,6 +63,9 @@
    3. BRAND — monogram + name
    Flex row, gap 10px (matches design navABrand gap).
    No underline; inherits cursor pointer from reset.css.
+   align-self: stretch — makes the entire brand link fill the full
+   64px nav height. This creates a large touch target on mobile
+   without any visible change to the layout.
    ============================================================ */
 
 .nav__brand {
@@ -71,6 +74,11 @@
   gap:         10px; /* navABrand gap: 10px */
   text-decoration: none;
   flex-shrink: 0;
+  /* Fill full nav height → large tap target without visual change */
+  align-self:  stretch;
+  /* min-width ensures the tap target meets 44px even when the name
+     text is hidden on small mobile (only the 32px monogram shows) */
+  min-width:   44px;
 }
 
 /* ============================================================
@@ -211,8 +219,9 @@
   justify-content: center;
   align-items:    center;
   gap:            5px;
-  width:          36px;
-  height:         36px;
+  /* 44×44px — minimum touch target per WCAG 2.5.8 / Apple HIG */
+  width:          44px;
+  height:         44px;
   background:     transparent;
   border:         none;
   cursor:         pointer;
@@ -392,5 +401,13 @@
   /* Hide full name on small mobile — monogram alone is sufficient */
   .nav__name {
     display: none;
+  }
+
+  /* Ensure theme toggle meets 44px minimum touch target on mobile.
+     The desktop pill uses padding: 6px 14px (34px total height) which
+     matches the design spec. On mobile we enforce 44px minimum height
+     while keeping the label and padding visually unchanged. */
+  .nav__toggle-theme {
+    min-height: 44px;
   }
 }
