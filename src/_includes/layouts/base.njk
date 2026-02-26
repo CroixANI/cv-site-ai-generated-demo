@@ -160,7 +160,48 @@
   <meta name="twitter:description" content="{{ site.description }}">
   <meta name="twitter:image"       content="{{ site.siteUrl }}{{ site.ogImage }}">
 
-  {# JSON-LD structured data — task 18.4 #}
+  {# ============================================================
+     JSON-LD — Person structured data
+     Helps Google understand this is a professional CV page and
+     enables rich results in search. Schema.org Person type.
+
+     Fields:
+       name        — full name from site.json
+       jobTitle    — current role from site.json
+       email       — mailto: URI (schema.org convention)
+       url         — canonical page URL
+       image       — absolute URL to profile photo
+       sameAs      — array of verified social profile URLs;
+                     Google uses these to link the Knowledge Panel
+       knowsAbout  — top skills (weight ≥ 7 from skills content);
+                     hardcoded here so the JSON stays valid without
+                     a Nunjucks loop inside a <script> block
+
+     JSON must be minified-safe (no template tags inside the JSON
+     values — all values come from site.json or are hardcoded strings).
+     ============================================================ #}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "{{ site.name }}",
+    "jobTitle": "{{ site.title }}",
+    "email": "mailto:{{ site.email }}",
+    "url": "{{ site.siteUrl }}",
+    "image": "{{ site.siteUrl }}{{ site.ogImage }}",
+    "sameAs": [
+      "{{ site.linkedin }}",
+      "{{ site.twitter }}",
+      "{{ site.github }}"
+    ],
+    "knowsAbout": [
+      "C#", ".NET", ".NET Core", "Azure",
+      "SharePoint", "ASP.NET MVC", "SQL Server",
+      "JavaScript", "TypeScript", "Git",
+      "Cloud Architecture", "Enterprise Content Management"
+    ]
+  }
+  </script>
 
 </head>
 
