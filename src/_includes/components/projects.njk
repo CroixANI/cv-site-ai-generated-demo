@@ -1,122 +1,53 @@
 {#
   projects.njk
-  Featured Projects section — Variant A — Code Native.
-
-  Design source: cv-designs/Designs.pen → "Projects" frame (3NCAl)
-    Padding: 80/120px (via .section--projects + .section in layout.css)
-    Gap:     32px between header/title/grid (via .section--projects in layout.css)
-    Bg:      #FFFFFF / --color-bg
+  Featured Projects section — OP_TERMINAL design system.
 
   Structure:
-    1. Section header row  — "04" · Indigo line · "Projects" label
-    2. Section title        — "Featured Projects" (h2, 32px)
-    3. Projects grid        — 5 project cards, responsive 3→2→1 column grid
-       Each card:
-         a. Date range  — JetBrains Mono 12px (Indigo if featured, muted if past)
-         b. Title (h3)  — Inter 18px bold, --color-text
-         c. Body        — rendered markdown (bullet list of achievements)
-         d. Tech tags   — JetBrains Mono 11px chips, looped from technologies array
+    <section id="projects" class="section section--lift">
+      <header class="section-header">  — "04 // OPS" h2 + lime accent-bar
+      <div class="proj-grid">          — 2-column card grid
+        <article class="proj-card">    — period · title h3 · body · #hashtag chips
 
-  Card background rotation (cycling by loop.index % 3):
-    index % 3 == 1 → project-card--featured  (Indigo-50 #EEF2FF = --color-accent)
-    index % 3 == 0 → project-card--alt       (Purple-50 #F5F3FF = --color-accent-alt)
-    else           → project-card--default   (white #FFFFFF = --color-bg + border)
-
-  Featured-card treatment (order 1 / Luware):
-    - Indigo date (vs muted for past cards)
-    - Brighter Indigo tech tag text
-
-  Data source:
-    collections.projects sorted by data.order (1 = most recent = Luware)
+  Card variant:
+    order 1 (featured) → proj-card--featured  (lime-tint bg, stronger border)
+    all others         → default              (lift bg, hairline border)
 #}
 
-<section id="projects" class="section section--projects" aria-label="Featured Projects">
+<section id="projects" class="section section--lift" aria-labelledby="projects-heading" data-animate>
 
-  {# ============================================================
-     1. SECTION HEADER ROW
-     Design: projAHdr (zrzhd) — gap 12px.
-     "04" JetBrains Mono 12px 600 Indigo · line · "Projects" muted.
-     ============================================================ #}
-  <div class="section-header" aria-hidden="true">
-    <span class="section-number">04</span>
-    <span class="section-line"></span>
-    <span class="section-label">Projects</span>
-  </div>
+  <header class="section-header">
+    <h2 id="projects-heading">04 // OPS</h2>
+    <span class="accent-bar" aria-hidden="true"></span>
+  </header>
 
-  {# ============================================================
-     2. SECTION TITLE (h2)
-     Design: projATitle (tWNwo) — Inter 32px bold, #0F172A.
-     base.css h2 is already 32px bold — no override needed.
-     ============================================================ #}
-  <h2 class="projects__title">Featured Projects</h2>
-
-  {# ============================================================
-     3. PROJECTS GRID
-     Five project cards in a responsive CSS grid:
-       Desktop (>1024px):  3 columns
-       Tablet  (≤1024px):  2 columns
-       Mobile  (≤768px):   1 column
-     Card bg rotates every 3 cards (featured → default → alt → …).
-     ============================================================ #}
-  <div class="projects-grid">
+  <div class="proj-grid">
 
     {% for project in collections.projects | sort(false, false, 'data.order') %}
 
-      {# Compute background variant from loop position (1-based) #}
-      {% if loop.index % 3 == 1 %}
-        {% set cardMod = "project-card--featured" %}
-      {% elif loop.index % 3 == 0 %}
-        {% set cardMod = "project-card--alt" %}
-      {% else %}
-        {% set cardMod = "project-card--default" %}
-      {% endif %}
-
-      {# ============================================================
-         PROJECT CARD
-         flex column, gap 16px, padding 28/32, radius 8px.
-         Design: cardN — cornerRadius 8, gap 16, padding [28,32].
-         ============================================================ #}
-      <article class="project-card {{ cardMod }}"
+      <article class="proj-card{% if loop.index == 1 %} proj-card--featured{% endif %}"
                aria-label="{{ project.data.title }}"
-               data-animate data-animate-delay="{{ loop.index % 3 or 3 }}">
+               data-animate data-animate-delay="{{ loop.index }}">
 
-        {# --------------------------------------------------------
-           DATE RANGE
-           Design: cardNPeriod — JetBrains Mono 12px.
-           Indigo on featured card, muted on past cards.
-           "Present" shown when endDate is empty/falsy.
-           -------------------------------------------------------- #}
-        <p class="project-card__period">
-          {{ project.data.startDate }}
+        {# ── Date range ── #}
+        <p class="proj-period">
+          {{- project.data.startDate -}}
           {%- if project.data.endDate %} — {{ project.data.endDate }}
           {%- else %} — Present
           {%- endif %}
         </p>
 
-        {# --------------------------------------------------------
-           TITLE (h3)
-           Design: cardNTitle — Inter 18px bold, #0F172A.
-           Semantic h3 inside the section (h2 is the section title).
-           -------------------------------------------------------- #}
-        <h3 class="project-card__title">{{ project.data.title }}</h3>
+        {# ── Project title ── #}
+        <h3 class="proj-title">{{ project.data.title }}</h3>
 
-        {# --------------------------------------------------------
-           BODY — rendered markdown from the .md file
-           Design: cardNDesc — Inter 14px normal, #64748B, lh 1.6.
-           Contains achievement bullet points from the content file.
-           -------------------------------------------------------- #}
-        <div class="project-card__body">
+        {# ── Body — rendered markdown ── #}
+        <div class="proj-body">
           {{ project.content | safe }}
         </div>
 
-        {# --------------------------------------------------------
-           TECH TAGS
-           Design: cardNTech — JetBrains Mono 11px, Indigo text.
-           Each tech is a separate chip (allows flex-wrap).
-           -------------------------------------------------------- #}
-        <div class="project-card__tech" aria-label="Technologies used">
+        {# ── Tech tags — #hashtag style ── #}
+        <div class="proj-tech" aria-label="Technologies used">
           {% for tech in project.data.technologies %}
-            <span class="tech-tag">{{ tech }}</span>
+            <span class="proj-tag">#{{ tech }}</span>
           {% endfor %}
         </div>
 
@@ -124,6 +55,6 @@
 
     {% endfor %}
 
-  </div>{# /.projects-grid #}
+  </div>{# /.proj-grid #}
 
 </section>
