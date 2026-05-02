@@ -1,0 +1,46 @@
+{#
+  sidebar.njk
+  Fixed left sidebar — OP_TERMINAL design system.
+
+  Structure:
+    <aside aria-label>   — fixed 256px, full page height below topnav
+      .sidebar-header    — [USER_AUTH] label + ID: 779-MARATHON tag
+      <nav aria-label>   — six section links; .active set by nav.js IntersectionObserver
+      .sidebar-status    — decorative ASCII status block (aria-hidden)
+#}
+
+<aside class="sidebar" aria-label="Page sections">
+
+  {# ============================================================
+     HEADER — operative ID tags
+     ============================================================ #}
+  <div class="sidebar-header">
+    <p class="sidebar-auth">[USER_AUTH]</p>
+    <p class="sidebar-id">ID: 779-MARATHON</p>
+  </div>
+
+  {# ============================================================
+     SECTION NAVIGATION
+     Active state (.active class) added by IntersectionObserver in nav.js.
+     ============================================================ #}
+  <nav aria-label="Page sections">
+    <ul class="sidebar-nav" role="list">
+      <li><a href="#about"      class="sidebar-nav-link">01 // ABOUT</a></li>
+      <li><a href="#skills"     class="sidebar-nav-link">02 // SKILLS</a></li>
+      <li><a href="#experience" class="sidebar-nav-link">03 // EXP</a></li>
+      <li><a href="#projects"   class="sidebar-nav-link">04 // OPS</a></li>
+      <li><a href="#education"  class="sidebar-nav-link">05 // DATA</a></li>
+      <li><a href="#contact"    class="sidebar-nav-link">06 // COMM</a></li>
+    </ul>
+  </nav>
+
+  {# ============================================================
+     STATUS BLOCK — decorative ASCII chrome
+     ============================================================ #}
+  <div class="sidebar-status" aria-hidden="true">
+<pre>SYSTEM STATUS: OPTIMAL
+ENCRYPTION: AES-256
+LOCATION: MARATHON_STN</pre>
+  </div>
+
+</aside>

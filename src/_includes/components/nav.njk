@@ -1,122 +1,57 @@
 {#
   nav.njk
-  Sticky top navigation bar — Variant A — Code Native.
+  Fixed top navigation bar — OP_TERMINAL design system.
 
-  Design source: cv-designs/Designs.pen → "Nav" frame (L8IGt)
-    Height:  64px (--nav-height token)
-    Padding: 0 120px horizontal (--section-padding-x)
-    Bg:      #FFFFFF / #1E293B dark (--color-bg / --color-surface)
-    Brand:   32×32 Indigo monogram + full name in JetBrains Mono 13px
-    Links:   6 × Inter 13px, muted (#64748B), gap 24px
-    Toggle:  "◑ Dark" / "◑ Light" pill, JetBrains Mono 12px, radius 6px
-
-  Sections:
-    1. <header> / <nav>  — landmark, skip-link target, sticky positioning
-    2. Brand             — monogram + name, links to #hero
-    3. Desktop nav links — About · Skills · Experience · Projects · Education · Contact
-    4. Theme toggle      — two CSS-swapped labels (dark/light), JS sets aria-label
-    5. Hamburger button  — mobile only (hidden on desktop via nav.css)
-    6. Mobile menu       — full-width dropdown, hidden by default
+  Structure:
+    <header role="banner"> — landmark, z-index 100, fixed 56px
+      Wordmark link         — [OP_TERMINAL_V.04] in Space Grotesk lime
+      <nav aria-label>      — two primary anchor links (DECRYPT, ARCHIVE)
+      Right tools area      — theme switcher + decorative icon buttons
 #}
 
-<header class="site-header">
-  <nav class="nav" aria-label="Main navigation">
+<header class="topnav" role="banner">
 
-    {# ============================================================
-       BRAND — monogram square + full name
-       Clicking the brand scrolls to #hero (top of page).
-       The "AN" monogram is a 32×32 Indigo square with JetBrains Mono bold.
-       Design: navALogo (h4jLc) + navAName (GV2iz)
-       ============================================================ #}
-    <a href="#hero" class="nav__brand" aria-label="{{ site.name }} — back to top">
-      {# 32×32 Indigo monogram — matches navALogo cornerRadius 4px (#radius-sm) #}
-      <span class="nav__monogram" aria-hidden="true">AN</span>
-      {# Full name — JetBrains Mono 13px 500 weight, visible on desktop #}
-      <span class="nav__name">{{ site.name }}</span>
-    </a>
+  {# ============================================================
+     WORDMARK — typographic logo, links to top
+     ============================================================ #}
+  <a href="#hero" class="topnav-wordmark" aria-label="{{ site.name }} — back to top">
+    [OP_TERMINAL_V.04]
+  </a>
 
-    {# ============================================================
-       DESKTOP NAV LINKS
-       Six anchor links to page sections. Active state (.active class
-       and aria-current="true") is toggled by the IntersectionObserver
-       in nav.js (task 6.6). Gap 24px matches design navARight gap.
-       ============================================================ #}
-    <ul class="nav__links" role="list">
-      <li><a href="#about"      class="nav__link">About</a></li>
-      <li><a href="#skills"     class="nav__link">Skills</a></li>
-      <li><a href="#experience" class="nav__link">Experience</a></li>
-      <li><a href="#projects"   class="nav__link">Projects</a></li>
-      <li><a href="#education"  class="nav__link">Education</a></li>
-      <li><a href="#contact"    class="nav__link">Contact</a></li>
+  {# ============================================================
+     PRIMARY NAV LINKS
+     Only two curated entry points per design; full section nav
+     lives in the sidebar.
+     ============================================================ #}
+  <nav aria-label="Primary navigation">
+    <ul class="topnav-links" role="list">
+      <li><a href="#experience">DECRYPT</a></li>
+      <li><a href="#projects">ARCHIVE</a></li>
     </ul>
-
-    {# ============================================================
-       RIGHT-SIDE CONTROLS — toggle + hamburger
-       ============================================================ #}
-    <div class="nav__controls">
-
-      {# ----------------------------------------------------------
-         THEME TOGGLE BUTTON
-         Shows "◑  Dark" in light mode (click → switch to dark).
-         Shows "◑  Light" in dark mode (click → switch to light).
-         CSS handles the visual swap via [data-theme="dark"] on <html>.
-         JS (theme.js wireToggleButton) attaches the click → toggleTheme().
-         JS (updateToggleButton) keeps aria-label and title in sync.
-
-         Design: navAToggle (rzNWG) — radius 6px, padding 6/14px, gap 6px,
-         bg #F8FAFC (--color-surface), text JetBrains Mono 12px #64748B
-         ---------------------------------------------------------- #}
-      <button
-        id="theme-toggle"
-        class="nav__toggle-theme"
-        aria-label="Switch to dark mode"
-        type="button"
-      >
-        {# Shown in LIGHT mode — clicking will switch to dark #}
-        <span class="nav__toggle-dark" aria-hidden="true">◑&thinsp;&thinsp;Dark</span>
-        {# Shown in DARK mode — clicking will switch to light #}
-        <span class="nav__toggle-light" aria-hidden="true">◐&thinsp;&thinsp;Light</span>
-      </button>
-
-      {# ----------------------------------------------------------
-         HAMBURGER BUTTON — mobile only
-         Hidden on desktop via nav.css (display: none above 1024px).
-         aria-expanded is toggled by nav.js (task 6.4).
-         aria-controls references the mobile menu panel id.
-         ---------------------------------------------------------- #}
-      <button
-        id="menu-toggle"
-        class="nav__hamburger"
-        aria-label="Open menu"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-        type="button"
-      >
-        {# Three-line hamburger icon — drawn with spans, styled in nav.css #}
-        <span class="nav__hamburger-bar" aria-hidden="true"></span>
-        <span class="nav__hamburger-bar" aria-hidden="true"></span>
-        <span class="nav__hamburger-bar" aria-hidden="true"></span>
-      </button>
-
-    </div>{# /.nav__controls #}
-
   </nav>
 
   {# ============================================================
-     MOBILE MENU PANEL
-     Shown when .nav-open is toggled by nav.js (task 6.4).
-     Hidden by default via nav.css (max-height: 0 / overflow: hidden).
-     Placed inside <header> so it appears below the nav bar.
+     RIGHT — theme switcher + decorative icon buttons
      ============================================================ #}
-  <div id="mobile-menu" class="nav__mobile-menu" aria-hidden="true">
-    <ul class="nav__mobile-links" role="list">
-      <li><a href="#about"      class="nav__mobile-link">About</a></li>
-      <li><a href="#skills"     class="nav__mobile-link">Skills</a></li>
-      <li><a href="#experience" class="nav__mobile-link">Experience</a></li>
-      <li><a href="#projects"   class="nav__mobile-link">Projects</a></li>
-      <li><a href="#education"  class="nav__mobile-link">Education</a></li>
-      <li><a href="#contact"    class="nav__mobile-link">Contact</a></li>
-    </ul>
-  </div>
+  <div class="topnav-right">
+
+    {# Theme switcher — two buttons with aria-pressed state.
+       theme.js manages aria-pressed and the data-theme attribute on <html>. #}
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button type="button" class="theme-btn" data-theme-btn="dark-toxic" aria-pressed="true">
+        DARK_TOXIC
+      </button>
+      <button type="button" class="theme-btn" data-theme-btn="light-paper" aria-pressed="false">
+        LIGHT_PAPER
+      </button>
+    </div>
+
+    {# Decorative HUD chrome — search + menu glyphs, no interaction #}
+    <div class="topnav-tools" aria-hidden="true">
+      <span class="icon-btn icon-btn--search"></span>
+      <span class="icon-btn icon-btn--menu"></span>
+    </div>
+
+  </div>{# /.topnav-right #}
 
 </header>

@@ -53,22 +53,14 @@ layout: "layouts/base.njk"
 {% include "components/about.njk" %}
 
 {# ==================================================================
-   3. SKILLS + EXPERIENCE — two-column split
-   Skills and Experience share a single horizontal row:
-     Left  panel: <section id="skills"     class="skills-panel">     — 480px fixed
-     Right panel: <section id="experience" class="experience-panel"> — fill remaining
-
-   The .section class provides the border-top divider (same as other sections).
-   The .section--skills-experience class sets flex-row and padding:0 on the wrapper
-   (each panel carries its own asymmetric padding from the design).
-
-   On tablet (≤1024px) layout.css switches this to flex-column so the
-   skills panel stacks above the experience panel.
+   3. SKILLS — standalone section (02 // SKILLS)
    ================================================================== #}
-<div class="section section--skills-experience">
-  {% include "components/skills.njk" %}
-  {% include "components/experience.njk" %}
-</div>
+{% include "components/skills.njk" %}
+
+{# ==================================================================
+   4. EXPERIENCE — standalone section (03 // EXP)
+   ================================================================== #}
+{% include "components/experience.njk" %}
 
 {# ==================================================================
    4. PROJECTS
