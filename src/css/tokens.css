@@ -1,118 +1,164 @@
 /* tokens.css
-   CSS custom properties (design tokens) for the CV site.
-   All light-mode defaults are defined here under :root.
-   Dark-mode overrides live in dark-mode.css under [data-theme="dark"].
+   OP_TERMINAL // Design System — CSS custom properties.
+   Two themes via data-theme on <html>:
+     dark-toxic   (default) — carbon #131313 + lime #C8FF00
+     light-paper             — white #FFFFFF  + mustard-olive accent
 
-   Design: "Variant A — Code Native" (cv-designs/Designs.pen)
-   Palette: Indigo #4F46E5 · Fonts: Inter + JetBrains Mono · Sharp corners
+   Both themes share all type, spacing, grid, and motion tokens.
+   Only color tokens swap between themes.
 
    Sections:
-     1. Colours — brand, surface, text, border, accent, dark sections
-     2. Typography — font families
-     3. Border radius (sharp-corner aesthetic — max 8px, no pills)
-     4. Shadows (minimal — design uses colour/spacing for depth)
-     5. Layout
-     6. Transitions
+     1. Theme-independent tokens (type, spacing, grid, motion)
+     2. Theme: dark-toxic (default, source-of-truth from Figma)
+     3. Theme: light-paper
 */
 
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+/* ============================================================
+   1. THEME-INDEPENDENT TOKENS
+   ============================================================ */
+
 :root {
+  /* --- Type families --- */
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Liberation Mono', ui-monospace, monospace;
 
-  /* ============================================================
-     1. COLOURS
-     Primary: Indigo palette (Tailwind indigo-600 / indigo-700).
-     Neutral: Tailwind slate palette for text, surfaces, borders.
-     Sourced directly from cv-designs/Designs.pen — Variant A.
-     ============================================================ */
+  /* --- Type scale (px) --- */
+  --fs-8:  8px;
+  --fs-10: 10px;
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --fs-30: 30px;
+  --fs-48: 48px;
+  --fs-84: 84px;
 
-  /* --- Brand / interactive --- */
-  --color-primary:       #4F46E5; /* Indigo-600 — buttons, active nav, accents         */
-  --color-primary-hover: #4338CA; /* Indigo-700 — hover state for links/buttons        */
-  --color-primary-mid:   #6366F1; /* Indigo-500 — role text, secondary skill tags      */
-  --color-primary-soft:  #818CF8; /* Indigo-400 — tertiary skill tags, muted accents   */
-  --color-link:          var(--color-primary); /* #4F46E5 light — 6.29:1 on white ✓   */
+  /* --- Line heights --- */
+  --lh-tight:  1.0;
+  --lh-snug:   1.4;
+  --lh-normal: 1.625;
 
-  /* --- Page backgrounds --- */
-  --color-bg:            #FFFFFF; /* Main page background                               */
-  --color-surface:       #F8FAFC; /* Skills sidebar, nav toggle bg, subtle fills        */
-  --color-surface-hover: #F1F5F9; /* Hover state for surface elements                   */
+  /* --- Letter spacing --- */
+  --ls-display: -0.05em;
+  --ls-mono:    0.5px;
+  --ls-wide:    1px;
+  --ls-vwide:   5px;
 
-  /* --- Accent backgrounds (tinted indigo / purple) --- */
-  --color-accent:        #EEF2FF; /* Indigo-50 — stat boxes, featured card bg, banner  */
-  --color-accent-alt:    #F5F3FF; /* Purple-50 — alternate card backgrounds             */
+  /* --- Spacing scale (4-base) --- */
+  --s-4:   4px;
+  --s-8:   8px;
+  --s-12:  12px;
+  --s-16:  16px;
+  --s-24:  24px;
+  --s-32:  32px;
+  --s-48:  48px;
+  --s-64:  64px;
+  --s-256: 256px;
 
-  /* --- Dark sections (Contact + Footer are dark in Variant A design) --- */
-  --color-dark-section:  #0F172A; /* Slate-900 — contact section dark background        */
-  --color-footer-bg:     #080F1E; /* Deeper dark — footer background                    */
-  --color-footer-text:   #94A3B8; /* Slate-400 — footer copyright text — high contrast
-                                     on dark footer bg (#080F1E) — WCAG AA ≥4.5:1 ✓  */
+  /* --- Border width --- */
+  --bw: 1px;
 
-  /* --- Text --- */
-  --color-text:          #0F172A; /* Slate-900 — headings, body text                    */
-  --color-text-muted:    #64748B; /* Slate-500 — tagline, dates, captions, nav links    */
-  --color-text-light:    #94A3B8; /* Slate-400 — section number labels, stat labels     */
+  /* --- Corner radii — hard-edged, non-negotiable --- */
+  --radius: 0;
 
-  /* --- Borders & dividers --- */
-  --color-border:        #E2E8F0; /* Slate-200 — 1px section dividers, card borders     */
-  --color-border-mid:    #CBD5E1; /* Slate-300 — past experience timeline indicator     */
+  /* --- Motion --- */
+  --ease:     cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 100ms;
+  --dur:      150ms;
+  --dur-slow: 200ms;
 
-  /* ============================================================
-     2. TYPOGRAPHY
-     Two-font system matching Variant A exactly:
-       Inter         — all content: headings, body paragraphs, buttons
-       JetBrains Mono — all technical/code-like elements: section
-                        numbers, dates, skill tags, tech tags, hero
-                        comment line, footer, nav toggle
-     Both fonts loaded via Google Fonts in base.njk (task 4.8).
-     ============================================================ */
+  /* --- Layout grid --- */
+  --canvas-max: 1280px;
+  --sidebar-w:  256px;
+  --nav-h:      56px;
+}
 
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
-               'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code',
-               Consolas, 'Courier New', monospace;
+/* ============================================================
+   2. THEME: dark-toxic (default)
+   Carbon canvas + toxic-lime accent.
+   ============================================================ */
 
-  /* ============================================================
-     3. BORDER RADIUS
-     Variant A uses a "Sharp corners" aesthetic.
-     No pill shapes (9999px) — largest value is 8px on cards.
-     ============================================================ */
+:root,
+[data-theme="dark-toxic"] {
+  --bg-canvas:        #131313;
+  --bg-section-lift:  #1C1B1B;
+  --bg-section-recess:#0E0E0E;
+  --bg-elevated:      #131313;
+  --bg-nav:           rgba(19,19,19,0.9);
 
-  --radius-xs: 3px; /* Skill tags, tech tags, small badges            */
-  --radius-sm: 4px; /* Buttons, nav logo monogram, social link btns   */
-  --radius-md: 6px; /* Nav toggle button, hero photo                  */
-  --radius-lg: 8px; /* Project cards, stat boxes, about cards         */
+  --fg-1: #E5E2E1;
+  --fg-2: rgba(229,226,225,0.70);
+  --fg-3: rgba(229,226,225,0.40);
+  --fg-4: rgba(229,226,225,0.30);
+  --fg-5: rgba(229,226,225,0.20);
 
-  /* ============================================================
-     4. SHADOWS
-     Variant A achieves depth through colour and spacing rather
-     than box shadows — no shadows are defined in the design.
-     These minimal values are kept as utilities only.
-     ============================================================ */
+  --accent:        #C8FF00;
+  --accent-text:   #C8FF00;
+  --accent-ink:    #27350A;
+  --accent-bright: #C8FF00;
 
-  --shadow-sm: 0 1px 3px  rgba(0, 0, 0, 0.06); /* Very subtle lift    */
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08); /* Hover elevation     */
+  --accent-tint-05: rgba(200,255,0,0.05);
+  --accent-tint-10: rgba(200,255,0,0.10);
+  --accent-tint-15: rgba(200,255,0,0.15);
+  --accent-tint-20: rgba(200,255,0,0.20);
+  --accent-tint-30: rgba(200,255,0,0.30);
+  --accent-tint-50: rgba(200,255,0,0.50);
 
-  /* ============================================================
-     5. LAYOUT
-     ============================================================ */
+  --highlight:        #FFB547;
+  --highlight-ink:    #2A1E00;
+  --highlight-tint-10: rgba(255,181,71,0.10);
+  --highlight-tint-20: rgba(255,181,71,0.20);
 
-  /* Sticky nav height — also used as scroll-margin-top on all
-     <section> elements so anchored sections aren't hidden under nav. */
-  --nav-height: 64px;
+  --border-hair:        rgba(200,255,0,0.10);
+  --border-hair-strong: rgba(200,255,0,0.20);
+  --border-solid:       #C8FF00;
 
-  /* Horizontal padding on all full-width sections. */
-  --section-padding-x: 120px;
+  --scanline: linear-gradient(rgba(200,255,0,0.03) 3%, rgba(200,255,0,0) 3%);
+}
 
-  /* Vertical padding on all major content sections. */
-  --section-padding-y: 80px;
+/* ============================================================
+   3. THEME: light-paper
+   White canvas + mustard-olive accent (readable on white).
+   ============================================================ */
 
-  /* ============================================================
-     6. TRANSITIONS
-     Applied to elements that animate on theme switch.
-     Actual rules wrapped in prefers-reduced-motion guard in base.css.
-     ============================================================ */
+[data-theme="light-paper"] {
+  --bg-canvas:         #FFFFFF;
+  --bg-section-lift:   #F7F7F5;
+  --bg-section-recess: #FAFAF8;
+  --bg-elevated:       #FFFFFF;
+  --bg-nav:            rgba(255,255,255,0.92);
 
-  --transition-theme:
-    background-color 0.25s ease,
-    color            0.25s ease,
-    border-color     0.25s ease;
+  --fg-1: #131313;
+  --fg-2: rgba(19,19,19,0.72);
+  --fg-3: rgba(19,19,19,0.50);
+  --fg-4: rgba(19,19,19,0.35);
+  --fg-5: rgba(19,19,19,0.20);
+
+  /* Mustard-olive — ~9:1 contrast on white for text, punchy for fills */
+  --accent:        #8A6D00;
+  --accent-text:   #5C4400;
+  --accent-ink:    #131313;
+  --accent-bright: #FFD500;
+
+  --accent-tint-05: rgba(138,109,0,0.06);
+  --accent-tint-10: rgba(138,109,0,0.14);
+  --accent-tint-15: rgba(138,109,0,0.22);
+  --accent-tint-20: rgba(138,109,0,0.32);
+  --accent-tint-30: rgba(19,19,19,0.55);
+  --accent-tint-50: rgba(19,19,19,0.70);
+
+  --highlight:         #B45200;
+  --highlight-ink:     #FFFFFF;
+  --highlight-tint-10: rgba(180,82,0,0.10);
+  --highlight-tint-20: rgba(180,82,0,0.20);
+
+  --border-hair:        rgba(138,109,0,0.22);
+  --border-hair-strong: rgba(138,109,0,0.40);
+  --border-solid:       #8A6D00;
+
+  --scanline: linear-gradient(rgba(138,109,0,0.025) 3%, rgba(138,109,0,0) 3%);
 }

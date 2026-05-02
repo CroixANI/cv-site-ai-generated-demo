@@ -1,29 +1,21 @@
 /* styles.css
-   Single CSS entry point for the CV site.
+   OP_TERMINAL // Single CSS entry point.
    One <link rel="stylesheet" href="/css/styles.css"> in base.njk loads everything.
 
-   Design: Variant A — Code Native (cv-designs/Designs.pen)
-
    Import order matters — each file builds on the previous:
-     1. tokens.css    — :root custom properties (colours, fonts, radii, spacing)
-     2. dark-mode.css — [data-theme="dark"] overrides (must follow tokens so it wins)
-     3. reset.css     — neutralise browser defaults (must precede base so we re-add intentionally)
-     4. base.css      — global typography, links, focus rings, skip link, dark-section context
-     5. layout.css    — section structure, hero, skills+experience split, footer
-     6. animations.css— scroll-driven fade-up animations (added in task 17.2)
-     7. components/   — one file per UI component, in page-order (added throughout phases 6–15)
-
-   Commented-out imports below are placeholders. Uncomment each line as the
-   corresponding file is created in its own task — do NOT create the file and
-   uncomment at the same time to keep each task atomic and independently verifiable.
+     1. tokens.css    — CSS custom properties: both themes (dark-toxic + light-paper)
+     2. reset.css     — neutralise browser defaults
+     3. base.css      — global typography, links, focus rings, skip link
+     4. layout.css    — canvas, sidebar, section structure
+     5. animations.css— scroll-driven animations
+     6. components/   — one file per UI component
 */
 
 /* ============================================================
-   FOUNDATION — tokens → dark-mode → reset → base → layout
+   FOUNDATION — tokens → reset → base → layout
    ============================================================ */
 
 @import url("tokens.css");
-@import url("dark-mode.css");
 @import url("reset.css");
 @import url("base.css");
 @import url("layout.css");

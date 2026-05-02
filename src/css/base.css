@@ -1,156 +1,102 @@
 /* base.css
-   Base typographic and global element styles.
-   Builds on top of reset.css (which strips browser defaults)
-   and tokens.css (which defines all custom properties).
-
-   Design: Variant A — Code Native (cv-designs/Designs.pen)
-   Hero h1: 60px Inter bold · Section h2: 32–40px · Body: 16px Inter
+   OP_TERMINAL // Global element styles.
+   Builds on reset.css (strips browser defaults) and tokens.css (all custom properties).
 
    Sections:
-     1. Document root
-     2. Body
-     3. Headings (h1–h3)
-     4. Body text
-     5. Links
-     6. Focus rings (accessibility)
-     7. Skip-to-content link
-     8. Section scroll offset (sticky nav compensation)
-     9. Theme transition
-     10. Dark-section context (Contact section dark bg)
-     11. Smooth scroll
+     1. Document root + body
+     2. Headings
+     3. Body text
+     4. Links
+     5. Focus rings
+     6. Skip-to-content link
+     7. Text selection
+     8. Section scroll offset
+     9. Smooth scroll
 */
 
 /* ============================================================
-   1. DOCUMENT ROOT
-   Prevent layout shift when a scrollbar appears/disappears.
+   1. DOCUMENT ROOT + BODY
    ============================================================ */
 
 html {
   scrollbar-gutter: stable;
 }
 
-/* ============================================================
-   2. BODY
-   Sets the page-wide font, colours, and line-height.
-   All values reference tokens from tokens.css — no raw values.
-   ============================================================ */
-
 body {
-  font-family: var(--font-sans);
-  font-size:   1rem;         /* 16px — matches design body text size       */
-  line-height: 1.7;          /* Comfortable reading (Inter at 16px)        */
-  background:  var(--color-bg);
-  color:       var(--color-text);
-  /* -webkit-font-smoothing improves Inter rendering on macOS/iOS */
+  font-family: var(--font-mono);
+  font-size:   var(--fs-16);
+  line-height: var(--lh-normal);
+  background:
+    var(--scanline),
+    var(--scanline),
+    var(--bg-canvas);
+  background-size: 100% 24px, 100% 24px, 100% 100%;
+  color: var(--fg-1);
   -webkit-font-smoothing:  antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 /* ============================================================
-   3. HEADINGS
-   Type scale sourced from Variant A design:
-     h1 — Hero name:        60px (3.75rem) desktop, scales down for mobile
-     h2 — Section titles:   32px (2rem) default; About overrides to 40px
-     h3 — Company/subhead:  20px (1.25rem)
-
-   reset.css zeroed font-size/weight/line-height on headings so we
-   reapply them here as the single source of truth.
+   2. HEADINGS
+   Display font (Space Grotesk) for all headings.
+   Component CSS sets the final px sizes — these are defaults only.
    ============================================================ */
 
-h1 {
-  font-family: var(--font-sans);
-  font-size:   2.25rem;   /* Mobile: 36px — readable on small screens  */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
   font-weight: 700;
-  line-height: 1.1;       /* Tight: matches hero name design            */
-  color:       var(--color-text);
+  line-height: var(--lh-tight);
+  color: var(--fg-1);
+  margin: 0;
 }
 
-h2 {
-  font-family: var(--font-sans);
-  font-size:   1.75rem;   /* Mobile: 28px                               */
-  font-weight: 700;
-  line-height: 1.2;
-  color:       var(--color-text);
-}
-
-h3 {
-  font-family: var(--font-sans);
-  font-size:   1.125rem;  /* Mobile: 18px                               */
-  font-weight: 700;
-  line-height: 1.3;
-  color:       var(--color-text);
-}
-
-/* Desktop type scale — matches Variant A design exactly */
-@media (min-width: 1024px) {
-  h1 { font-size: 3.75rem; } /* 60px — hero name                       */
-  h2 { font-size: 2rem;    } /* 32px — section titles (default)        */
-  h3 { font-size: 1.25rem; } /* 20px — company names, sub-headings     */
-}
+h1 { font-size: var(--fs-48); letter-spacing: var(--ls-display); }
+h2 { font-size: var(--fs-30); letter-spacing: -0.02em; }
+h3 { font-size: var(--fs-20); color: var(--accent-text); }
 
 /* ============================================================
-   4. BODY TEXT
+   3. BODY TEXT
    ============================================================ */
 
 p {
-  font-size:   1rem;    /* 16px body — design About section         */
-  line-height: 1.7;
-  color:       var(--color-text-muted); /* Most paragraphs are muted  */
-}
-
-/* Small / caption text — dates, labels, section numbers */
-small,
-.text-small {
-  font-size:   0.8125rem; /* 13px — matches design label/date size    */
-  line-height: 1.5;
-}
-
-/* Monospaced label — section numbers (01, 02…), dates, tech tags */
-.text-mono {
   font-family: var(--font-mono);
-  font-size:   0.75rem;   /* 12px — matches design section number size */
+  font-size:   var(--fs-16);
+  line-height: var(--lh-normal);
+  color:       var(--fg-2);
+  margin:      0;
 }
 
 /* ============================================================
-   5. LINKS
-   Default link style — components override where needed
-   (e.g. nav links are not underlined; contact links are large).
+   4. LINKS
    ============================================================ */
 
 a {
-  /* --color-link: #4F46E5 light (6.29:1 on white) / #818CF8 dark (5.98:1 on #0F172A) */
-  color:           var(--color-link);
+  color:           var(--accent-text);
   text-decoration: none;
-  transition:      color 0.15s ease;
 }
 
 a:hover {
-  color:           var(--color-primary-hover);
-  text-decoration: underline;
+  text-decoration:        underline;
+  text-underline-offset:  4px;
 }
 
 /* ============================================================
-   6. FOCUS RINGS
-   Visible, consistent focus indicator on all interactive elements.
-   Uses outline (not box-shadow) so it works on all element shapes.
-   :focus-visible targets keyboard navigation only — not mouse clicks.
+   5. FOCUS RINGS
+   2 px lime outline — visible on both themes.
+   :focus-visible targets keyboard navigation only.
    ============================================================ */
 
 :focus-visible {
-  outline:        2px solid var(--color-primary);
-  outline-offset: 3px;
-  border-radius:  var(--radius-xs); /* Match the sharp-corner aesthetic */
+  outline:        2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-/* Remove default outline when :focus-visible is supported */
 :focus:not(:focus-visible) {
   outline: none;
 }
 
 /* ============================================================
-   7. SKIP-TO-CONTENT LINK
-   First focusable element in <body> (placed in base.njk).
-   Visually hidden until focused — essential for keyboard/screen-reader users.
+   6. SKIP-TO-CONTENT LINK
    ============================================================ */
 
 .skip-link {
@@ -159,13 +105,12 @@ a:hover {
   left:       1rem;
   z-index:    9999;
   padding:    0.5rem 1rem;
-  background: var(--color-primary);
-  color:      #FFFFFF;
-  font-size:  0.875rem;
-  font-weight: 600;
-  border-radius: var(--radius-sm);
+  background: var(--accent-bright);
+  color:      var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size:  var(--fs-12);
+  font-weight: 700;
   text-decoration: none;
-  /* Transition in smoothly when focused */
   transition: top 0.15s ease;
 }
 
@@ -174,69 +119,25 @@ a:hover {
 }
 
 /* ============================================================
+   7. TEXT SELECTION
+   ============================================================ */
+
+::selection {
+  background: var(--accent);
+  color:      var(--accent-ink);
+}
+
+/* ============================================================
    8. SECTION SCROLL OFFSET
-   Compensates for the sticky nav so anchor-linked sections
-   are not hidden behind it when navigated to via #id links.
+   Compensates for the fixed topnav so anchor links land correctly.
    ============================================================ */
 
 section[id] {
-  scroll-margin-top: var(--nav-height);
+  scroll-margin-top: var(--nav-h);
 }
 
 /* ============================================================
-   9. THEME TRANSITION
-   Smooth colour switch when toggling dark/light mode.
-   Guarded by prefers-reduced-motion — users who prefer no
-   motion get an instant switch instead.
-   ============================================================ */
-
-@media (prefers-reduced-motion: no-preference) {
-  body,
-  nav,
-  header,
-  footer,
-  main,
-  section,
-  article,
-  .card,
-  .skill-tag,
-  .tech-tag {
-    transition: var(--transition-theme);
-  }
-}
-
-/* ============================================================
-   10. DARK-SECTION CONTEXT
-   The Contact section in Variant A has a dark background
-   (#0F172A). Child text elements need to be light-coloured
-   regardless of the current theme, so we override colour tokens
-   locally within that context class.
-   ============================================================ */
-
-.section--dark {
-  background: var(--color-dark-section);
-  color:      var(--color-text);   /* Will be overridden below */
-}
-
-.section--dark h1,
-.section--dark h2,
-.section--dark h3,
-.section--dark p,
-.section--dark a {
-  color: var(--color-surface); /* Near-white (#F8FAFC) on dark bg     */
-}
-
-.section--dark p {
-  /* Hardcoded Slate-400 (#94A3B8) — .section--dark always has a dark background
-     (#0F172A / #080F1E) regardless of theme, so we need a light colour here.
-     Using a token would invert in dark mode; direct value ensures WCAG AA ≥4.5:1. */
-  color: #94A3B8; /* 6.96:1 on #0F172A · >10:1 on #080F1E ✓ */
-}
-
-/* ============================================================
-   11. SMOOTH SCROLL
-   Native CSS smooth scrolling for anchor links.
-   Only applied when the user has not requested reduced motion.
+   9. SMOOTH SCROLL
    ============================================================ */
 
 @media (prefers-reduced-motion: no-preference) {
