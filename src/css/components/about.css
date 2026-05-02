@@ -1,176 +1,101 @@
 /* about.css
-   Styles for the About section component (about.njk).
-
-   Design source: cv-designs/Designs.pen → "About" frame (QQ0U2)
-   Section layout (padding 80/120, gap 28, h2 40px override) lives in layout.css.
-   This file styles the bio text, and the three stat boxes.
-
-   Design measurements:
-     Bio:     Inter 16px normal, lineHeight 1.7, #64748B
-     Stats:   flex row, gap 20px, radius 8px, padding 28px, gap-4 vertical inside
-     Value:   JetBrains Mono 32px bold, Indigo #4F46E5
-     Label:   Inter 13px normal, #94A3B8 (--color-text-light)
-     Bg:      Stat1 #EEF2FF · Stat2 #F1F5F9 · Stat3 #F5F3FF
-
-   Sections:
-     1. Section title
-     2. Bio container
-     3. Stats row
-     4. Stat box — shared styles
-     5. Stat box — colour variants
-     6. Stat value and label
-     7. Dark mode overrides
-     8. Responsive
+   OP_TERMINAL // About section — 01 // ABOUT
 */
 
-/* ============================================================
-   1. SECTION TITLE
-   40px override is in layout.css (.section--about h2).
-   Additional line-height and colour confirmed from design.
-   ============================================================ */
-
-.about__title {
-  /* font-size: 2.5rem (40px) — set in layout.css .section--about h2 */
-  line-height: 1.2; /* matches aboutATitle lineHeight */
-  color:       var(--color-text);
+/* ── About grid: left bio+callout (5fr) | right stat tiles (4fr) ── */
+.about-grid {
+  display:               grid;
+  grid-template-columns: 5fr 4fr;
+  gap:                   var(--s-48);
+  align-items:           start;
 }
 
-/* ============================================================
-   2. BIO CONTAINER
-   Wraps the rendered markdown HTML from about.md.
-   Paragraphs inside inherit base.css p styles (16px, lh 1.7, muted).
-   ============================================================ */
-
-.about__bio {
-  /* No extra wrapper styles needed — base.css p already matches design.
-     aboutABio: Inter 16px, lineHeight 1.7, #64748B (--color-text-muted). */
-  max-width: 72ch; /* Comfortable reading width — ~720px at 16px */
-}
-
-/* Ensure rendered markdown paragraphs from about.md use design values */
-.about__bio p {
-  font-size:   1rem;    /* 16px — matches aboutABio fontSize */
-  line-height: 1.7;     /* matches aboutABio lineHeight      */
-  color:       var(--color-text-muted); /* #64748B             */
-}
-
-/* ============================================================
-   3. STATS ROW
-   Three equal-width boxes side by side, gap 20px.
-   Design: aboutAStats (38lYe) — gap 20, fill_container width.
-   ============================================================ */
-
-.about__stats {
-  display: flex;
-  gap:     20px; /* matches aboutAStats gap: 20px */
-  width:   100%;
-}
-
-/* ============================================================
-   4. STAT BOX — shared styles
-   Each box: flex column, padding 28px, radius 8px (--radius-lg),
-   gap 4px between value and label, equal width (flex: 1).
-   Design: aboutAStat* cornerRadius 8, padding 28, gap 4, layout vertical.
-   ============================================================ */
-
-.about__stat {
+/* ── Left column ── */
+.about-main {
   display:        flex;
   flex-direction: column;
-  gap:            4px;            /* matches aboutAStat* gap: 4   */
-  flex:           1;              /* equal width — fill_container */
-  padding:        28px;           /* matches aboutAStat* padding: 28 */
-  border-radius:  var(--radius-lg); /* 8px — matches cornerRadius 8  */
+  gap:            var(--s-32);
 }
 
-/* ============================================================
-   5. STAT BOX — colour variants
-   Three distinct background tints, sourced from design nodes:
-     Stat 1 (.about__stat--accent):  #EEF2FF (--color-accent, Indigo-50)
-     Stat 2 (.about__stat--surface): #F1F5F9 (--color-surface-hover, Slate-100)
-     Stat 3 (.about__stat--alt):     #F5F3FF (--color-accent-alt, Purple-50)
-   ============================================================ */
-
-.about__stat--accent {
-  background: var(--color-accent);        /* #EEF2FF — aboutAStat1 */
-}
-
-.about__stat--surface {
-  background: var(--color-surface-hover); /* #F1F5F9 — aboutAStat2 */
-}
-
-.about__stat--alt {
-  background: var(--color-accent-alt);    /* #F5F3FF — aboutAStat3 */
-}
-
-/* ============================================================
-   6. STAT VALUE AND LABEL
-   Value:  JetBrains Mono 32px bold, Indigo #4F46E5.
-           Design: aboutAStat*Val — fontSize 32, fontWeight bold, fill #4F46E5.
-   Label:  Inter 13px normal, #94A3B8 (--color-text-light).
-           Design: aboutAStat*Lbl — fontSize 13, fill #94A3B8.
-   ============================================================ */
-
-.about__stat-value {
+/* ── Bio text (rendered markdown from about.md) ── */
+.about-bio p {
   font-family: var(--font-mono);
-  font-size:   2rem;     /* 32px — matches aboutAStat*Val fontSize */
-  font-weight: 700;      /* bold */
-  color:       var(--color-primary); /* Indigo #4F46E5 */
+  font-size:   var(--fs-14);
+  line-height: var(--lh-normal);
+  color:       var(--fg-2);
+  margin:      0;
+}
+
+/* ── Highlight callout ── */
+.about-highlight {
+  border-left: 3px solid var(--accent-bright);
+  padding:     var(--s-16) var(--s-24);
+  background:  var(--accent-tint-05);
+  display:     flex;
+  flex-direction: column;
+  gap:         var(--s-8);
+}
+
+.about-highlight-label {
+  font-family:    var(--font-mono);
+  font-size:      var(--fs-8);
+  letter-spacing: var(--ls-wide);
+  color:          var(--accent-text);
+}
+
+.about-highlight-text {
+  font-family: var(--font-mono);
+  font-size:   var(--fs-14);
+  line-height: var(--lh-snug);
+  color:       var(--fg-1);
+  margin:      0;
+}
+
+/* ── Right: 3×2 stat-tile grid ── */
+.about-stats {
+  display:               grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:                   var(--s-4);
+}
+
+/* ── Single stat tile ── */
+.about-stat {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--s-4);
+  padding:        var(--s-24);
+  border:         1px solid var(--border-hair);
+  background:     var(--bg-section-lift);
+}
+
+.about-stat-value {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size:   var(--fs-30);
   line-height: 1;
+  color:       var(--accent-text);
 }
 
-.about__stat-label {
-  font-family: var(--font-sans);
-  font-size:   0.8125rem; /* 13px — matches aboutAStat*Lbl fontSize */
-  font-weight: 400;
-  color:       var(--color-text-light); /* #94A3B8 */
-  line-height: 1.4;
+.about-stat-key {
+  font-family:    var(--font-mono);
+  font-size:      var(--fs-10);
+  letter-spacing: var(--ls-wide);
+  color:          var(--fg-3);
 }
 
-/* ============================================================
-   7. DARK MODE OVERRIDES
-   Stat box backgrounds shift to their dark equivalents using
-   the dark-mode token overrides from dark-mode.css.
-   No additional rules needed — --color-accent, --color-accent-alt,
-   and --color-surface-hover are all overridden in [data-theme="dark"].
-   ============================================================ */
-
-/* ============================================================
-   8. RESPONSIVE
-   ============================================================ */
-
-/* Tablet (≤1024px): stat boxes can be slightly smaller */
+/* ── Responsive ── */
 @media (max-width: 1024px) {
-  .about__stat {
-    padding: 20px;
+  .about-grid {
+    grid-template-columns: 1fr;
   }
 
-  .about__stat-value {
-    font-size: 1.75rem; /* 28px */
+  .about-stats {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
-/* Mobile (≤768px): stats stack in a 2-col grid then single column */
 @media (max-width: 768px) {
-  .about__stats {
-    display:               grid;
-    grid-template-columns: repeat(2, 1fr); /* 2 columns on small mobile */
-    gap:                   12px;
-  }
-
-  /* Third stat spans both columns to stay centred */
-  .about__stat:last-child {
-    grid-column: 1 / -1;
-  }
-
-  .about__stat {
-    padding: 20px;
-  }
-
-  .about__stat-value {
-    font-size: 1.5rem; /* 24px */
-  }
-
-  .about__bio {
-    max-width: 100%;
+  .about-stats {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
