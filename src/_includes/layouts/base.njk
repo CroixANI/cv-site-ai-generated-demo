@@ -264,24 +264,19 @@
      is created in task 6.1.
      ============================================================ #}
   {% include "components/nav.njk" ignore missing %}
+  {% include "components/sidebar.njk" ignore missing %}
 
   {# ============================================================
-     MAIN CONTENT
-     All page-level content (hero, about, skills, etc.) is injected
-     here by Eleventy. The id="main-content" is the target of the
-     skip-to-content link above.
+     CANVAS — centred 1280px wrapper with 256px left sidebar offset.
+     main#main-content is the skip-link target and the scrollable
+     content area. footer sits at the bottom of the canvas in flow.
      ============================================================ #}
-  <main id="main-content">
-    {{ content | safe }}
-  </main>
-
-  {# ============================================================
-     FOOTER — task 15.1
-     "ignore missing" keeps the build passing before footer.njk exists.
-     Remove "ignore missing" once src/_includes/components/footer.njk
-     is created in task 15.1.
-     ============================================================ #}
-  {% include "components/footer.njk" ignore missing %}
+  <div class="canvas">
+    <main id="main-content" class="main">
+      {{ content | safe }}
+    </main>
+    {% include "components/footer.njk" ignore missing %}
+  </div>
 
   {# ============================================================
      DEFERRED JAVASCRIPT

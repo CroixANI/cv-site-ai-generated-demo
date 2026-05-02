@@ -33,6 +33,7 @@
    ============================================================ */
 
 @import url("components/nav.css");
+@import url("components/sidebar.css");
 @import url("components/hero.css");
 @import url("components/about.css");         /* task 9.2  */
 @import url("components/skills.css");        /* task 10.2 */
