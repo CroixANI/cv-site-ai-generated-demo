@@ -1,91 +1,85 @@
 {#
   about.njk
-  About section — Variant A — Code Native.
-
-  Design source: cv-designs/Designs.pen → "About" frame (QQ0U2)
-    Padding:  80px top/bottom · 120px left/right (via .section--about in layout.css)
-    Gap:      28px between header / title / bio / stats
-    Bg:       #FFFFFF / --color-bg
+  About section — OP_TERMINAL design system.
 
   Structure:
-    1. Section header row  — "01" · Indigo line · "About" label
-    2. Section title        — dynamic "X+ years building enterprise…" (h2, 40px)
-    3. Bio paragraph        — rendered markdown from collections.about | first
-    4. Stats row            — 3 boxes: years · companies · key projects
-
-  Data sources:
-    - Bio content:  collections.about | first (about.md → rendered HTML)
-    - Year count:   {% yearsOfExperience %} shortcode (build-time calculation)
-    - Static counts: 3 companies, 5 key projects (from original-cv.md)
+    <section id="about" class="section">
+      <header class="section-header">  — "01 // ABOUT" h2 + lime accent-bar
+      <div class="about-grid">         — 5fr left / 4fr right
+        .about-main                    — bio paragraph + highlight callout
+        .about-stats                   — 3×2 stat-tile grid
 #}
 
-<section id="about" class="section section--about" aria-label="About Me" data-animate>
+<section id="about" class="section" aria-labelledby="about-heading" data-animate>
 
-  {# ============================================================
-     1. SECTION HEADER ROW
-     Uses .section-header pattern from layout.css:
-       .section-number → "01" (JetBrains Mono, Indigo)
-       .section-line   → 1px Indigo accent line (flex: 1)
-       .section-label  → "About" (JetBrains Mono, muted ALL-CAPS)
-     Design: aboutAHdr (k2aMB) — gap 12px
-     ============================================================ #}
-  <div class="section-header" aria-hidden="true">
-    <span class="section-number">01</span>
-    <span class="section-line"></span>
-    <span class="section-label">About</span>
-  </div>
+  <header class="section-header">
+    <h2 id="about-heading">01 // ABOUT</h2>
+    <span class="accent-bar" aria-hidden="true"></span>
+  </header>
 
-  {# ============================================================
-     2. SECTION TITLE (h2)
-     Design: aboutATitle (laCmg) — Inter 40px bold, lineHeight 1.2.
-     Override from layout.css .section--about h2 sets 40px.
-     {% yearsOfExperience %} is calculated at build time in .eleventy.js
-     as new Date().getFullYear() - 2006.
-     ============================================================ #}
-  <h2 class="about__title">
-    {% yearsOfExperience %}+ years building enterprise<br>Microsoft-stack solutions
-  </h2>
+  <div class="about-grid">
 
-  {# ============================================================
-     3. BIO PARAGRAPH
-     Rendered HTML from src/content/about.md via collections.about.
-     | safe filter outputs the pre-rendered markdown HTML directly.
-     Design: aboutABio (WPoKq) — Inter 16px, lineHeight 1.7, #64748B.
-     ============================================================ #}
-  <div class="about__bio">
-    {{ (collections.about | first).content | safe }}
-  </div>
+    {# ============================================================
+       LEFT: BIO + HIGHLIGHT CALLOUT
+       Bio text rendered from src/content/about.md.
+       Callout is a lime left-border block with a key operative fact.
+       ============================================================ #}
+    <div class="about-main">
 
-  {# ============================================================
-     4. STATS ROW
-     Design: aboutAStats (38lYe) — gap 20px, 3 equal-width boxes.
-     Each box: cornerRadius 8px (--radius-lg), padding 28px, gap 4px vertical.
-       Stat 1: bg #EEF2FF (--color-accent)       — years experience
-       Stat 2: bg #F1F5F9 (--color-surface-hover) — companies
-       Stat 3: bg #F5F3FF (--color-accent-alt)   — key projects
-     Value: JetBrains Mono 32px bold, Indigo.
-     Label: Inter 13px normal, #94A3B8 (--color-text-light).
-     ============================================================ #}
-  <div class="about__stats" role="list" aria-label="Career highlights">
+      <div class="about-bio">
+        {{ (collections.about | first).content | safe }}
+      </div>
 
-    {# Years of experience — dynamic #}
-    <div class="about__stat about__stat--accent" role="listitem">
-      <span class="about__stat-value">{% yearsOfExperience %}+</span>
-      <span class="about__stat-label">years experience</span>
-    </div>
+      <div class="about-highlight" role="note">
+        <span class="about-highlight-label" aria-hidden="true">[OPERATIVE_BRIEF]</span>
+        <p class="about-highlight-text">
+          On-site delivery across <span class="kw">Switzerland</span>,
+          <span class="kw">Malta</span>, <span class="kw">UK</span>, and
+          <span class="kw">USA</span> — enterprise platform leadership with
+          zero critical-incident record on core services.
+        </p>
+      </div>
 
-    {# Companies — static (Luware, Notime, Itransition) #}
-    <div class="about__stat about__stat--surface" role="listitem">
-      <span class="about__stat-value">3</span>
-      <span class="about__stat-label">companies</span>
-    </div>
+    </div>{# /.about-main #}
 
-    {# Key projects — static (5 featured in projects collection) #}
-    <div class="about__stat about__stat--alt" role="listitem">
-      <span class="about__stat-value">5</span>
-      <span class="about__stat-label">key projects</span>
-    </div>
+    {# ============================================================
+       RIGHT: STAT TILES — 3×2 grid
+       Each tile: large mono value + muted underscore_key label.
+       ============================================================ #}
+    <div class="about-stats" role="list" aria-label="Career highlights">
 
-  </div>{# /.about__stats #}
+      <div class="about-stat" role="listitem">
+        <span class="about-stat-value">{% yearsOfExperience %}+</span>
+        <span class="about-stat-key">Years_XP</span>
+      </div>
+
+      <div class="about-stat" role="listitem">
+        <span class="about-stat-value">03</span>
+        <span class="about-stat-key">Core_Units</span>
+      </div>
+
+      <div class="about-stat" role="listitem">
+        <span class="about-stat-value">05</span>
+        <span class="about-stat-key">Key_Operations</span>
+      </div>
+
+      <div class="about-stat" role="listitem">
+        <span class="about-stat-value">&#x221E;</span>
+        <span class="about-stat-key">Uptime_Target</span>
+      </div>
+
+      <div class="about-stat" role="listitem">
+        <span class="about-stat-value">12</span>
+        <span class="about-stat-key">Tech_Stacks</span>
+      </div>
+
+      <div class="about-stat" role="listitem">
+        <span class="about-stat-value">3</span>
+        <span class="about-stat-key">Continents</span>
+      </div>
+
+    </div>{# /.about-stats #}
+
+  </div>{# /.about-grid #}
 
 </section>
