@@ -126,6 +126,16 @@
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | url }}">
 
   {# ============================================================
+     LCP IMAGE PRELOAD
+     Profile photo is the hero's Largest Contentful Paint element.
+     Preloading ensures it fetches immediately before CSS is parsed.
+     ============================================================ #}
+  <link rel="preload"
+        href="{{ '/assets/profile.webp' | url }}"
+        as="image"
+        type="image/webp">
+
+  {# ============================================================
      MAIN STYLESHEET
      Single <link> loads the full CSS @import chain via styles.css:
        tokens → dark-mode → reset → base → layout → animations → components
