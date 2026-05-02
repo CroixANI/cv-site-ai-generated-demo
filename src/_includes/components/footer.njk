@@ -1,44 +1,27 @@
 {#
   footer.njk
-  Site footer — Variant A — Code Native.
+  Site footer — OP_TERMINAL design system.
 
-  Design source: cv-designs/Designs.pen → "footerA" frame (1Nu9u)
-    Bg:      #080F1E (deepest dark) — via --color-footer-bg in layout.css
-    Padding: 24px top/bottom · 120px left/right (layout.css footer rule)
-    Layout:  flex row, space-between — copyright left · built-with right
-
-  Structure:
-    Left:  © [year] [site.name]  — JetBrains Mono 13px, --color-footer-text
-    Right: Built with Eleventy · Hosted on GitHub Pages — same font/colour
-
-  Shortcodes:
-    {% year %} — build-time current year (defined in .eleventy.js line 36)
-
-  Layout and typography rules live in layout.css (footer rule) — this
-  template only provides the HTML structure.
+  Structure: flex row, space-between
+    Left:  © [year] [site.name]
+    Right: Built with Eleventy · Hosted on GitHub Pages
 #}
 
-<footer>
+<footer class="site-footer">
 
-  {# Left side — copyright notice with build-time year #}
-  <p>
-    &copy; {% year %} {{ site.name }}
-  </p>
+  <p>&copy; {% year %} {{ site.name }}</p>
 
-  {# Right side — attribution links
-     "Eleventy" and "GitHub Pages" are linked for attribution.
-     Styled to match surrounding footer text (no default link colour/underline). #}
   <p>
     Built with
-    <a href="https://www.11ty.dev"
+    <a class="footer-link"
+       href="https://www.11ty.dev"
        target="_blank"
-       rel="noopener noreferrer"
-       class="footer__link">Eleventy</a>
+       rel="noopener noreferrer">Eleventy</a>
     &middot; Hosted on
-    <a href="https://pages.github.com"
+    <a class="footer-link"
+       href="https://pages.github.com"
        target="_blank"
-       rel="noopener noreferrer"
-       class="footer__link">GitHub Pages</a>
+       rel="noopener noreferrer">GitHub Pages</a>
   </p>
 
 </footer>
