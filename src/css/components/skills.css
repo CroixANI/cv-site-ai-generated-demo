@@ -1,281 +1,90 @@
 /* skills.css
-   Styles for the Skills section component (skills.njk).
-
-   Design source: cv-designs/Designs.pen → "Skills" frame (wAlOj)
-   Panel dimensions (width 480px, padding, bg) live in layout.css (.skills-panel).
-   This file styles the title, tags container, and all 5 tag tiers.
-
-   Design measurements:
-     Title:     Inter 32px bold, lineHeight 1.2 (base.css h2 default)
-     Tags:      flex-wrap, gap 8px — JetBrains Mono, cornerRadius 3px
-     Tag tiers (by skill weight, from design node colour analysis):
-       t1 ≥9: bg #0F172A · text #4F46E5 · 14–15px bold · pad 7/12
-       t2 ≥7: bg #0F172A · text #818CF8 · 13–14px 600  · pad 6/12
-       t3 ≥5: bg #EEF2FF · text #4F46E5 · 12–14px norm · pad 6/12
-       t4 ≥3: transparent · text #6366F1 · 11–13px norm · pad 5/10 + border
-       t5 <3: transparent · text #94A3B8 · 11–12px norm · pad 5/10 + border
-     Hover:     background → --color-surface-hover, scale(1.05)
-
-   Sections:
-     1. Section title
-     2. Tags container
-     3. Skill tag — base (shared)
-     4. Skill tag — tier 1 (Expert / weight 9-10)
-     5. Skill tag — tier 2 (Strong  / weight 7-8)
-     6. Skill tag — tier 3 (Working / weight 5-6)
-     7. Skill tag — tier 4 (Familiar/ weight 3-4)
-     8. Skill tag — tier 5 (Basic   / weight 1-2)
-     9. Hover effects (task 10.3)
-    10. Dark mode overrides
-    11. Responsive
+   OP_TERMINAL // Skills section — 02 // SKILLS
 */
 
-/* ============================================================
-   1. SECTION TITLE
-   "Technical Expertise" — two-line layout in the narrow panel.
-   base.css h2 is already 32px (2rem) bold with lineHeight 1.2.
-   No additional override needed; just confirming alignment.
-   ============================================================ */
-
-.skills__title {
-  /* font-size: 2rem (32px) — inherited from base.css h2 */
-  /* font-weight: 700       — inherited from base.css h2 */
-  /* line-height: 1.2       — inherited from base.css h2 */
-  color: var(--color-text); /* #0F172A — matches skillsATitle fill */
+/* ── 3-column skill-card grid ── */
+.skills-grid {
+  display:               grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:                   var(--s-4);
 }
 
-/* ============================================================
-   2. TAGS CONTAINER
-   Single flex-wrap row. The design shows horizontal rows stacked
-   with gap 10px between rows and 8px between tags — a flat
-   flex-wrap achieves the same visual result more simply.
-   Design: skillsATags (6M74e)
-   ============================================================ */
-
-.skills__tags {
-  display:   flex;
-  flex-wrap: wrap;
-  gap:       8px; /* gap between tags — matches design inter-tag gap */
+/* ── Skill card base ── */
+.skill-card {
+  padding:        var(--s-32);
+  border:         1px solid var(--border-hair);
+  background:     var(--bg-section-lift);
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--s-24);
 }
 
-/* ============================================================
-   3. SKILL TAG — BASE (shared across all tiers)
-   All tags use JetBrains Mono (code aesthetic), cornerRadius 3px
-   (--radius-xs), and a font-size that scales with the --weight
-   custom property (1–10) supplied via inline style.
-
-   Font-size formula:
-     clamp(0.6875rem, calc(0.7rem + (var(--weight) - 1) * 0.025rem), 0.9375rem)
-     → weight 1:  ≈ 11px (minimum)
-     → weight 5:  ≈ 12.6px (mid-range)
-     → weight 10: ≈ 15px (maximum)
-   This creates a subtle graduated size that complements the tier
-   colour hierarchy without relying on size alone.
-
-   The transition covers the hover state (task 10.3).
-   ============================================================ */
-
-.skill-tag {
-  display:       inline-block;
-  font-family:   var(--font-mono);  /* JetBrains Mono — code tag aesthetic  */
-  font-size:     clamp(
-                   0.6875rem,
-                   calc(0.7rem + (var(--weight, 5) - 1) * 0.025rem),
-                   0.9375rem
-                 );                 /* Scales 11–15px based on --weight      */
-  font-weight:   400;               /* Overridden per tier below             */
-  border-radius: var(--radius-xs);  /* 3px — matches design cornerRadius 3   */
-  line-height:   1;
-  white-space:   nowrap;            /* Prevent tag text from wrapping        */
-  transition:    background-color 0.15s ease,
-                 color            0.15s ease,
-                 border-color     0.15s ease;
-                                   /* transform transition added inside      */
-                                   /* @media (prefers-reduced-motion) below  */
+/* ── Card: cloud ops — lime-tint background, stronger border ── */
+.skill-card--accent {
+  background:   var(--accent-tint-05);
+  border-color: var(--border-hair-strong);
 }
 
-/* ============================================================
-   4. TIER 1 — Expert (weight 9–10)
-   Dark navy background with bright Indigo text — highest contrast,
-   boldest weight. Used for: C#, .NET, Azure.
-   Design: tagCS/tagAzure nodes — fill #0F172A, text #4F46E5 bold 14px,
-   padding [7,12].
-   ============================================================ */
-
-.skill-tag--t1 {
-  background:  var(--color-text);         /* #0F172A dark navy — design fill     */
-  color:       var(--color-primary-soft); /* #818CF8 Indigo-400 — 5.98:1 on
-                                             #0F172A ✓ (--color-primary #4F46E5
-                                             was only 3.11:1 — WCAG fail)        */
-  font-weight: 700;                       /* Bold — expert tier emphasis          */
-  padding:     7px 12px;                  /* design: padding [7,12]               */
+/* ── Card: web front — recessed/darkest background ── */
+.skill-card--inverse {
+  background: var(--bg-section-recess);
 }
 
-/* ============================================================
-   5. TIER 2 — Strong (weight 7–8)
-   Same dark navy background, softer Indigo-400 text and semibold
-   weight. Used for: SharePoint, ASP.NET MVC, SQL Server, Git,
-   JavaScript, .NET Core.
-   Design: tagASP/tagSP nodes — fill #0F172A, text #818CF8 600 13px,
-   padding [6,12].
-   ============================================================ */
-
-.skill-tag--t2 {
-  background:  var(--color-text);      /* #0F172A dark navy                 */
-  color:       var(--color-primary-soft); /* #818CF8 Indigo-400             */
-  font-weight: 600;                    /* Semibold — strong tier            */
-  padding:     6px 12px;              /* design: padding [6,12]             */
+/* ── Card group label ── */
+.skill-card-label {
+  font-family:    var(--font-mono);
+  font-size:      var(--fs-8);
+  letter-spacing: var(--ls-wide);
+  color:          var(--accent-text);
+  margin:         0;
 }
 
-/* ============================================================
-   6. TIER 3 — Working (weight 5–6)
-   Indigo-tinted light background with primary Indigo text. Used for:
-   CI/CD, Azure DevOps, Docker, Kubernetes, Entity Framework, jQuery,
-   HTML, CSS, REST APIs, Redis.
-   Design: tagDocker/tagK8s nodes — fill #EEF2FF (Indigo-50),
-   text #4F46E5, 13px normal, padding [6,12].
-   ============================================================ */
-
-.skill-tag--t3 {
-  background:  var(--color-accent);  /* #EEF2FF Indigo-50                   */
-  color:       var(--color-primary); /* #4F46E5 Indigo-600                  */
-  font-weight: 400;
-  padding:     6px 12px;             /* design: padding [6,12]              */
+/* ── Chip list ── */
+.skill-chips {
+  display:    flex;
+  flex-wrap:  wrap;
+  gap:        var(--s-8);
+  list-style: none;
+  padding:    0;
+  margin:     0;
 }
 
-/* ============================================================
-   7. TIER 4 — Familiar (weight 3–4)
-   Transparent background with a subtle border; Indigo-500 text.
-   Used for: xUnit/Moq, WPF, PowerShell, Akka.NET, NATS.
-   Design: tagSQL/tagGit nodes — no fill, text #6366F1, 11px normal,
-   padding [5,10]. Border added for visual container definition.
-   ============================================================ */
-
-.skill-tag--t4 {
-  background:  transparent;
-  color:       var(--color-primary); /* #4F46E5 Indigo-600 — 5.72:1 on white ✓
-                                        (--color-primary-mid #6366F1 was 4.47:1) */
-  font-weight: 400;
-  padding:     5px 10px;             /* design: padding [5,10]                   */
-  border:      1px solid var(--color-border); /* #E2E8F0 subtle container        */
+/* ── Chip base ── */
+.skill-chip {
+  font-family: var(--font-mono);
+  font-size:   var(--fs-12);
+  font-weight: 500;
+  line-height: 1;
+  padding:     var(--s-4) var(--s-12);
+  white-space: nowrap;
 }
 
-/* ============================================================
-   8. TIER 5 — Basic (weight 1–2)
-   Transparent with muted Slate-400 text. Used for: WCF,
-   Windows Forms. Border matches tier 4 for visual consistency.
-   Design: tagPWS/tagJS/tagCICD nodes — no fill, text #94A3B8,
-   11px normal, padding [5,10].
-   ============================================================ */
-
-.skill-tag--t5 {
-  background:  transparent;
-  color:       #475569;                /* Slate-600 — 6.37:1 on #F8FAFC ✓
-                                          (--color-text-light #94A3B8 was only
-                                          2.33:1 — WCAG fail). Dark override
-                                          below restores a lighter value.    */
-  font-weight: 400;
-  padding:     5px 10px;               /* design: padding [5,10]            */
-  border:      1px solid var(--color-border); /* Same as tier 4             */
+/* ── Chip: expert/strong — lime fill ── */
+.skill-chip--accent {
+  background: var(--accent-bright);
+  color:      var(--accent-ink);
 }
 
-/* ============================================================
-   9. HOVER EFFECTS (task 10.3)
-   All skill tags: background shifts to surface-hover on hover.
-   Transform scale gives a subtle "lift" effect.
-   The transform is ONLY applied when the user has not opted for
-   reduced motion — respecting accessibility preferences.
-   ============================================================ */
-
-/* Background shift applies universally (no motion needed) */
-.skill-tag:hover {
-  background:   var(--color-surface-hover); /* #F1F5F9 — subtle highlight   */
-  color:        var(--color-text);          /* Ensure readable on hover bg  */
-  border-color: var(--color-border-mid);    /* Slightly stronger border      */
+/* ── Chip: working — lime tint ── */
+.skill-chip--tint {
+  background: var(--accent-tint-15);
+  color:      var(--fg-1);
 }
 
-/* Scale only when the user allows motion */
-@media (prefers-reduced-motion: no-preference) {
-  .skill-tag {
-    transition: background-color 0.15s ease,
-                color            0.15s ease,
-                border-color     0.15s ease,
-                transform        0.15s ease;
-  }
-
-  .skill-tag:hover {
-    transform: scale(1.05); /* Subtle "lift" on hover — design interaction */
-  }
+/* ── Chip: familiar — hairline border ── */
+.skill-chip--ghost {
+  border: 1px solid var(--border-hair-strong);
+  color:  var(--fg-2);
 }
 
-/* ============================================================
-   10. DARK MODE OVERRIDES
-   In dark mode:
-     - Dark panel bg (--color-surface: #1E293B) means #0F172A tags
-       (t1/t2) would blend in — shift to deep-Indigo bg instead.
-     - Tier 3 (#EEF2FF → #1E1B4B in dark via --color-accent) works
-       automatically via the token override in dark-mode.css.
-     - Tiers 4/5 border update from Slate-200 to Slate-700.
-     - Hover state uses the darker surface-hover token.
-   ============================================================ */
-
-[data-theme="dark"] .skill-tag--t1 {
-  background: var(--color-accent);     /* #1E1B4B deep Indigo on dark bg    */
-  color:      var(--color-primary-soft); /* #A5B4FC Indigo-300 — 8.02:1 on
-                                           #1E1B4B ✓ (--color-primary #6366F1
-                                           was only 3.58:1 — WCAG fail)     */
+/* ── Chip: basic — muted text only ── */
+.skill-chip--dim {
+  color: var(--fg-3);
 }
 
-[data-theme="dark"] .skill-tag--t2 {
-  background: var(--color-accent);     /* #1E1B4B deep Indigo               */
-  color:      var(--color-primary-soft); /* #818CF8 Indigo-400              */
-}
-
-/* Tier 3 inherits correct dark bg via --color-accent token (dark-mode.css
-   overrides it to #1E1B4B). Text uses dark-mode --color-primary. No rule
-   needed — the token swap handles it automatically. */
-
-[data-theme="dark"] .skill-tag--t4 {
-  color:        var(--color-primary-mid); /* #6366F1 → same token, OK      */
-  border-color: var(--color-border);      /* Slate-700 in dark mode         */
-}
-
-[data-theme="dark"] .skill-tag--t5 {
-  color:        var(--color-text-muted); /* #94A3B8 — muted on dark bg      */
-  border-color: var(--color-border);     /* Slate-700 in dark mode          */
-}
-
-[data-theme="dark"] .skill-tag:hover {
-  background:   var(--color-surface-hover); /* #263348 mid-slate in dark    */
-  color:        var(--color-text);
-  border-color: var(--color-border-mid);    /* Slate-600 in dark mode       */
-}
-
-/* ============================================================
-   11. RESPONSIVE
-   The skills panel stacks to full-width on tablet (layout.css handles
-   the column flip). Tags need slightly more breathing room on mobile.
-   ============================================================ */
-
-/* Tablet (≤1024px): panel is full-width, tags can use tighter gap */
+/* ── Responsive ── */
 @media (max-width: 1024px) {
-  .skills__tags {
-    gap: 6px;
-  }
-}
-
-/* Mobile (≤768px): compact tag sizing, consistent with reduced padding */
-@media (max-width: 768px) {
-  .skills__tags {
-    gap: 6px;
-  }
-
-  /* Tier 1/2 padding reduces slightly for tighter layouts */
-  .skill-tag--t1 {
-    padding: 6px 10px;
-  }
-
-  .skill-tag--t2 {
-    padding: 5px 10px;
+  .skills-grid {
+    grid-template-columns: 1fr;
   }
 }
