@@ -1,148 +1,74 @@
 {#
   experience.njk
-  Work Experience section — Variant A — Code Native.
-
-  Design source: cv-designs/Designs.pen → "Experience" frame (rqk3W)
-    Width:    fill_container right panel (via .experience-panel in layout.css)
-    Padding:  80/120/80/80px             (via .experience-panel in layout.css)
-    Gap:      32px between header/title/timeline (via .experience-panel)
-    Bg:       #FFFFFF / --color-bg
+  Work Experience section — OP_TERMINAL design system.
 
   Structure:
-    1. Section header row  — "03" · Indigo line · "Experience" label
-    2. Section title        — "Work Experience" (h2, 32px)
-    3. Timeline             — 3 entries, each with:
-         a. Left indicator bar  — 3px vertical, full entry height, colour varies
-         b. Date range          — JetBrains Mono 12px (Indigo if current, muted if past)
-         c. Company name (h3)   — Inter 20px bold, --color-text
-         d. Role                — Inter 14px 500 (Indigo-500 if current, muted if past)
-         e. Location            — Inter 13px muted
-         f. Body markdown        — rendered content (bullets etc.)
-         g. "Current" badge     — shown only when entry.data.current === true
+    <section id="experience" class="section">
+      <header class="section-header">  — "03 // EXP" h2 + lime accent-bar
+      <div class="exp-timeline">       — vertical stack of entries
+        <article class="exp-entry">    — flex row: indicator bar + content
+          .exp-indicator               — 3px left bar (lime = current, muted = past)
+          .exp-content                 — meta row · company h3 · role · body
 
-  Indicator bar colours (from design node analysis):
-    current (entry 1): #4F46E5  Indigo      (exp1Ind fill)
-    past    (entry 2): #CBD5E1  Slate-300   (exp2Ind fill = --color-border-mid)
-    older   (entry 3): #E2E8F0  Slate-200   (exp3Ind fill = --color-border)
-
-  Data source:
-    collections.experience sorted by data.order (1 = most recent)
-
-  This section is placed inside .section--skills-experience wrapper in
-  index.njk alongside skills.njk (assembled in task 16.1).
+  Indicator colours:
+    current  → var(--accent-bright)  lime
+    past     → var(--fg-4)           dim
 #}
 
-<section id="experience" class="experience-panel" aria-label="Work Experience">
+<section id="experience" class="section" aria-labelledby="experience-heading" data-animate>
 
-  {# ============================================================
-     1. SECTION HEADER ROW
-     Design: expAHdr (uuHB6) — gap 12px.
-     "03" JetBrains Mono 12px 600 Indigo · line · "Experience" muted.
-     ============================================================ #}
-  <div class="section-header" aria-hidden="true">
-    <span class="section-number">03</span>
-    <span class="section-line"></span>
-    <span class="section-label">Experience</span>
-  </div>
+  <header class="section-header">
+    <h2 id="experience-heading">03 // EXP</h2>
+    <span class="accent-bar" aria-hidden="true"></span>
+  </header>
 
-  {# ============================================================
-     2. SECTION TITLE (h2)
-     Design: expATitle (zqDyY) — Inter 32px bold, #0F172A.
-     base.css h2 is already 32px bold — no override needed.
-     ============================================================ #}
-  <h2 class="exp__title">Work Experience</h2>
-
-  {# ============================================================
-     3. TIMELINE
-     Design: expATimeline (GKscT) — vertical flex, full width.
-     Entries are sorted by data.order (1 = most recent = Luware).
-     ============================================================ #}
-  <div class="exp__timeline">
+  <div class="exp-timeline">
 
     {% for entry in collections.experience | sort(false, false, 'data.order') %}
 
-      {# ============================================================
-         TIMELINE ENTRY
-         Each entry is a flex row: [3px indicator] [content column].
-         The indicator stretches the full entry height via align-self: stretch.
-         Indicator colour:
-           current (order 1) → Indigo   → exp__indicator--current
-           order 2           → Slate-300 → exp__indicator--past
-           order 3+          → Slate-200 → exp__indicator--older
-         Entry has 40px bottom padding (except last) matching design
-         exp1Wrap/exp2Wrap padding [0,0,40,0] — last entry has none.
-         ============================================================ #}
-      <article class="exp__entry{% if entry.data.current %} exp__entry--current{% endif %}"
+      <article class="exp-entry{% if entry.data.current %} exp-entry--current{% endif %}"
                aria-label="{{ entry.data.company }} — {{ entry.data.role }}"
                data-animate data-animate-delay="{{ loop.index }}">
 
-        {# Left 3px indicator bar — colour signals recency of the role #}
-        {% if entry.data.current %}
-          <div class="exp__indicator exp__indicator--current" aria-hidden="true"></div>
-        {% elif entry.data.order == 2 %}
-          <div class="exp__indicator exp__indicator--past" aria-hidden="true"></div>
-        {% else %}
-          <div class="exp__indicator exp__indicator--older" aria-hidden="true"></div>
-        {% endif %}
+        {# ── 3px vertical indicator bar — lime for current, muted for past ── #}
+        <div class="exp-indicator" aria-hidden="true"></div>
 
-        {# Content column: date · company · role · location · body #}
-        <div class="exp__content">
+        {# ── Content column ── #}
+        <div class="exp-content">
 
-          {# --------------------------------------------------------
-             DATE RANGE
-             Design: exp1Date — JetBrains Mono 12px, Indigo if current,
-             #94A3B8 muted if past. Shows "Present" when current === true.
-             -------------------------------------------------------- #}
-          <p class="exp__dates{% if entry.data.current %} exp__dates--current{% endif %}">
-            {{ entry.data.startDate }}
-            {%- if entry.data.current %} — Present
-            {%- elif entry.data.endDate %} — {{ entry.data.endDate }}
-            {%- endif %}
-          </p>
+          {# Meta row: dates + location #}
+          <div class="exp-meta">
+            <span class="exp-dates">
+              {{- entry.data.startDate -}}
+              {%- if entry.data.current %} — Present
+              {%- elif entry.data.endDate %} — {{ entry.data.endDate }}
+              {%- endif %}
+            </span>
+            <span class="exp-location">{{ entry.data.location }}</span>
+          </div>
 
-          {# --------------------------------------------------------
-             COMPANY NAME (h3)
-             Design: exp*Company — Inter 20px bold, #0F172A.
-             -------------------------------------------------------- #}
-          <h3 class="exp__company">{{ entry.data.company }}</h3>
-
-          {# --------------------------------------------------------
-             ROLE + "Current" BADGE
-             Design: exp1Role — Inter 14px 500, #6366F1 (Indigo-500) if
-             current; #64748B muted if past.
-             Badge appears only on the current role (Luware). Styled as
-             a small Indigo pill — signals active employment.
-             -------------------------------------------------------- #}
-          <p class="exp__role{% if entry.data.current %} exp__role--current{% endif %}">
-            {{ entry.data.role }}
+          {# Company name (h3) + ACTIVE badge #}
+          <h3 class="exp-company">
+            {{ entry.data.company }}
             {%- if entry.data.current %}
-              <span class="badge" aria-label="Current role">Current</span>
+              <span class="exp-badge" aria-label="Current role">ACTIVE</span>
             {%- endif %}
-          </p>
+          </h3>
 
-          {# --------------------------------------------------------
-             LOCATION
-             Design does not show location as a separate node (it was
-             merged into the company name display). Shown here as a
-             small muted line for completeness.
-             -------------------------------------------------------- #}
-          <p class="exp__location">{{ entry.data.location }}</p>
+          {# Role title #}
+          <p class="exp-role">{{ entry.data.role }}</p>
 
-          {# --------------------------------------------------------
-             BODY — rendered markdown from the .md file
-             Design: exp*Desc — Inter 14px normal, #64748B, lh 1.65.
-             The | safe filter outputs pre-rendered markdown HTML.
-             -------------------------------------------------------- #}
-          <div class="exp__body">
+          {# Body — rendered markdown (p + ul from .md file) #}
+          <div class="exp-body">
             {{ entry.content | safe }}
           </div>
 
-        </div>{# /.exp__content #}
+        </div>{# /.exp-content #}
 
       </article>
 
     {% endfor %}
 
-  </div>{# /.exp__timeline #}
+  </div>{# /.exp-timeline #}
 
 </section>
