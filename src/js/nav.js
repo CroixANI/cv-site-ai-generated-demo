@@ -6,8 +6,11 @@ function buildNavMap() {
   const map = new Map();
   document.querySelectorAll('.sidebar-nav-link').forEach(function (link) {
     const href = link.getAttribute('href');
-    if (!href || !href.startsWith('#')) return;
-    const id = href.slice(1);
+    if (!href) return;
+    const hashIndex = href.indexOf('#');
+    if (hashIndex === -1) return;
+    const id = href.slice(hashIndex + 1);
+    if (!id) return;
     if (!map.has(id)) map.set(id, []);
     map.get(id).push(link);
   });
