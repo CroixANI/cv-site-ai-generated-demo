@@ -54,8 +54,8 @@
 /* ── Right: 3×2 stat-tile grid ── */
 .about-stats {
   display:               grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap:                   var(--s-4);
+  grid-template-columns: repeat(3, 1fr);
+  gap:                   var(--s-16);
 }
 
 /* ── Single stat tile ── */

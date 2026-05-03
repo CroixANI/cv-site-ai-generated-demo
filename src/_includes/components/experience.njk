@@ -18,7 +18,7 @@
 <section id="experience" class="section" aria-labelledby="experience-heading" data-animate>
 
   <header class="section-header">
-    <h2 id="experience-heading">03 // EXP</h2>
+    <h2 id="experience-heading">03 // EXPERIENCE</h2>
     <span class="accent-bar" aria-hidden="true"></span>
   </header>
 
@@ -62,6 +62,14 @@
           <div class="exp-body">
             {{ entry.content | safe }}
           </div>
+
+          {# Callout block — [ FLAGSHIP ] / [ HIGHLIGHT ] if defined in frontmatter #}
+          {% if entry.data.callout %}
+          <div class="exp-callout">
+            <span class="exp-callout-tag" aria-hidden="true">[ {{ entry.data.callout.label }} ]</span>
+            <p class="exp-callout-text">{{ entry.data.callout.text | safe }}</p>
+          </div>
+          {% endif %}
 
         </div>{# /.exp-content #}
 

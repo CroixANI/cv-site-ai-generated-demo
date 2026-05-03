@@ -133,6 +133,42 @@
   color:       var(--fg-1);
 }
 
+/* ── Callout block ([ FLAGSHIP ] / [ HIGHLIGHT ]) ── */
+.exp-callout {
+  position:    relative;
+  border:      1px solid var(--border-hair-strong);
+  border-left: 3px solid var(--accent-bright);
+  background:  var(--accent-tint-05);
+  padding:     var(--s-16) var(--s-24);
+  margin-top:  var(--s-8);
+}
+
+.exp-callout-tag {
+  position:       absolute;
+  top:            -9px;
+  left:           var(--s-16);
+  padding:        0 var(--s-8);
+  background:     var(--bg-canvas);
+  font-family:    var(--font-mono);
+  font-weight:    700;
+  font-size:      var(--fs-10);
+  letter-spacing: var(--ls-wide);
+  color:          var(--accent-text);
+}
+
+.exp-callout-text {
+  font-family: var(--font-mono);
+  font-size:   var(--fs-12);
+  line-height: var(--lh-snug);
+  color:       var(--fg-1);
+  margin:      0;
+}
+
+.exp-callout-text strong {
+  color:       var(--accent-text);
+  font-weight: 700;
+}
+
 /* ── Responsive ── */
 @media (max-width: 768px) {
   .exp-entry {

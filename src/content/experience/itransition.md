@@ -6,6 +6,9 @@ startDate: December 2006
 endDate: October 2019
 current: false
 order: 3
+callout:
+  label: HIGHLIGHT
+  text: "Delivered <strong>20+ enterprise-grade ECM and SharePoint solutions</strong> for clients across finance, healthcare, and public sector."
 ---
 
 Progressed from Junior to Senior Developer over 13 years across a wide range of enterprise projects, specialising in SharePoint, .NET, and Microsoft technologies.
