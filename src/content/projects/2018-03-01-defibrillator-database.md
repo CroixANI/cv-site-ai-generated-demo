@@ -13,7 +13,7 @@ technologies:
   - Azure SQL
   - Azure Table Storage
   - Redis
-  - .NET 4.7
+  - .NET
   - ASP.NET MVC
   - Entity Framework
   - Azure DevOps

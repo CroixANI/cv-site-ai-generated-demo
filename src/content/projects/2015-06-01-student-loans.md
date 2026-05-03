@@ -7,7 +7,7 @@ position: Senior Developer & Technical Leader
 teamSize: "3 developers"
 technologies:
   - IIS
-  - .NET 4
+  - .NET
   - ASP.NET MVC
   - SQL Server
   - JavaScript

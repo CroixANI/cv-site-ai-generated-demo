@@ -8,7 +8,7 @@ teamSize: "3 developer, 1 QA engineers"
 technologies:
   - MS Visual studio 2012
   - C#
-  - .NET 4.5
+  - .NET
   - WCF OData Service
   - jQuery
   - ASP.NET

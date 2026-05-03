@@ -7,12 +7,12 @@ position: Software Developer
 teamSize: "1 developer, 1 tech. leader"
 technologies:
   - Clear Quest
-  - MS Visual Studio 2005
+  - Visual Studio
   - Team Foundation Server
-  - ASP.NET 2.0
+  - ASP.NET
   - Web Services
   - MS SharePoint 2007
-  - C# 2.0
+  - C#
 ---
 
 SharePoint Web Service that allows importing Product document into SharePoint sites. SharePoint web parts to extend search functionality to allow searching Product documents.

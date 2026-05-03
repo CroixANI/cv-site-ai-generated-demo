@@ -5,18 +5,24 @@ title: "All Projects"
 
 {#
   projects.njk — Standalone page for the full project archive.
-  Each project is rendered as its own full-width <section> with
-  alternating background classes for visual rhythm.
+  Each project is rendered as its own full-width <section>.
+  Alternating background is handled via CSS nth-of-type(even) 
+  to support dynamic filtering.
 #}
 
+{# ── Filter Status Bar ── #}
+<div id="filter-status" class="filter-status" hidden>
+  <div class="filter-status-inner">
+    <span>[ FILTRATION_ACTIVE: <span id="active-tag-name"></span> ]</span>
+    <button id="clear-filter" class="btn-link">[ CLEAR_FILTER ]</button>
+  </div>
+</div>
+
 {% for project in collections.projects %}
-  {% set bg_class = "" %}
-  {% if loop.index0 % 2 == 1 %}
-    {% set bg_class = "section--lift" %}
-  {% endif %}
   <section id="project-{{ loop.index }}" 
-           class="section {{ bg_class }}" 
+           class="section project-section" 
            aria-labelledby="heading-{{ loop.index }}" 
+           data-tech="{{ project.data.technologies | join(',') | lower }}"
            data-animate>
 
     <header class="section-header">
@@ -61,7 +67,7 @@ title: "All Projects"
       {# ── Tech tags — #hashtag style ── #}
       <div class="proj-tech-list" aria-label="Technologies used">
         {% for tech in project.data.technologies %}
-          <span class="proj-tag">#{{ tech }}</span>
+          <a href="{{ ('/projects/?tag=' + (tech | urlencode)) | url }}" class="proj-tag">#{{ tech }}</a>
         {% endfor %}
       </div>
 
@@ -76,3 +82,5 @@ title: "All Projects"
     <a href="{{ '/' | url }}#projects" class="btn">RETURN_TO_BASE_STATION</a>
   </div>
 </section>
+
+<script src="{{ '/js/projects.js' | url }}" defer></script>

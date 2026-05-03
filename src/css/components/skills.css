@@ -66,12 +66,25 @@
 
 /* ── Chip base ── */
 .skill-chip {
+  display:     inline-block;
   font-family: var(--font-mono);
   font-size:   var(--fs-12);
   font-weight: 500;
   line-height: 1;
   padding:     var(--s-4) var(--s-12);
   white-space: nowrap;
+  text-decoration: none;
+  transition:  transform var(--dur) var(--ease),
+               filter var(--dur) var(--ease),
+               background-color var(--dur) var(--ease),
+               color var(--dur) var(--ease);
+}
+
+/* ── Interactive chips (links) ── */
+a.skill-chip:hover {
+  transform: translateY(-2px);
+  filter:    brightness(1.1);
+  text-decoration: none;
 }
 
 /* ── Chip: expert/strong — lime fill ── */

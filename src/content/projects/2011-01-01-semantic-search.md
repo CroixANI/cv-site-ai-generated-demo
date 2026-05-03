@@ -8,7 +8,7 @@ teamSize: "3 developer, 1 QA engineers"
 technologies:
   - MS Visual studio 2010
   - MS SQL Server 2008
-  - C# 3.0
+  - C#
   - jQuery
   - JavaScript
 ---

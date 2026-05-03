@@ -8,7 +8,7 @@ teamSize: "3 developer, 1 QA engineers"
 technologies:
   - MS Visual studio 2013
   - C#
-  - .NET 4.5
+  - .NET
   - JavaScript
   - jQuery
   - ASP.NET

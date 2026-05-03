@@ -8,7 +8,7 @@ teamSize: "3 developers, 1 Technical Leader"
 technologies:
   - C#
   - MS Visual studio 2015
-  - .NET 4.5
+  - .NET
   - WPF
   - SimpleInject
   - G2S

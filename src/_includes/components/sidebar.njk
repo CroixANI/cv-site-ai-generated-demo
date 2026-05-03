@@ -28,8 +28,8 @@
       {% if page.url == '/projects/' %}
         {% for project in collections.projects %}
           <li>
-            <a href="#project-{{ loop.index }}" 
-               class="sidebar-nav-link" 
+            <a href="#project-{{ loop.index }}"
+               class="sidebar-nav-link"
                aria-label="{{ project.data.title }}">
                <span class="sidebar-num">{{ "0" if loop.index < 10 }}{{ loop.index }}</span>
                <span class="sidebar-text">// {{ project.data.title | upper | truncate(16) }}</span>
@@ -54,17 +54,17 @@
         </li>
         <li>
           <a href="{{ '/' | url }}#projects" class="sidebar-nav-link" aria-label="Projects">
-            <span class="sidebar-num">04</span><span class="sidebar-text">// OPS</span>
+            <span class="sidebar-num">04</span><span class="sidebar-text">// PRJ</span>
           </a>
         </li>
         <li>
           <a href="{{ '/' | url }}#education" class="sidebar-nav-link" aria-label="Education">
-            <span class="sidebar-num">05</span><span class="sidebar-text">// DATA</span>
+            <span class="sidebar-num">05</span><span class="sidebar-text">// EDUC</span>
           </a>
         </li>
         <li>
           <a href="{{ '/' | url }}#contact" class="sidebar-nav-link" aria-label="Contact">
-            <span class="sidebar-num">06</span><span class="sidebar-text">// COMM</span>
+            <span class="sidebar-num">06</span><span class="sidebar-text">// CONTACT</span>
           </a>
         </li>
       {% endif %}

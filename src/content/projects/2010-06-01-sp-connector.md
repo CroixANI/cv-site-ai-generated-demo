@@ -11,7 +11,7 @@ technologies:
   - MS SharePoint 2007
   - MS SharePoint 2010
   - WSS 3.0
-  - C# 2.0
+  - C#
 ---
 
 Module (API) for exist scanned documents processing solution that provide integration with SharePoint. This module use SharePoint Services to manage document within SharePoint sites that makes possible to support WSS 3.0, SharePoint 2007 and SharePoint 2010 Foundation/Server and SharePoint Online.
