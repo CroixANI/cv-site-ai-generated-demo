@@ -5,60 +5,76 @@ title: "All Projects"
 
 {#
   projects.njk — Standalone page for the full project archive.
-  Extends base.njk and displays all projects from the 'projects' collection.
+  Each project is rendered as its own full-width <section> with
+  alternating background classes for visual rhythm.
 #}
 
-<section id="projects" class="section" aria-labelledby="all-projects-heading">
+{% for project in collections.projects %}
+  {% set bg_class = "" %}
+  {% if loop.index0 % 3 == 1 %}
+    {% set bg_class = "section--lift" %}
+  {% elif loop.index0 % 3 == 2 %}
+    {% set bg_class = "section--recess" %}
+  {% endif %}
+  <section id="project-{{ loop.index }}" 
+           class="section {{ bg_class }}" 
+           aria-labelledby="heading-{{ loop.index }}" 
+           data-animate>
 
-  <header class="section-header">
-    <h2 id="all-projects-heading">04 // ARCHIVE // ALL_PROJECTS</h2>
-    <span class="accent-bar" aria-hidden="true"></span>
-  </header>
+    <header class="section-header">
+      <h2 id="heading-{{ loop.index }}">
+        {{ "0" if loop.index < 10 }}{{ loop.index }} // {{ project.data.title | upper }}
+      </h2>
+      <span class="accent-bar" aria-hidden="true"></span>
+    </header>
 
-  <div class="proj-grid">
-
-    {% for project in collections.projects %}
-
-      <article class="proj-card{% if loop.index == 1 %} proj-card--featured{% endif %}"
-               aria-label="{{ project.data.title }}"
-               data-animate data-animate-delay="{{ loop.index }}">
-
-        {# ── Date range ── #}
-        <p class="proj-period">
-          {{- project.data.startDate -}}
-          {%- if project.data.endDate %} — {{ project.data.endDate }}
-          {%- else %} — Present
-          {%- endif %}
-        </p>
-
-        {# ── Title + company tag row ── #}
-        <div class="proj-header">
-          <h3 class="proj-title">{{ project.data.title }}</h3>
-          {% if project.data.company %}
-          <span class="proj-org" aria-hidden="true">[ {{ project.data.company | upper }} ]</span>
-          {% endif %}
+    <div class="proj-details">
+      
+      {# ── Project Meta ── #}
+      <div class="proj-meta-grid">
+        <div class="proj-meta-item">
+          <p>PERIOD</p>
+          <p>
+            {{- project.data.startDate -}}
+            {%- if project.data.endDate %} — {{ project.data.endDate }}
+            {%- else %} — Present
+            {%- endif %}
+          </p>
         </div>
-
-        {# ── Body — rendered markdown ── #}
-        <div class="proj-body">
-          {{ project.content | safe }}
+        {% if project.data.company %}
+        <div class="proj-meta-item">
+          <p>ORGANISATION</p>
+          <p>{{ project.data.company }}</p>
         </div>
-
-        {# ── Tech tags — #hashtag style ── #}
-        <div class="proj-tech" aria-label="Technologies used">
-          {% for tech in project.data.technologies %}
-            <span class="proj-tag">#{{ tech }}</span>
-          {% endfor %}
+        {% endif %}
+        {% if project.data.position %}
+        <div class="proj-meta-item">
+          <p>POSITION</p>
+          <p>{{ project.data.position }}</p>
         </div>
+        {% endif %}
+      </div>
 
-      </article>
+      {# ── Body — rendered markdown ── #}
+      <div class="proj-body proj-details-body">
+        {{ project.content | safe }}
+      </div>
 
-    {% endfor %}
+      {# ── Tech tags — #hashtag style ── #}
+      <div class="proj-tech-list" aria-label="Technologies used">
+        {% for tech in project.data.technologies %}
+          <span class="proj-tag">#{{ tech }}</span>
+        {% endfor %}
+      </div>
 
-  </div>{# /.proj-grid #}
+    </div>{# /.proj-details #}
 
+  </section>
+{% endfor %}
+
+{# ── Footer Section ── #}
+<section class="section section--recess proj-footer-section">
   <div class="proj-footer" data-animate>
-    <a href="{{ '/' | url }}#projects" class="btn">BACK_TO_HOME</a>
+    <a href="{{ '/' | url }}#projects" class="btn">RETURN_TO_BASE_STATION</a>
   </div>
-
 </section>
