@@ -1,0 +1,28 @@
+/* Shared card chrome — the asset name renders OUTSIDE, so just show specimens */
+@import url('../colors_and_type.css');
+html, body { background: var(--bg-canvas); margin: 0; }
+body {
+  width: 700px;
+  padding: 24px;
+  box-sizing: border-box;
+}
+.card-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.card-col { display: flex; flex-direction: column; gap: 12px; }
+.swatch {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border: 1px solid var(--border-hair);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: var(--fg-1);
+}
+.swatch .meta { color: var(--fg-3); }
+.divider {
+  height: 1px;
+  background: var(--border-hair);
+  width: 100%;
+}

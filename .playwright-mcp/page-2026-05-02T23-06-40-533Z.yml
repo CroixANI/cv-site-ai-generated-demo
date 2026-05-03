@@ -1,0 +1,353 @@
+- generic [active] [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e3]:
+    - link "Aleksandr Nichiporovich — back to top" [ref=e4] [cursor=pointer]:
+      - /url: "#hero"
+      - text: "[OP_TERMINAL_V.04]"
+    - navigation "Primary navigation" [ref=e5]:
+      - list [ref=e6]:
+        - listitem [ref=e7]:
+          - link "DECRYPT" [ref=e8] [cursor=pointer]:
+            - /url: "#experience"
+        - listitem [ref=e9]:
+          - link "ARCHIVE" [ref=e10] [cursor=pointer]:
+            - /url: "#projects"
+    - group "Color theme" [ref=e12]:
+      - button "DARK_TOXIC" [pressed] [ref=e13] [cursor=pointer]
+      - button "LIGHT_PAPER" [ref=e14] [cursor=pointer]
+  - complementary "Page sections" [ref=e18]:
+    - generic [ref=e19]:
+      - paragraph [ref=e20]: "[USER_AUTH]"
+      - paragraph [ref=e21]: "ID: 779-MARATHON"
+    - navigation "Page sections" [ref=e22]:
+      - list [ref=e23]:
+        - listitem [ref=e24]:
+          - link "01 // ABOUT" [ref=e25] [cursor=pointer]:
+            - /url: "#about"
+        - listitem [ref=e26]:
+          - link "02 // SKILLS" [ref=e27] [cursor=pointer]:
+            - /url: "#skills"
+        - listitem [ref=e28]:
+          - link "03 // EXP" [ref=e29] [cursor=pointer]:
+            - /url: "#experience"
+        - listitem [ref=e30]:
+          - link "04 // OPS" [ref=e31] [cursor=pointer]:
+            - /url: "#projects"
+        - listitem [ref=e32]:
+          - link "05 // DATA" [ref=e33] [cursor=pointer]:
+            - /url: "#education"
+        - listitem [ref=e34]:
+          - link "06 // COMM" [ref=e35] [cursor=pointer]:
+            - /url: "#contact"
+    - generic [ref=e37]: "SYSTEM STATUS: OPTIMAL ENCRYPTION: AES-256 LOCATION: MARATHON_STN"
+  - generic [ref=e38]:
+    - main [ref=e39]:
+      - region "Aleksandr Nichiporovich" [ref=e40]:
+        - generic [ref=e41]:
+          - generic [ref=e42]:
+            - heading "Aleksandr Nichiporovich" [level=1] [ref=e43]:
+              - text: Aleksandr
+              - text: Nichiporovich
+            - paragraph [ref=e44]: Principal Software Engineer
+            - paragraph [ref=e45]: Principal Software Engineer specialising in high-availability .NET ecosystems, Cloud-Native Azure architecture, and mission-critical orchestration.
+          - generic [ref=e46]:
+            - link "INITIATE_COMMS" [ref=e47] [cursor=pointer]:
+              - /url: "#contact"
+            - link "Aleksandr Nichiporovich on GitHub" [ref=e48] [cursor=pointer]:
+              - /url: https://github.com/CroixANI
+              - text: GITHUB_REPO
+            - link "Aleksandr Nichiporovich on LinkedIn" [ref=e49] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/nichiporovicha/
+              - text: LINKEDIN_SIGNAL
+        - generic [ref=e50]:
+          - generic: "[OPERATIVE_PHOTO]"
+          - generic: 779-M
+          - img [ref=e52]
+      - region "01 // ABOUT" [ref=e53]:
+        - heading "01 // ABOUT" [level=2] [ref=e55]
+        - generic [ref=e57]:
+          - generic [ref=e58]:
+            - generic [ref=e59]:
+              - paragraph [ref=e60]: With over 20 years of experience in Microsoft .NET technologies, I specialise in building robust, scalable cloud-native solutions. My expertise spans ASP.NET Core, Microsoft Azure (Kubernetes, App Services, Service Bus), SharePoint, and enterprise content management systems. At Luware, I architect and develop a SaaS call-centre platform on Microsoft Teams, leading the workflow engine, reporting, and observability initiatives.
+              - paragraph [ref=e61]: I have a proven track record in requirements analysis, technical design, technical leadership, and functional development — including direct on-site customer collaboration across Switzerland, Malta, the UK, and the United States. I have mentored junior engineers and led sub-teams of up to four people on successful enterprise projects.
+            - note [ref=e62]:
+              - generic [ref=e63]: "[OPERATIVE_BRIEF]"
+              - paragraph [ref=e64]: On-site delivery across Switzerland, Malta, UK, and USA — enterprise platform leadership with zero critical-incident record on core services.
+          - list "Career highlights" [ref=e65]:
+            - listitem [ref=e66]:
+              - generic [ref=e67]: 20+
+              - generic [ref=e68]: Years_XP
+            - listitem [ref=e69]:
+              - generic [ref=e70]: "03"
+              - generic [ref=e71]: Core_Units
+            - listitem [ref=e72]:
+              - generic [ref=e73]: "05"
+              - generic [ref=e74]: Key_Operations
+            - listitem [ref=e75]:
+              - generic [ref=e76]: ∞
+              - generic [ref=e77]: Uptime_Target
+            - listitem [ref=e78]:
+              - generic [ref=e79]: "12"
+              - generic [ref=e80]: Tech_Stacks
+            - listitem [ref=e81]:
+              - generic [ref=e82]: "3"
+              - generic [ref=e83]: Continents
+      - region "02 // SKILLS" [ref=e84]:
+        - heading "02 // SKILLS" [level=2] [ref=e86]
+        - generic [ref=e88]:
+          - generic [ref=e89]:
+            - paragraph [ref=e90]: "[CORE_STACK]"
+            - list [ref=e91]:
+              - listitem [ref=e92]: C#
+              - listitem [ref=e93]: .NET
+              - listitem [ref=e94]: ASP.NET MVC
+              - listitem [ref=e95]: .NET Core
+              - listitem [ref=e96]: SQL Server
+              - listitem [ref=e97]: Entity Framework
+              - listitem [ref=e98]: xUnit / Moq
+              - listitem [ref=e99]: WPF
+              - listitem [ref=e100]: Akka.NET
+              - listitem [ref=e101]: NATS
+              - listitem [ref=e102]: PowerShell
+              - listitem [ref=e103]: WCF
+              - listitem [ref=e104]: Windows Forms
+          - generic [ref=e105]:
+            - paragraph [ref=e106]: "[CLOUD_OPS]"
+            - list [ref=e107]:
+              - listitem [ref=e108]: Azure
+              - listitem [ref=e109]: SharePoint
+              - listitem [ref=e110]: Git
+              - listitem [ref=e111]: Azure DevOps
+              - listitem [ref=e112]: Docker
+              - listitem [ref=e113]: Kubernetes
+              - listitem [ref=e114]: CI/CD
+              - listitem [ref=e115]: REST APIs
+              - listitem [ref=e116]: Redis
+          - generic [ref=e117]:
+            - paragraph [ref=e118]: "[WEB_FRONT]"
+            - list [ref=e119]:
+              - listitem [ref=e120]: JavaScript
+              - listitem [ref=e121]: jQuery
+              - listitem [ref=e122]: HTML
+              - listitem [ref=e123]: CSS
+      - region "03 // EXP" [ref=e124]:
+        - heading "03 // EXP" [level=2] [ref=e126]
+        - generic [ref=e128]:
+          - article "Luware BLR — Principal Senior Engineer" [ref=e129]:
+            - generic [ref=e131]:
+              - generic [ref=e132]:
+                - generic [ref=e133]: February 2020 — Present
+                - generic [ref=e134]: Belarus (Remote)
+              - heading "Luware BLR Current role" [level=3] [ref=e135]:
+                - text: Luware BLR
+                - generic "Current role" [ref=e136]: ACTIVE
+              - paragraph [ref=e137]: Principal Senior Engineer
+              - generic [ref=e138]:
+                - paragraph [ref=e139]: Developed a scalable Software-as-a-Service (SaaS) solution leveraging Microsoft technologies to empower call centres with highly configurable call handling workflows, optimising agent efficiency and customer experience.
+                - list [ref=e140]:
+                  - listitem [ref=e141]: Led the development of a new workflow engine, resulting in improvement in call routing efficiency.
+                  - listitem [ref=e142]: Provided accurate estimations for development efforts.
+                  - listitem [ref=e143]: Designed the architecture for new reporting functionalities, enhancing data visibility for call centre managers.
+                  - listitem [ref=e144]: Mentored junior developers, improving team velocity.
+                  - listitem [ref=e145]: Improved observability and production diagnostics by introducing an automated "debug package" export feature, reducing investigation time for support and engineering teams.
+          - article "Notime — Senior Developer" [ref=e146]:
+            - generic [ref=e148]:
+              - generic [ref=e149]:
+                - generic [ref=e150]: December 2019 — February 2020
+                - generic [ref=e151]: Belarus
+              - heading "Notime" [level=3] [ref=e152]
+              - paragraph [ref=e153]: Senior Developer
+              - generic [ref=e154]:
+                - paragraph [ref=e155]: Created a suite of interconnected applications designed to comprehensively manage and streamline various aspects of the company's delivery service operations for their shop partners, enhancing logistics and operational efficiency.
+                - list [ref=e156]:
+                  - listitem [ref=e157]: Designed and developed new features including a notification system for delivery status updates, enhancing customer communication.
+                  - listitem [ref=e158]: Stabilised existing codebase and resolved production issues.
+                  - listitem [ref=e159]: Provided effort estimations for upcoming features.
+          - article "Itransition — Developer → Senior Developer" [ref=e160]:
+            - generic [ref=e162]:
+              - generic [ref=e163]:
+                - generic [ref=e164]: December 2006 — October 2019
+                - generic [ref=e165]: Belarus
+              - heading "Itransition" [level=3] [ref=e166]
+              - paragraph [ref=e167]: Developer → Senior Developer
+              - generic [ref=e168]:
+                - paragraph [ref=e169]: Progressed from Junior to Senior Developer over 13 years across a wide range of enterprise projects, specialising in SharePoint, .NET, and Microsoft technologies.
+                - paragraph [ref=e170]:
+                  - strong [ref=e171]: Junior .NET Developer
+                  - text: — Worked with Windows Forms, ASP.NET, and Windows Installer XML (WiX), gaining foundational experience in application development and deployment.
+                - paragraph [ref=e172]:
+                  - strong [ref=e173]: Middle Developer
+                  - text: — Transitioned to SharePoint development (SharePoint 2007 → 2013). Contributed to the redesign and rebranding of the company's internal corporate portal. Mentored newcomers and co-developed internal SharePoint skill-assessment exams for onboarding and certification.
+                - paragraph [ref=e174]:
+                  - strong [ref=e175]: Senior Developer
+                  - text: — Expanded responsibilities into presales and direct customer collaboration. Participated in RFx activities including technical analysis and effort estimation. Worked on-site with enterprise customers across the UK, US, Malta, and Sakhalin to support deployment and configuration of delivered solutions. Authored technical documentation to support long-term product maintenance and knowledge transfer.
+      - region "04 // OPS" [ref=e176]:
+        - heading "04 // OPS" [level=2] [ref=e178]
+        - generic [ref=e180]:
+          - article "Luware — Call Centre Platform" [ref=e181]:
+            - paragraph [ref=e182]: March 2020 — Present
+            - heading "Luware — Call Centre Platform" [level=3] [ref=e183]
+            - generic [ref=e184]:
+              - paragraph [ref=e185]: SaaS solution for call centres built on Microsoft Teams, providing highly configurable call handling workflows, agent efficiency tooling, and deep reporting capabilities.
+              - list [ref=e186]:
+                - listitem [ref=e187]: Led development of a new workflow engine improving call routing efficiency.
+                - listitem [ref=e188]: Designed architecture for new reporting functionalities, enhancing data visibility for call centre managers.
+                - listitem [ref=e189]: Improved observability by introducing an automated "debug package" export feature, reducing support investigation time.
+                - listitem [ref=e190]: Mentored junior developers and contributed to team-wide engineering standards.
+            - generic "Technologies used" [ref=e191]:
+              - generic [ref=e192]: "#Azure Kubernetes Services"
+              - generic [ref=e193]: "#Kubernetes"
+              - generic [ref=e194]: "#Docker"
+              - generic [ref=e195]: "#.NET Core"
+              - generic [ref=e196]: "#Microsoft Teams"
+              - generic [ref=e197]: "#Redis"
+              - generic [ref=e198]: "#RavenDB"
+              - generic [ref=e199]: "#NATS"
+              - generic [ref=e200]: "#Akka.NET"
+              - generic [ref=e201]: "#Azure DevOps"
+          - article "Notime — Delivery Service Platform" [ref=e202]:
+            - paragraph [ref=e203]: December 2019 — February 2020
+            - heading "Notime — Delivery Service Platform" [level=3] [ref=e204]
+            - generic [ref=e205]:
+              - paragraph [ref=e206]: A series of interconnected applications to manage and streamline the delivery service operations for Notime's shop partners, enhancing logistics and operational efficiency.
+              - list [ref=e207]:
+                - listitem [ref=e208]: Designed and developed a notification system for real-time delivery status updates, improving customer communication.
+                - listitem [ref=e209]: Stabilised the existing codebase and resolved production incidents.
+                - listitem [ref=e210]: Provided effort estimations for upcoming feature development.
+            - generic "Technologies used" [ref=e211]:
+              - generic [ref=e212]: "#Azure App Services"
+              - generic [ref=e213]: "#Azure Service Bus"
+              - generic [ref=e214]: "#Azure Storage"
+              - generic [ref=e215]: "#Azure SQL"
+              - generic [ref=e216]: "#.NET 4.7"
+          - article "Defibrillator Database" [ref=e217]:
+            - paragraph [ref=e218]: March 2018 — October 2019
+            - heading "Defibrillator Database" [level=3] [ref=e219]
+            - generic [ref=e220]:
+              - paragraph [ref=e221]: A public information system designed to increase survival rates from out-of-hospital cardiac arrest (OHCA) by providing easy access to the locations and details of publicly available defibrillators.
+              - list [ref=e222]:
+                - listitem [ref=e223]: Led technical design and development of the core data platform.
+                - listitem [ref=e224]: Implemented Azure Functions for background processing and data synchronisation.
+                - listitem [ref=e225]: Provided technical leadership for a sub-team of 3 developers.
+                - listitem [ref=e226]: Delivered effort estimations and managed development timelines.
+            - generic "Technologies used" [ref=e227]:
+              - generic [ref=e228]: "#Azure App Services"
+              - generic [ref=e229]: "#Azure API Management"
+              - generic [ref=e230]: "#Azure Service Bus"
+              - generic [ref=e231]: "#Azure Functions"
+              - generic [ref=e232]: "#Azure SQL"
+              - generic [ref=e233]: "#Azure Table Storage"
+              - generic [ref=e234]: "#Redis"
+              - generic [ref=e235]: "#.NET 4.7"
+              - generic [ref=e236]: "#ASP.NET MVC"
+              - generic [ref=e237]: "#Entity Framework"
+              - generic [ref=e238]: "#Azure DevOps"
+          - article "Work Permit System" [ref=e239]:
+            - paragraph [ref=e240]: August 2017 — March 2018
+            - heading "Work Permit System" [level=3] [ref=e241]
+            - generic [ref=e242]:
+              - paragraph [ref=e243]: A critical risk management system to rigorously control, coordinate, and communicate all non-routine work activities on company assets, ensuring safe production operations and minimising risks across all construction sites.
+              - list [ref=e244]:
+                - listitem [ref=e245]: Provided effort estimations and managed project timelines using Microsoft Project.
+                - listitem [ref=e246]: Authored comprehensive technical documentation facilitating knowledge transfer and long-term maintenance.
+                - listitem [ref=e247]: Provided technical leadership and mentored junior developers in a sub-team of 3–4 engineers.
+                - listitem [ref=e248]: Delivered on-site customer support in Sakhalin, resolving critical issues and ensuring user satisfaction.
+            - generic "Technologies used" [ref=e249]:
+              - generic [ref=e250]: "#IIS"
+              - generic [ref=e251]: "#.NET 4.6"
+              - generic [ref=e252]: "#ASP.NET MVC"
+              - generic [ref=e253]: "#SQL Server"
+              - generic [ref=e254]: "#Entity Framework"
+              - generic [ref=e255]: "#Telerik"
+              - generic [ref=e256]: "#jQuery"
+              - generic [ref=e257]: "#OpenXML"
+              - generic [ref=e258]: "#Hangfire"
+              - generic [ref=e259]: "#xUnit"
+              - generic [ref=e260]: "#Moq"
+              - generic [ref=e261]: "#TeamCity"
+              - generic [ref=e262]: "#Git"
+          - article "Student Loans Processing Site" [ref=e263]:
+            - paragraph [ref=e264]: June 2015 — January 2018
+            - heading "Student Loans Processing Site" [level=3] [ref=e265]
+            - generic [ref=e266]:
+              - paragraph [ref=e267]: An enterprise web application providing a refreshed look and feel and easier management of students, their loans, and bank relationships — delivered as a customer-facing service for student loan processing.
+              - list [ref=e268]:
+                - listitem [ref=e269]: Led technical design and full-stack development of the application.
+                - listitem [ref=e270]: Provided effort estimations and authored technical documentation.
+                - listitem [ref=e271]: Delivered knowledge transfer to the US-based customer team during an on-site engagement in June 2015.
+            - generic "Technologies used" [ref=e272]:
+              - generic [ref=e273]: "#IIS"
+              - generic [ref=e274]: "#.NET 4"
+              - generic [ref=e275]: "#ASP.NET MVC"
+              - generic [ref=e276]: "#SQL Server"
+              - generic [ref=e277]: "#JavaScript"
+              - generic [ref=e278]: "#jQuery"
+              - generic [ref=e279]: "#Bootstrap"
+              - generic [ref=e280]: "#Entity Framework"
+              - generic [ref=e281]: "#Git"
+      - region "05 // DATA" [ref=e282]:
+        - heading "05 // DATA" [level=2] [ref=e284]
+        - generic [ref=e286]:
+          - generic [ref=e287]:
+            - paragraph [ref=e288]: "[DEGREE]"
+            - generic [ref=e289]:
+              - heading "BSUIR" [level=3] [ref=e290]
+              - paragraph [ref=e291]: Belarusian State University of Informatics and Radio Electronics
+              - paragraph [ref=e292]: Computer Systems and Networks · 2001 — 2006 · Minsk, Belarus
+          - generic [ref=e293]:
+            - paragraph [ref=e294]: "[CERTS]"
+            - list [ref=e295]:
+              - listitem [ref=e296]:
+                - heading "React Development" [level=3] [ref=e297]
+                - paragraph [ref=e298]: HTML Academy · August 2020
+              - listitem [ref=e299]:
+                - heading "App Builder" [level=3] [ref=e300]
+                - paragraph [ref=e301]: September 2016
+              - listitem [ref=e302]:
+                - heading "Web Applications" [level=3] [ref=e303]
+                - paragraph [ref=e304]: September 2016
+              - listitem [ref=e305]:
+                - heading "Developing ASP.NET MVC Web Applications" [level=3] [ref=e306]
+                - paragraph [ref=e307]: Microsoft · February 2015 · Exam 486
+              - listitem [ref=e308]:
+                - heading "Programming in HTML5 with JavaScript and CSS3" [level=3] [ref=e309]
+                - paragraph [ref=e310]: Microsoft · February 2015 · Exam 480
+              - listitem [ref=e311]:
+                - heading "Developing Microsoft SharePoint Server 2013 Advanced Solutions" [level=3] [ref=e312]
+                - paragraph [ref=e313]: Microsoft · February 2015 · Exam 489
+              - listitem [ref=e314]:
+                - heading "Developing Microsoft SharePoint Server 2013 Core Solutions" [level=3] [ref=e315]
+                - paragraph [ref=e316]: Microsoft · January 2015 · Exam 488
+              - listitem [ref=e317]:
+                - heading "Designing and Developing Microsoft SharePoint 2010 Solutions" [level=3] [ref=e318]
+                - paragraph [ref=e319]: Microsoft · April 2011 · Exam 576
+      - region "06 // COMM" [ref=e320]:
+        - heading "06 // COMM" [level=2] [ref=e322]
+        - generic [ref=e324]:
+          - paragraph [ref=e325]:
+            - text: Ready to deploy on
+            - text: your next mission.
+          - paragraph [ref=e326]: Available for Principal / Staff Engineer roles · Open to remote or Minsk-based positions
+          - generic [ref=e327]:
+            - link "Send email to Aleksandr Nichiporovich" [ref=e328] [cursor=pointer]:
+              - /url: mailto:a.nichiporovich@gmail.com
+              - text: EMAIL_COMMS
+            - link "Aleksandr Nichiporovich on LinkedIn (opens in new tab)" [ref=e329] [cursor=pointer]:
+              - /url: https://www.linkedin.com/in/nichiporovicha/
+              - text: LINKEDIN
+            - link "Aleksandr Nichiporovich on Twitter / X (opens in new tab)" [ref=e330] [cursor=pointer]:
+              - /url: https://x.com/NichiporovichA
+              - text: TWITTER_X
+            - link "Aleksandr Nichiporovich on GitHub (opens in new tab)" [ref=e331] [cursor=pointer]:
+              - /url: https://github.com/CroixANI
+              - text: GITHUB_REPO
+    - contentinfo [ref=e332]:
+      - paragraph [ref=e333]: © 2026 Aleksandr Nichiporovich
+      - paragraph [ref=e334]:
+        - text: Built with
+        - link "Eleventy" [ref=e335] [cursor=pointer]:
+          - /url: https://www.11ty.dev
+        - text: · Hosted on
+        - link "GitHub Pages" [ref=e336] [cursor=pointer]:
+          - /url: https://pages.github.com

@@ -1,0 +1,300 @@
+/* ==========================================================================
+   OP_TERMINAL // colors_and_type.css
+   --------------------------------------------------------------------------
+   Tactical mission-briefing tokens for the Marathon-inspired CV system.
+   - 2 themes: dark-toxic (default), light-paper
+   - Hard edges (radius:0), hairline borders, mono-first.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;700&display=swap');
+
+/* --------------------------------------------------------------------------
+   Base tokens (theme-independent)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Type families */
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Liberation Mono', ui-monospace, monospace;
+  --font-sans: 'Inter', 'Liberation Sans', system-ui, sans-serif;
+
+  /* Type scale (px) — sizes observed in the source */
+  --fs-8: 8px;
+  --fs-10: 10px;
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --fs-30: 30px;
+  --fs-48: 48px;
+  --fs-96: 96px;
+
+  /* Line heights */
+  --lh-tight: 1.0;     /* 48/48 — display */
+  --lh-snug: 1.4;      /* 10/15, 12/16 — micro */
+  --lh-normal: 1.625;  /* 16/26 — body */
+
+  /* Letter spacing */
+  --ls-display: -0.05em; /* -2.4px on 48px */
+  --ls-mono: 0.5px;
+  --ls-mono-wide: 1px;
+  --ls-mono-vwide: 5px;  /* footer */
+
+  /* Spacing (4-based) */
+  --s-4: 4px;
+  --s-8: 8px;
+  --s-12: 12px;
+  --s-16: 16px;
+  --s-24: 24px;
+  --s-32: 32px;
+  --s-48: 48px;
+  --s-64: 64px;
+  --s-256: 256px;
+
+  /* Border widths */
+  --bw: 1px;
+
+  /* Corner radii — DO NOT CHANGE */
+  --radius: 0;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 100ms;
+  --dur: 150ms;
+  --dur-slow: 200ms;
+
+  /* Grid */
+  --grid-cols: 12;
+  --grid-gap: 16px;
+  --canvas-max: 1280px;
+  --sidebar-w: 256px;
+  --nav-h: 56px;
+}
+
+/* --------------------------------------------------------------------------
+   THEME: dark-toxic (default — source of truth from Figma)
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="dark-toxic"] {
+  --bg-canvas: #131313;
+  --bg-section-lift: #1C1B1B;
+  --bg-section-recess: #0E0E0E;
+  --bg-elevated: #131313;        /* used inside project cards */
+  --bg-nav: rgba(19,19,19,0.9);
+
+  --fg-1: #E5E2E1;               /* primary text */
+  --fg-2: rgba(229,226,225,0.7); /* secondary body */
+  --fg-3: rgba(229,226,225,0.4); /* microlabels */
+  --fg-4: rgba(229,226,225,0.3); /* hint */
+  --fg-5: rgba(229,226,225,0.2); /* footer/decorative */
+
+  --accent: #C8FF00;             /* lime — primary accent (borders, fills) */
+  --accent-text: #C8FF00;        /* readable accent for text on canvas */
+  --accent-ink: #27350A;         /* on-accent text */
+  --accent-bright: #C8FF00;      /* alias of accent on dark — used for solid fills */
+  --accent-tint-05: rgba(200,255,0,0.05);
+  --accent-tint-10: rgba(200,255,0,0.10);
+  --accent-tint-15: rgba(200,255,0,0.15);
+  --accent-tint-20: rgba(200,255,0,0.20);
+  --accent-tint-30: rgba(200,255,0,0.30);
+  --accent-tint-50: rgba(200,255,0,0.50);
+
+  --highlight: #FFB547;          /* warm amber — selling-point callouts (calm, not warning) */
+  --highlight-ink: #2A1E00;
+  --highlight-tint-10: rgba(255,181,71,0.10);
+  --highlight-tint-20: rgba(255,181,71,0.20);
+
+  --border-hair: rgba(200,255,0,0.10);
+  --border-hair-strong: rgba(200,255,0,0.20);
+  --border-solid: #C8FF00;
+
+  --scanline: linear-gradient(rgba(200,255,0,0.03) 3%, rgba(200,255,0,0) 3%);
+}
+
+/* --------------------------------------------------------------------------
+   THEME: light-paper — bright white, single lime accent
+   -------------------------------------------------------------------------- */
+[data-theme="light-paper"] {
+  /* Marathon-on-paper. White canvas + carbon ink + a single deep mustard-olive
+     accent that yellow-leans without losing readability. The bright lime is
+     reserved for solid fills (button bg / sidebar active pill) where dark ink
+     reads on top. */
+  --bg-canvas: #FFFFFF;
+  --bg-section-lift: #F7F7F5;
+  --bg-section-recess: #FAFAF8;
+  --bg-elevated: #FFFFFF;
+  --bg-nav: rgba(255,255,255,0.92);
+
+  --fg-1: #131313;
+  --fg-2: rgba(19,19,19,0.72);
+  --fg-3: rgba(19,19,19,0.50);
+  --fg-4: rgba(19,19,19,0.35);
+  --fg-5: rgba(19,19,19,0.20);
+
+  /* Golden mustard — yellow-leaning, readable on white.
+     --accent (chrome/borders) ~5:1 · --accent-text (body text) ~9:1 */
+  --accent: #8A6D00;
+  --accent-text: #5C4400;
+  --accent-ink: #131313;         /* on bright-fill chips/buttons */
+  --accent-bright: #FFD500;      /* punchy mustard-yellow for solid fills (CTAs, sidebar pill) */
+
+  --accent-tint-05: rgba(138,109,0,0.06);
+  --accent-tint-10: rgba(138,109,0,0.14);
+  --accent-tint-15: rgba(138,109,0,0.22);
+  --accent-tint-20: rgba(138,109,0,0.32);
+  /* tints used as TEXT collapse to faded carbon ink */
+  --accent-tint-30: rgba(19,19,19,0.55);
+  --accent-tint-50: rgba(19,19,19,0.70);
+
+  --highlight: #B45200;          /* burnt-amber for HIGHLIGHT callouts */
+  --highlight-ink: #FFFFFF;
+  --highlight-tint-10: rgba(180,82,0,0.10);
+  --highlight-tint-20: rgba(180,82,0,0.20);
+
+  --border-hair: rgba(138,109,0,0.22);
+  --border-hair-strong: rgba(138,109,0,0.40);
+  --border-solid: #8A6D00;
+
+  --scanline: linear-gradient(rgba(138,109,0,0.025) 3%, rgba(138,109,0,0) 3%);
+}
+
+/* --------------------------------------------------------------------------
+   Semantic typography classes
+   -------------------------------------------------------------------------- */
+.t-hero-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-96);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--fg-1);
+}
+.t-h1, h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-48);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-display);
+  color: var(--fg-1);
+}
+.t-h2, h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-30);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--fg-1);
+}
+.t-h3, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-20);
+  line-height: 1.4;
+  color: var(--accent-text);
+}
+.t-h4, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-24);
+  line-height: 1.3;
+  color: var(--fg-1);
+}
+.t-body, p {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: var(--fs-16);
+  line-height: var(--lh-normal);
+  color: var(--fg-2);
+}
+.t-body-sm {
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  line-height: 1.33;
+  color: var(--fg-2);
+}
+.t-mono-label {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--fs-10);
+  line-height: 1.5;
+  letter-spacing: var(--ls-mono-wide);
+  color: var(--accent-text);
+  text-transform: uppercase;
+}
+.t-micro {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: var(--fs-10);
+  line-height: 1.5;
+  letter-spacing: var(--ls-mono);
+  color: var(--fg-3);
+}
+.t-stat {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-30);
+  line-height: 1.2;
+  color: var(--accent-text);
+}
+.t-date-stamp {
+  font-family: var(--font-mono);
+  font-size: var(--fs-14);
+  line-height: 1.43;
+  letter-spacing: 0.1em;
+  color: var(--accent-text);
+  text-transform: uppercase;
+}
+.t-section-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-48);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-display);
+  color: var(--fg-1);
+  text-transform: uppercase;
+}
+.t-footer {
+  font-family: var(--font-mono);
+  font-size: var(--fs-10);
+  line-height: 1.5;
+  letter-spacing: var(--ls-mono-vwide);
+  color: var(--fg-5);
+  text-transform: uppercase;
+  text-align: center;
+}
+.t-ascii {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: var(--fs-10);
+  line-height: 1.0;
+  color: var(--accent-tint-30);
+  white-space: pre;
+}
+
+/* --------------------------------------------------------------------------
+   Reset-y base
+   -------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-canvas);
+  color: var(--fg-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-16);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+a { color: var(--accent-text); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+button { font-family: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

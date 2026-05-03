@@ -1,0 +1,29 @@
+<!doctype html><html data-theme="dark-toxic"><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+  .icon-mask { background-color: var(--accent); -webkit-mask-position:center; mask-position:center; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-size:contain; mask-size:contain; }
+</style>
+</head>
+<body style="padding:0">
+<header style="background:var(--bg-nav); backdrop-filter:blur(12px); border-bottom:1px solid var(--border-hair-strong); padding:0 24px; height:56px; display:flex; justify-content:space-between; align-items:center; width:700px; box-sizing:border-box">
+  <span style="font-family:var(--font-display); font-weight:700; font-size:20px; letter-spacing:2px; color:var(--accent)">[OP_TERMINAL_V.04]</span>
+  <nav style="display:flex; gap:32px">
+    <a style="font-family:var(--font-mono); font-size:11px; color:var(--fg-2); letter-spacing:1px; text-decoration:none">DECRYPT</a>
+    <a style="font-family:var(--font-mono); font-size:11px; color:var(--fg-2); letter-spacing:1px; text-decoration:none">ARCHIVE</a>
+  </nav>
+  <div style="display:flex; gap:16px; align-items:center">
+    <button aria-label="Search" title="Search" style="background:none; border:0; padding:0; cursor:pointer; width:18px; height:18px" class="icon-mask" data-mask="search"></button>
+    <button aria-label="Menu" title="Menu" style="background:none; border:0; padding:0; cursor:pointer; width:18px; height:14px" class="icon-mask" data-mask="menu"></button>
+  </div>
+</header>
+<div style="padding:18px 24px; background:var(--bg-canvas); display:flex; flex-direction:column; gap:6px">
+  <span class="t-micro">TOP_NAV // 56PX · BACKDROP-BLUR(12) · HAIRLINE BORDER</span>
+  <span class="t-micro" style="color:var(--fg-3)">RIGHT-SIDE GLYPHS // [SEARCH] + [MENU] — sourced from Figma SVGs, rendered as accent-colored CSS masks</span>
+</div>
+<script>
+  document.querySelectorAll('.icon-mask').forEach(el => {
+    const url = '../assets/icon-' + el.dataset.mask + '.svg';
+    el.style.webkitMask = 'url(' + url + ') center/contain no-repeat';
+    el.style.mask = 'url(' + url + ') center/contain no-repeat';
+  });
+</script>
+</body></html>
