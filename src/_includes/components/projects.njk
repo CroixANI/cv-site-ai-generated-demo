@@ -13,10 +13,10 @@
     all others         → default              (lift bg, hairline border)
 #}
 
-<section id="projects" class="section section--lift" aria-labelledby="projects-heading" data-animate>
+<section id="projects" class="section" aria-labelledby="projects-heading" data-animate>
 
   <header class="section-header">
-    <h2 id="projects-heading">04 // OPS</h2>
+    <h2 id="projects-heading">04 // PROJECTS</h2>
     <span class="accent-bar" aria-hidden="true"></span>
   </header>
 
@@ -36,8 +36,13 @@
           {%- endif %}
         </p>
 
-        {# ── Project title ── #}
-        <h3 class="proj-title">{{ project.data.title }}</h3>
+        {# ── Title + company tag row ── #}
+        <div class="proj-header">
+          <h3 class="proj-title">{{ project.data.title }}</h3>
+          {% if project.data.company %}
+          <span class="proj-org" aria-hidden="true">[ {{ project.data.company | upper }} ]</span>
+          {% endif %}
+        </div>
 
         {# ── Body — rendered markdown ── #}
         <div class="proj-body">

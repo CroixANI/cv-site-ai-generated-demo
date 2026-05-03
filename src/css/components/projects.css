@@ -38,6 +38,14 @@
   color: var(--accent-text);
 }
 
+/* ── Title + org tag row ── */
+.proj-header {
+  display:         flex;
+  justify-content: space-between;
+  align-items:     baseline;
+  gap:             var(--s-16);
+}
+
 /* ── Project title (h3) ── */
 .proj-title {
   font-family:    var(--font-display);
@@ -45,8 +53,17 @@
   font-size:      var(--fs-20);
   line-height:    var(--lh-snug);
   letter-spacing: var(--ls-display);
-  color:          var(--fg-1);
+  color:          var(--accent-text);
   margin:         0;
+}
+
+/* ── Organisation / company tag ── */
+.proj-org {
+  font-family: var(--font-mono);
+  font-size:   var(--fs-10);
+  color:       var(--fg-4);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* ── Body — rendered markdown ── */

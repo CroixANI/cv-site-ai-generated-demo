@@ -11,12 +11,27 @@
 
 /* ── Skill card base ── */
 .skill-card {
+  position:       relative;
+  overflow:       hidden;
   padding:        var(--s-32);
   border:         1px solid var(--border-hair);
   background:     var(--bg-section-lift);
   display:        flex;
   flex-direction: column;
   gap:            var(--s-24);
+}
+
+/* ── Decorative card number watermark (01 / 02 / 03) ── */
+.skill-card-num {
+  position:       absolute;
+  top:            var(--s-12);
+  right:          var(--s-16);
+  font-family:    var(--font-display);
+  font-weight:    700;
+  font-size:      var(--fs-48);
+  line-height:    1;
+  color:          var(--accent-tint-15);
+  pointer-events: none;
 }
 
 /* ── Card: cloud ops — lime-tint background, stronger border ── */
@@ -32,11 +47,11 @@
 
 /* ── Card group label ── */
 .skill-card-label {
-  font-family:    var(--font-mono);
-  font-size:      var(--fs-8);
-  letter-spacing: var(--ls-wide);
-  color:          var(--accent-text);
-  margin:         0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size:   var(--fs-16);
+  color:       var(--fg-1);
+  margin:      0;
 }
 
 /* ── Chip list ── */
