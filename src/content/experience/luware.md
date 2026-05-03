@@ -8,7 +8,7 @@ current: true
 order: 1
 callout:
   label: HIGHLIGHT
-  text: "Improved call-processing stability and observability through <strong>On-Call engineering duties</strong> and an automated diagnostics toolkit that accelerated incident resolution for support teams."
+  text: "Improved call-processing stability and observability through <strong>On-Call engineering duties</strong> and an automated diagnostics toolkit <strong>with LLM and Agent integration</strong> that accelerated incident resolution for support teams."
 ---
 
 Developed a scalable Software-as-a-Service (SaaS) solution leveraging Microsoft technologies to empower call centres with highly configurable call handling workflows, optimising agent efficiency and customer experience.
