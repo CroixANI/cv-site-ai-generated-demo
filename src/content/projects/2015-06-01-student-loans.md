@@ -15,7 +15,6 @@ technologies:
   - Bootstrap
   - Entity Framework
   - Git
-order: 5
 ---
 
 An enterprise web application providing a refreshed look and feel and easier management of students, their loans, and bank relationships — delivered as a customer-facing service for student loan processing.

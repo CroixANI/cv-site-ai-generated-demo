@@ -166,12 +166,12 @@ module.exports = function (eleventyConfig) {
   );
 
   // projects — portfolio cards, most recent first.
-  // Sorted by frontmatter `order` ascending: order:1 = most recent.
+  // Sorted by date (parsed from filename YYYY-MM-DD) descending.
   // Rendered by src/_includes/components/projects.njk (task 12.1).
   eleventyConfig.addCollection("projects", (collectionApi) =>
     collectionApi
       .getFilteredByGlob("src/content/projects/*.md")
-      .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
+      .sort((a, b) => b.date - a.date)
   );
 
   // education — academic qualifications.

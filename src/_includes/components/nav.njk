@@ -14,7 +14,7 @@
   {# ============================================================
      WORDMARK — typographic logo, links to top
      ============================================================ #}
-  <a href="#hero" class="topnav-wordmark" aria-label="{{ site.name }} — back to top">
+  <a href="{{ '/' | url }}" class="topnav-wordmark" aria-label="{{ site.name }} — back to top">
     [OP_TERMINAL_V.04]
   </a>
 
@@ -25,8 +25,8 @@
      ============================================================ #}
   <nav aria-label="Primary navigation">
     <ul class="topnav-links" role="list">
-      <li><a href="#experience">DECRYPT</a></li>
-      <li><a href="#projects">ARCHIVE</a></li>
+      <li><a href="{{ '/' | url }}#experience">DECRYPT</a></li>
+      <li><a href="{{ '/projects/' | url }}">ARCHIVE</a></li>
     </ul>
   </nav>
 

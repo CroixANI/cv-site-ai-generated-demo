@@ -22,7 +22,8 @@
 
   <div class="proj-grid">
 
-    {% for project in collections.projects | sort(false, false, 'data.order') %}
+    {% for project in collections.projects %}
+      {% if project.data.favorite %}
 
       <article class="proj-card{% if loop.index == 1 %} proj-card--featured{% endif %}"
                aria-label="{{ project.data.title }}"
@@ -58,8 +59,13 @@
 
       </article>
 
+      {% endif %}
     {% endfor %}
 
   </div>{# /.proj-grid #}
+
+  <div class="proj-footer" data-animate>
+    <a href="{{ '/projects/' | url }}" class="btn">VIEW_ALL_PROJECTS_ARCHIVE</a>
+  </div>
 
 </section>
