@@ -31,17 +31,42 @@
             <a href="#project-{{ loop.index }}" 
                class="sidebar-nav-link" 
                aria-label="{{ project.data.title }}">
-               {{ "0" if loop.index < 10 }}{{ loop.index }} // {{ project.data.title | upper | truncate(20) }}
+               <span class="sidebar-num">{{ "0" if loop.index < 10 }}{{ loop.index }}</span>
+               <span class="sidebar-text">// {{ project.data.title | upper | truncate(16) }}</span>
             </a>
           </li>
         {% endfor %}
       {% else %}
-        <li><a href="{{ '/' | url }}#about"      class="sidebar-nav-link" aria-label="About">01 // ABOUT</a></li>
-        <li><a href="{{ '/' | url }}#skills"     class="sidebar-nav-link" aria-label="Skills">02 // SKILLS</a></li>
-        <li><a href="{{ '/' | url }}#experience" class="sidebar-nav-link" aria-label="Experience">03 // EXP</a></li>
-        <li><a href="{{ '/' | url }}#projects"   class="sidebar-nav-link" aria-label="Projects">04 // OPS</a></li>
-        <li><a href="{{ '/' | url }}#education"  class="sidebar-nav-link" aria-label="Education">05 // DATA</a></li>
-        <li><a href="{{ '/' | url }}#contact"    class="sidebar-nav-link" aria-label="Contact">06 // COMM</a></li>
+        <li>
+          <a href="{{ '/' | url }}#about" class="sidebar-nav-link" aria-label="About">
+            <span class="sidebar-num">01</span><span class="sidebar-text">// ABOUT</span>
+          </a>
+        </li>
+        <li>
+          <a href="{{ '/' | url }}#skills" class="sidebar-nav-link" aria-label="Skills">
+            <span class="sidebar-num">02</span><span class="sidebar-text">// SKILLS</span>
+          </a>
+        </li>
+        <li>
+          <a href="{{ '/' | url }}#experience" class="sidebar-nav-link" aria-label="Experience">
+            <span class="sidebar-num">03</span><span class="sidebar-text">// EXP</span>
+          </a>
+        </li>
+        <li>
+          <a href="{{ '/' | url }}#projects" class="sidebar-nav-link" aria-label="Projects">
+            <span class="sidebar-num">04</span><span class="sidebar-text">// OPS</span>
+          </a>
+        </li>
+        <li>
+          <a href="{{ '/' | url }}#education" class="sidebar-nav-link" aria-label="Education">
+            <span class="sidebar-num">05</span><span class="sidebar-text">// DATA</span>
+          </a>
+        </li>
+        <li>
+          <a href="{{ '/' | url }}#contact" class="sidebar-nav-link" aria-label="Contact">
+            <span class="sidebar-num">06</span><span class="sidebar-text">// COMM</span>
+          </a>
+        </li>
       {% endif %}
     </ul>
   </nav>

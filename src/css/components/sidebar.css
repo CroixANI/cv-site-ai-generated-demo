@@ -17,6 +17,8 @@
   justify-content: space-between;
   z-index:    50;
   overflow-y: auto;
+  transition: width var(--dur) var(--ease),
+              left var(--dur) var(--ease);
 }
 
 /* ── Operative ID header ── */
@@ -31,6 +33,7 @@
   letter-spacing: var(--ls-wide);
   color:          var(--accent-text);
   margin:         0;
+  white-space:    nowrap;
 }
 
 .sidebar-id {
@@ -39,6 +42,7 @@
   letter-spacing: var(--ls-wide);
   color:          var(--fg-3);
   margin:         0;
+  white-space:    nowrap;
 }
 
 /* ── Section nav ── */
@@ -87,6 +91,14 @@
   color:      var(--accent-ink);
 }
 
+.sidebar-num {
+  flex-shrink: 0;
+}
+
+.sidebar-text {
+  white-space: nowrap;
+}
+
 /* ── Status ASCII block ── */
 .sidebar-status {
   margin:     0 var(--s-16);
@@ -104,14 +116,35 @@
   white-space: pre;
 }
 
-/* ── Responsive — hide sidebar on tablet and below ── */
+/* ── Responsive ── */
 @media (max-width: 1320px) {
   .sidebar {
     left: 0;
   }
 }
 
+/* Tablet: Collapsed sidebar (numbers only) */
 @media (max-width: 1024px) {
+  .sidebar {
+    width: var(--sidebar-w-tablet);
+  }
+
+  .sidebar-header,
+  .sidebar-status,
+  .sidebar-text,
+  .sidebar-nav-link::before {
+    display: none;
+  }
+
+  .sidebar-nav-link {
+    padding: var(--s-12) 0;
+    margin:  0;
+    justify-content: center;
+  }
+}
+
+/* Mobile: Hide sidebar entirely */
+@media (max-width: 768px) {
   .sidebar {
     display: none;
   }

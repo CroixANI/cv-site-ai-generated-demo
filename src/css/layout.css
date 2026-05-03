@@ -90,7 +90,7 @@
 /* Tablet and below: hide sidebar, content fills full width */
 @media (max-width: 1024px) {
   .canvas {
-    padding-left: 0;
+    padding-left: var(--sidebar-w-tablet);
   }
 
   .section {
@@ -100,6 +100,10 @@
 
 /* Mobile: compact padding */
 @media (max-width: 768px) {
+  .canvas {
+    padding-left: 0;
+  }
+
   .section {
     padding: var(--s-48) var(--s-16);
   }

@@ -36,7 +36,7 @@
   <div class="topnav-right">
 
     {# Theme switcher — two buttons with aria-pressed state.
-       theme.js manages aria-pressed and the data-theme attribute on <html>. #}
+       Used on Desktop. Hidden on Tablet/Mobile. #}
     <div class="theme-switcher" role="group" aria-label="Color theme">
       <button type="button" class="theme-btn" data-theme-btn="dark-toxic" aria-pressed="true">
         DARK_TOXIC
@@ -46,12 +46,23 @@
       </button>
     </div>
 
-    {# Decorative HUD chrome — search + menu glyphs, no interaction #}
-    <div class="topnav-tools" aria-hidden="true">
-      <span class="icon-btn icon-btn--search"></span>
-      <span class="icon-btn icon-btn--menu"></span>
+    {# Tablet/Mobile icon-based tools #}
+    <div class="topnav-tools">
+      <button id="theme-toggle-icon" class="icon-btn icon-btn--theme" aria-label="Toggle theme"></button>
+      <button id="menu-toggle" class="icon-btn icon-btn--menu" aria-label="Open menu" aria-expanded="false"></button>
     </div>
 
   </div>{# /.topnav-right #}
+
+  {# ============================================================
+     MOBILE NAVIGATION
+     Simplified to only show top-level entry points.
+     ============================================================ #}
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+    <ul class="mobile-nav-list" role="list">
+      <li><a href="{{ '/' | url }}" class="mobile-nav-link">HOME</a></li>
+      <li><a href="{{ '/projects/' | url }}" class="mobile-nav-link">ARCHIVE</a></li>
+    </ul>
+  </nav>
 
 </header>

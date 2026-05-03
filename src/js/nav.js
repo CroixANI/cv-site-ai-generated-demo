@@ -1,10 +1,11 @@
-// nav.js — OP_TERMINAL sidebar active-section tracker
-// Uses IntersectionObserver to watch all section[id] elements and set the
-// .active class on the matching .sidebar-nav-link as the user scrolls.
+// nav.js — OP_TERMINAL navigation controller
+// 1. Sidebar/Mobile active-section tracker (IntersectionObserver)
+// 2. Mobile menu toggle logic
 
 function buildNavMap() {
   const map = new Map();
-  document.querySelectorAll('.sidebar-nav-link').forEach(function (link) {
+  // Target both sidebar and mobile nav links
+  document.querySelectorAll('.sidebar-nav-link, .mobile-nav-link').forEach(function (link) {
     const href = link.getAttribute('href');
     if (!href) return;
     const hashIndex = href.indexOf('#');
@@ -24,6 +25,55 @@ function setActiveSection(activeSectionId, navMap) {
       link.classList.toggle('active', isActive);
       link.setAttribute('aria-current', isActive ? 'true' : 'false');
     });
+  });
+}
+
+/**
+ * Mobile Menu Toggle logic
+ */
+function initMobileMenu() {
+  const topNav     = document.querySelector('.topnav');
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileNav  = document.getElementById('mobile-nav');
+
+  if (!menuToggle || !topNav || !mobileNav) return;
+
+  function toggleMenu(forceClose = false) {
+    const isOpening = forceClose ? false : !topNav.classList.contains('nav-open');
+    topNav.classList.toggle('nav-open', isOpening);
+    menuToggle.setAttribute('aria-expanded', isOpening ? 'true' : 'false');
+    menuToggle.setAttribute('aria-label', isOpening ? 'Close menu' : 'Open menu');
+
+    // Prevent scrolling when menu is open on small screens
+    if (window.innerWidth <= 1024) {
+      document.body.style.overflow = isOpening ? 'hidden' : '';
+    }
+  }
+
+  menuToggle.addEventListener('click', function() {
+    toggleMenu();
+  });
+
+  // Close menu when a link is clicked
+  mobileNav.querySelectorAll('a').forEach(function(link) {
+    link.addEventListener('click', function() {
+      toggleMenu(true);
+    });
+  });
+
+  // Close menu on Escape key
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && topNav.classList.contains('nav-open')) {
+      toggleMenu(true);
+      menuToggle.focus();
+    }
+  });
+
+  // Reset overflow if window is resized above mobile breakpoint
+  window.addEventListener('resize', function() {
+    if (window.innerWidth > 1024 && topNav.classList.contains('nav-open')) {
+      toggleMenu(true);
+    }
   });
 }
 
@@ -53,8 +103,13 @@ function initSectionObserver() {
   });
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initSectionObserver);
-} else {
+function initNav() {
   initSectionObserver();
+  initMobileMenu();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initNav);
+} else {
+  initNav();
 }
