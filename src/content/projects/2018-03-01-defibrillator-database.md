@@ -17,7 +17,7 @@ technologies:
   - ASP.NET MVC
   - Entity Framework
   - Azure DevOps
-order: 3
+favorite: true
 ---
 
 A public information system designed to increase survival rates from out-of-hospital cardiac arrest (OHCA) by providing easy access to the locations and details of publicly available defibrillators.

@@ -134,3 +134,54 @@
     padding: var(--s-24);
   }
 }
+
+/* ── Footer / View All ── */
+.proj-footer {
+  margin-top: var(--s-48);
+  display: flex;
+  justify-content: center;
+}
+
+/* ── Detailed Project View (Standalone Page) ── */
+.proj-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--s-24);
+  margin-bottom: var(--s-32);
+}
+
+.proj-meta-item p:first-child {
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  letter-spacing: var(--ls-mono);
+  color: var(--fg-3);
+  margin-bottom: var(--s-4);
+}
+
+.proj-meta-item p:last-child {
+  font-family: var(--font-mono);
+  font-size: var(--fs-16);
+  color: var(--fg-1);
+}
+
+.proj-details-body {
+  max-width: 800px;
+  margin-bottom: var(--s-48);
+}
+
+.proj-tech-list {
+  border-top: 1px solid var(--border-hair);
+  padding-top: var(--s-16);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-12);
+}
+
+.proj-tech-list .proj-tag {
+  font-size: var(--fs-12);
+}
+
+.proj-footer-section {
+  text-align: center;
+  border-top: 1px solid var(--border-hair);
+}
