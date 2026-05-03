@@ -156,6 +156,10 @@
   color:          var(--accent-text);
 }
 
+.section--recess .exp-callout .exp-callout-tag {
+  background: var(--bg-section-recess);
+}
+
 .exp-callout-text {
   font-family: var(--font-mono);
   font-size:   var(--fs-12);
