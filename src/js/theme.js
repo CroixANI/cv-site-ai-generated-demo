@@ -1,7 +1,6 @@
 // theme.js — OP_TERMINAL theme switcher
-// Manages the two-button theme switcher (DARK_TOXIC / LIGHT_PAPER).
-// The inline <head> script in base.njk handles FOUC prevention synchronously;
-// this file wires button clicks and keeps aria-pressed in sync.
+// Manages the theme switcher (Text-based on Desktop, Icon-based on Tablet/Mobile).
+// The inline <head> script in base.njk handles FOUC prevention synchronously.
 
 const STORAGE_KEY = 'op_theme';
 const DARK_TOXIC  = 'dark-toxic';
@@ -12,42 +11,65 @@ function getPreferredTheme() {
   return (stored === DARK_TOXIC || stored === LIGHT_PAPER) ? stored : DARK_TOXIC;
 }
 
-// Sets data-theme on <html> — exposed on window so the inline head script can
-// call it synchronously (same function signature, zero dependency).
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
 }
 
-function updateThemeButtons(theme) {
+function updateThemeStates(theme) {
+  // Update desktop text buttons
   document.querySelectorAll('.theme-btn[data-theme-btn]').forEach(function (btn) {
     btn.setAttribute('aria-pressed', btn.dataset.themeBtn === theme ? 'true' : 'false');
   });
+
+  // Update tablet/mobile icon button aria-label
+  const iconBtn = document.getElementById('theme-toggle-icon');
+  if (iconBtn) {
+    const nextTheme = (theme === DARK_TOXIC) ? 'Light Paper' : 'Dark Toxic';
+    iconBtn.setAttribute('aria-label', 'Switch to ' + nextTheme);
+  }
 }
 
 function setTheme(theme) {
   applyTheme(theme);
   localStorage.setItem(STORAGE_KEY, theme);
-  updateThemeButtons(theme);
+  updateThemeStates(theme);
 }
 
-function wireThemeButtons() {
+function toggleTheme() {
+  const current = getPreferredTheme();
+  const next = (current === DARK_TOXIC) ? LIGHT_PAPER : DARK_TOXIC;
+  setTheme(next);
+}
+
+function wireThemeControls() {
+  // Wire desktop text buttons
   document.querySelectorAll('.theme-btn[data-theme-btn]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       setTheme(btn.dataset.themeBtn);
     });
   });
+
+  // Wire tablet/mobile icon toggle
+  const iconBtn = document.getElementById('theme-toggle-icon');
+  if (iconBtn) {
+    iconBtn.addEventListener('click', toggleTheme);
+  }
 }
 
 (function init() {
   const theme = getPreferredTheme();
   applyTheme(theme);
-  updateThemeButtons(theme);
+  // States will be updated once DOM is ready in wireThemeControls
 }());
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', wireThemeButtons);
+  document.addEventListener('DOMContentLoaded', () => {
+    wireThemeControls();
+    updateThemeStates(getPreferredTheme());
+  });
 } else {
-  wireThemeButtons();
+  wireThemeControls();
+  updateThemeStates(getPreferredTheme());
 }
 
-window.applyTheme = applyTheme; // used by the inline <head> FOUC script
+window.applyTheme = applyTheme;

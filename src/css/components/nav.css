@@ -81,7 +81,7 @@
   flex-shrink: 0;
 }
 
-/* ── Theme switcher ── */
+/* ── Theme switcher (Text-based, Desktop only) ── */
 .theme-switcher {
   display: flex;
   gap:     var(--s-4);
@@ -111,9 +111,9 @@
   border-color: var(--border-hair);
 }
 
-/* ── Decorative icon buttons (HUD chrome, aria-hidden) ── */
+/* ── Icon-based tools (Tablet/Mobile only) ── */
 .topnav-tools {
-  display:     flex;
+  display:     none; /* Hidden on Desktop */
   gap:         var(--s-16);
   align-items: center;
 }
@@ -124,11 +124,27 @@
   height:     18px;
   background-color: var(--accent-text);
   flex-shrink: 0;
+  border: none;
+  padding: 0;
+  cursor: pointer;
 }
 
-.icon-btn--search {
-  -webkit-mask: url('/assets/icon-search.svg') center/contain no-repeat;
-  mask:         url('/assets/icon-search.svg') center/contain no-repeat;
+/* Theme Toggle Icon swaps mask based on data-theme */
+.icon-btn--theme {
+  -webkit-mask: url('/assets/icon-sun.svg') center/contain no-repeat; /* Fallback */
+  mask:         url('/assets/icon-sun.svg') center/contain no-repeat;
+}
+
+[data-theme="dark-toxic"] .icon-btn--theme {
+  /* Target is Light */
+  -webkit-mask-image: url('/assets/icon-sun.svg');
+  mask-image:         url('/assets/icon-sun.svg');
+}
+
+[data-theme="light-paper"] .icon-btn--theme {
+  /* Target is Dark */
+  -webkit-mask-image: url('/assets/icon-moon.svg');
+  mask-image:         url('/assets/icon-moon.svg');
 }
 
 .icon-btn--menu {
@@ -136,6 +152,62 @@
   height: 13px;
   -webkit-mask: url('/assets/icon-menu.svg') center/contain no-repeat;
   mask:         url('/assets/icon-menu.svg') center/contain no-repeat;
+  position: relative;
+}
+
+/* Expand touch target for mobile accessibility without stretching the icon */
+.icon-btn::after {
+  content:  '';
+  position: absolute;
+  top:      -16px;
+  right:    -16px;
+  bottom:   -16px;
+  left:     -16px;
+}
+
+/* ── Mobile Navigation ── */
+.mobile-nav {
+  position:   absolute;
+  top:        var(--nav-h);
+  left:       0;
+  width:      100%;
+  background: var(--bg-nav);
+  backdrop-filter:         blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-hair-strong);
+  display:    none; /* Hidden by default */
+  flex-direction: column;
+  padding:    var(--s-16) 0;
+  z-index:    90;
+}
+
+.topnav.nav-open .mobile-nav {
+  display: flex;
+}
+
+.mobile-nav-list {
+  list-style: none;
+  margin:     0;
+  padding:    0;
+}
+
+.mobile-nav-link {
+  display:    block;
+  padding:    var(--s-12) var(--s-24);
+  font-family:    var(--font-mono);
+  font-weight:    700;
+  font-size:      var(--fs-12);
+  letter-spacing: var(--ls-wide);
+  color:          var(--fg-2);
+  text-decoration: none;
+  transition: background-color var(--dur) var(--ease),
+              color var(--dur) var(--ease);
+}
+
+.mobile-nav-link:hover {
+  background: var(--accent-tint-05);
+  color:      var(--accent-text);
+  text-decoration: none;
 }
 
 /* ── Responsive ── */
@@ -152,7 +224,17 @@
     padding: 0 var(--s-32);
   }
 
+  /* Hide text theme switcher, show icon-based tools */
+  .theme-switcher {
+    display: none;
+  }
+
   .topnav-tools {
+    display: flex;
+  }
+
+  /* Hide hamburger menu on tablet (handled by collapsed sidebar) */
+  #menu-toggle {
     display: none;
   }
 }
@@ -164,5 +246,10 @@
 
   .topnav-links {
     display: none;
+  }
+
+  /* Show hamburger menu on mobile */
+  #menu-toggle {
+    display: block;
   }
 }

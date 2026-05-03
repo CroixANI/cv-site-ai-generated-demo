@@ -12,9 +12,12 @@
   "homepage": "https://CroixANI.github.io/cv-site-ai-generated-demo",
   "scripts": {
     "build": "eleventy",
-    "dev": "eleventy --serve --watch"
+    "dev": "eleventy --serve --watch",
+    "test": "playwright test"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.2"
+    "@11ty/eleventy": "^3.1.2",
+    "@playwright/test": "^1.59.1",
+    "http-server": "^14.1.1"
   }
 }

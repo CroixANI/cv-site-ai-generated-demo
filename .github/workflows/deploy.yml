@@ -53,20 +53,32 @@ jobs:
       - run: npm ci
 
       # Step 4 — Run Eleventy build; output written to ./_site/
-      # ELEVENTY_PATH_PREFIX is intentionally omitted here so pathPrefix
-      # defaults to / — correct for the custom domain anichiporovich.dev.
-      # (When the site was on the GitHub Pages subdirectory path
-      # /cv-site-ai-generated-demo/, this env var was set to that path.)
       - run: npm run build
 
-      # Step 5 — Prepare the GitHub Pages environment for upload
+      # Step 5 — Install Playwright browsers (for automated testing)
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps
+
+      # Step 6 — Run Playwright tests
+      - name: Run Playwright tests
+        run: npm test
+
+      # Step 7 — Upload test results (optional, for debugging)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 30
+
+      # Step 8 — Prepare the GitHub Pages environment for upload
       - uses: actions/configure-pages@v4
 
-      # Step 6 — Upload the entire _site/ directory as the Pages artifact
+      # Step 9 — Upload the entire _site/ directory as the Pages artifact
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./_site
 
-      # Step 7 — Deploy the uploaded artifact to GitHub Pages
+      # Step 10 — Deploy the uploaded artifact to GitHub Pages
       - id: deployment
         uses: actions/deploy-pages@v4
