@@ -46,7 +46,7 @@
       <div class="edu-cert-list" role="list">
         {% for cert in collections.certifications | sort(true, false, 'data.date') %}
           <div class="edu-cert" role="listitem">
-            <h3 class="edu-cert-name">{{ cert.data.name }}</h3>
+            <p class="edu-cert-name">{{ cert.data.name }}</p>
             <p class="edu-cert-detail">
               {%- if cert.data.issuer %}{{ cert.data.issuer }} · {% endif -%}
               {{ cert.data.displayDate }}

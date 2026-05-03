@@ -54,12 +54,12 @@
 
   {# ============================================================
      RIGHT: PROFILE PHOTO in tactical HUD frame.
-     Corner tags are decorative chrome (aria-hidden on the container).
-     The photo itself carries an alt description for screen readers.
+     Corner tags are decorative chrome (aria-hidden on each span).
+     The photo carries an alt description for screen readers.
      ============================================================ #}
-  <div class="hero-side" aria-hidden="true">
-    <span class="hero-corner-tag">[OPERATIVE_PHOTO]</span>
-    <span class="hero-corner-tag-r">779-M</span>
+  <div class="hero-side">
+    <span class="hero-corner-tag" aria-hidden="true">[OPERATIVE_PHOTO]</span>
+    <span class="hero-corner-tag-r" aria-hidden="true">779-M</span>
     <picture>
       <source srcset="{{ '/assets/profile.webp' | url }}" type="image/webp">
       <img
