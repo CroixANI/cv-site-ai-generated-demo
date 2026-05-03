@@ -8,7 +8,7 @@ current: false
 order: 3
 callout:
   label: HIGHLIGHT
-  text: "Delivered <strong>20+ enterprise-grade ECM and SharePoint solutions</strong> for clients across finance, healthcare, and public sector."
+  text: "Delivered enterprise solutions on-site across <strong>UK, US, Malta, and Sakhalin</strong> — direct customer collaboration from presales through deployment."
 ---
 
 Progressed from Junior to Senior Developer over 13 years across a wide range of enterprise projects, specialising in SharePoint, .NET, and Microsoft technologies.
