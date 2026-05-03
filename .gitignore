@@ -19,3 +19,7 @@ Thumbs.db
 .claude/
 .claudeignore
 CLAUDE.local.md
+
+# Playwright screenshots — folder is tracked, contents are not
+Playwright/*
+!Playwright/.gitkeep
