@@ -11,10 +11,8 @@ title: "All Projects"
 
 {% for project in collections.projects %}
   {% set bg_class = "" %}
-  {% if loop.index0 % 3 == 1 %}
+  {% if loop.index0 % 2 == 1 %}
     {% set bg_class = "section--lift" %}
-  {% elif loop.index0 % 3 == 2 %}
-    {% set bg_class = "section--recess" %}
   {% endif %}
   <section id="project-{{ loop.index }}" 
            class="section {{ bg_class }}" 
