@@ -54,12 +54,23 @@
   letter-spacing:  var(--ls-wide);
   color:           var(--fg-2);
   text-decoration: none;
-  transition:      color var(--dur) var(--ease);
+  transition:      color var(--dur) var(--ease),
+                   background-color var(--dur) var(--ease);
+  padding:         4px var(--s-8);
+  border:          1px solid transparent;
 }
 
 .topnav-links a:hover {
   color:           var(--accent-text);
   text-decoration: none;
+  border-color:    var(--border-hair);
+}
+
+.topnav-links a.active {
+  background:      var(--accent-bright);
+  color:           var(--accent-ink);
+  font-weight:     700;
+  border-color:    var(--accent-bright);
 }
 
 /* ── Right cluster: theme switcher + icon tools ── */
