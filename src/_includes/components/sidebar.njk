@@ -31,7 +31,7 @@
             <a href="#project-{{ loop.index }}" 
                class="sidebar-nav-link" 
                aria-label="{{ project.data.title }}">
-               {{ "0" if loop.index < 10 }}{{ loop.index }} // {{ project.data.title | upper | truncate(15) }}
+               {{ "0" if loop.index < 10 }}{{ loop.index }} // {{ project.data.title | upper | truncate(20) }}
             </a>
           </li>
         {% endfor %}
