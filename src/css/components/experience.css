@@ -139,7 +139,7 @@
   border:      1px solid var(--highlight-tint-20);
   border-left: 2px solid var(--highlight);
   background:  var(--highlight-tint-10);
-  padding:     var(--s-20) var(--s-24);
+  padding:     var(--s-24);
   margin-top:  var(--s-8);
 }
 
