@@ -1,0 +1,26 @@
+/* pets.css
+   OP_TERMINAL // Pets archive page styles
+*/
+
+/* ── Zebra striping for pets (visible only) ── */
+.pet-section:not([hidden]) {
+  display: block;
+}
+
+.pet-section:nth-of-type(even) {
+  background: var(--bg-section-lift);
+}
+
+/* ── Linked meta values (live site, repo) ── */
+.pet-meta-link {
+  font-family:     var(--font-mono);
+  font-size:       var(--fs-14);
+  color:           var(--fg-1);
+  text-decoration: underline;
+  word-break:      break-all;
+  transition:      color var(--dur) var(--ease);
+}
+
+.pet-meta-link:hover {
+  color: var(--accent-text);
+}
