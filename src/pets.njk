@@ -1,0 +1,81 @@
+---
+layout: "layouts/base.njk"
+title: "Pet Projects"
+---
+
+{#
+  pets.njk — Standalone page for the pets archive.
+  Each pet is rendered as its own full-width <section>.
+  Alternating background is handled via CSS nth-of-type(even)
+  to support dynamic filtering.
+#}
+
+{# ── Filter Status Bar ── #}
+<div id="filter-status" class="filter-status" hidden>
+  <div class="filter-status-inner">
+    <span>[ FILTRATION_ACTIVE: <span id="active-tag-name"></span> ]</span>
+    <button id="clear-filter" class="btn-link">[ CLEAR_FILTER ]</button>
+  </div>
+</div>
+
+{% for pet in collections.pets %}
+  <section id="pet-{{ loop.index }}"
+           class="section pet-section"
+           aria-labelledby="pet-heading-{{ loop.index }}"
+           data-tech="{{ pet.data.technologies | join(',') | lower }}"
+           data-animate>
+
+    <header class="section-header">
+      <h2 id="pet-heading-{{ loop.index }}">
+        {{ "0" if loop.index < 10 }}{{ loop.index }} // {{ pet.data.title | upper }}
+      </h2>
+      <span class="accent-bar" aria-hidden="true"></span>
+    </header>
+
+    <div class="proj-details">
+
+      {# ── Pet Meta ── #}
+      <div class="proj-meta-grid">
+        <div class="proj-meta-item">
+          <p>STATUS</p>
+          <p>{{ pet.data.status | upper }}</p>
+        </div>
+        {% if pet.data.url %}
+        <div class="proj-meta-item">
+          <p>LIVE SITE</p>
+          <p><a href="{{ pet.data.url }}" class="pet-meta-link" target="_blank" rel="noopener">{{ pet.data.url }}</a></p>
+        </div>
+        {% endif %}
+        {% if pet.data.repo %}
+        <div class="proj-meta-item">
+          <p>REPOSITORY</p>
+          <p><a href="{{ pet.data.repo }}" class="pet-meta-link" target="_blank" rel="noopener">{{ pet.data.repo }}</a></p>
+        </div>
+        {% endif %}
+      </div>
+
+      {# ── Body — rendered markdown ── #}
+      <div class="proj-body proj-details-body">
+        {{ pet.content | safe }}
+      </div>
+
+      {# ── Tech tags — #hashtag style ── #}
+      <div class="proj-tech-list" aria-label="Technologies used">
+        {% for tech in pet.data.technologies %}
+          <a href="{{ ('/pets/?tag=' + (tech | urlencode)) | url }}" class="proj-tag">#{{ tech }}</a>
+        {% endfor %}
+      </div>
+
+    </div>{# /.proj-details #}
+
+  </section>
+{% endfor %}
+
+{# ── Footer Section ── #}
+<section class="section section--recess proj-footer-section">
+  <div class="proj-footer" data-animate>
+    <a href="{{ '/' | url }}" class="btn">RETURN_TO_BASE_STATION</a>
+  </div>
+</section>
+
+<script src="{{ '/js/pets.js' | url }}" defer></script>

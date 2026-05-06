@@ -36,6 +36,17 @@
             </a>
           </li>
         {% endfor %}
+      {% elif page.url == '/pets/' %}
+        {% for pet in collections.pets %}
+          <li>
+            <a href="#pet-{{ loop.index }}"
+               class="sidebar-nav-link"
+               aria-label="{{ pet.data.title }}">
+               <span class="sidebar-num">{{ "0" if loop.index < 10 }}{{ loop.index }}</span>
+               <span class="sidebar-text">// {{ pet.data.title | upper | truncate(16) }}</span>
+            </a>
+          </li>
+        {% endfor %}
       {% else %}
         <li>
           <a href="{{ '/' | url }}#about" class="sidebar-nav-link" aria-label="About">

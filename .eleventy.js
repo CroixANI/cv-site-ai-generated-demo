@@ -174,6 +174,15 @@ module.exports = function (eleventyConfig) {
       .sort((a, b) => b.date - a.date)
   );
 
+  // pets — personal side projects, most recent first.
+  // Sorted by date (parsed from filename YYYY-MM-DD) descending.
+  // Rendered by src/pets.njk.
+  eleventyConfig.addCollection("pets", (collectionApi) =>
+    collectionApi
+      .getFilteredByGlob("src/content/pets/*.md")
+      .sort((a, b) => b.date - a.date)
+  );
+
   // education — academic qualifications.
   // Sorted by frontmatter `order` ascending (only 1 entry in v1: BSUIR).
   // Rendered by src/_includes/components/education.njk (task 13.1).
