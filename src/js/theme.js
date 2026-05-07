@@ -6,8 +6,18 @@ const STORAGE_KEY = 'op_theme';
 const DARK_TOXIC  = 'dark-toxic';
 const LIGHT_PAPER = 'light-paper';
 
+// localStorage can throw SecurityError in certain privacy modes (e.g. Firefox
+// strict mode, Safari ITP with storage blocked, or sandboxed iframes).
+function safeLocalStorageGet(key) {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+
+function safeLocalStorageSet(key, value) {
+  try { localStorage.setItem(key, value); } catch (e) {}
+}
+
 function getPreferredTheme() {
-  const stored = localStorage.getItem(STORAGE_KEY);
+  const stored = safeLocalStorageGet(STORAGE_KEY);
   return (stored === DARK_TOXIC || stored === LIGHT_PAPER) ? stored : DARK_TOXIC;
 }
 
@@ -31,7 +41,7 @@ function updateThemeStates(theme) {
 
 function setTheme(theme) {
   applyTheme(theme);
-  localStorage.setItem(STORAGE_KEY, theme);
+  safeLocalStorageSet(STORAGE_KEY, theme);
   updateThemeStates(theme);
 }
 

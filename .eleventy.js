@@ -11,6 +11,52 @@
 module.exports = function (eleventyConfig) {
 
   // ------------------------------------------------------------------
+  // SECURITY: FOUC SCRIPT HASH FOR CONTENT SECURITY POLICY
+  //
+  // The inline <script> in base.njk that sets data-theme before first
+  // paint must be whitelisted in the CSP without using 'unsafe-inline'.
+  // We do this by computing its SHA-256 hash at build time and injecting
+  // it into the CSP meta tag via a global template variable.
+  //
+  // FOUC_SCRIPT is the single source of truth — base.njk renders the
+  // script from this variable and references the hash in the CSP, so
+  // both stay in sync automatically whenever the script changes.
+  // ------------------------------------------------------------------
+  const crypto = require('crypto');
+
+  const FOUC_SCRIPT = `(function () {
+  try {
+    var stored = localStorage.getItem('op_theme');
+    var preferred = (stored === 'dark-toxic' || stored === 'light-paper')
+      ? stored
+      : 'dark-toxic';
+    document.documentElement.setAttribute('data-theme', preferred);
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'dark-toxic');
+  }
+}());`;
+
+  // The font preload link uses an inline onload attribute to swap rel from
+  // "preload" to "stylesheet" once the CSS is downloaded. CSP normally blocks
+  // inline event handlers, but 'unsafe-hashes' allows whitelisting a specific
+  // handler by its SHA-256 hash without enabling 'unsafe-inline' globally.
+  const FONT_ONLOAD_HANDLER = `this.onload=null;this.rel='stylesheet'`;
+
+  const foucScriptHash = 'sha256-' + crypto
+    .createHash('sha256')
+    .update(FOUC_SCRIPT)
+    .digest('base64');
+
+  const fontOnloadHash = 'sha256-' + crypto
+    .createHash('sha256')
+    .update(FONT_ONLOAD_HANDLER)
+    .digest('base64');
+
+  eleventyConfig.addGlobalData('foucScript', FOUC_SCRIPT);
+  eleventyConfig.addGlobalData('foucScriptHash', foucScriptHash);
+  eleventyConfig.addGlobalData('fontOnloadHash', fontOnloadHash);
+
+  // ------------------------------------------------------------------
   // POST-BUILD: CSS BUNDLE + COMMENT STRIP  (task 21.1 — performance)
   //
   // Problem: styles.css uses @import for 14 separate CSS files.

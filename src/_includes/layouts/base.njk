@@ -48,21 +48,39 @@
        2. OS prefers-color-scheme: dark → use 'dark'
        3. Default → 'light'
      ============================================================ #}
-  <script>
-    (function () {
-      var stored = localStorage.getItem('op_theme');
-      var preferred = (stored === 'dark-toxic' || stored === 'light-paper')
-        ? stored
-        : 'dark-toxic';
-      document.documentElement.setAttribute('data-theme', preferred);
-    }());
-  </script>
+  <script>{{ foucScript | safe }}</script>
 
   {# ============================================================
      CHARACTER SET & VIEWPORT
      ============================================================ #}
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  {# ============================================================
+     SECURITY HEADERS (OWASP A05 — Security Misconfiguration)
+     GitHub Pages does not support custom HTTP headers, so these
+     are delivered as <meta> equivalents where the spec allows it.
+
+     Content-Security-Policy:
+       Strict allowlist — only self, Google Fonts, and the FOUC
+       inline script (whitelisted by hash, not 'unsafe-inline').
+       foucScriptHash is computed from the exact script text in
+       .eleventy.js and auto-updates if the script ever changes.
+       Note: <script type="application/ld+json"> (JSON-LD) is
+       not executable code; modern browsers exempt it from script-src.
+       Note: frame-ancestors is ignored in <meta> CSP (HTTP-only).
+
+     Referrer-Policy:
+       Sends the origin on cross-origin requests (not the full path),
+       giving referrer data to linked sites without leaking URL params.
+
+     Permissions-Policy:
+       Explicitly blocks camera, microphone, and geolocation for all
+       origins — this CV site has no need for any of these APIs.
+     ============================================================ #}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' '{{ foucScriptHash }}' 'unsafe-hashes' '{{ fontOnloadHash }}'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
 
   {# ============================================================
      GOOGLE FONTS — Inter + JetBrains Mono
@@ -98,7 +116,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
 
-  {# Non-render-blocking font load: preload → swap to stylesheet on load #}
+  {# Non-render-blocking font load: preload → swap to stylesheet on load.
+     The onload handler is whitelisted in the CSP by its SHA-256 hash
+     (via 'unsafe-hashes' in script-src) — no 'unsafe-inline' needed. #}
   <link
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
     rel="preload"
