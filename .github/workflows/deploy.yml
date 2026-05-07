@@ -52,6 +52,10 @@ jobs:
       # Step 3 — Clean install from package-lock.json (reproducible builds)
       - run: npm ci
 
+      # Step 3a — Fail the build if any moderate or higher severity
+      # vulnerabilities are found in build-time dependencies (OWASP A06/A08).
+      - run: npm audit --audit-level=moderate
+
       # Step 4 — Run Eleventy build; output written to ./_site/
       - run: npm run build
 
