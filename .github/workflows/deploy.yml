@@ -31,7 +31,8 @@ permissions:
 
 jobs:
   build-and-deploy:
-    runs-on: ubuntu-latest
+    # Playwright 1.59 does not support Chromium on Ubuntu 26.04.
+    runs-on: ubuntu-24.04
 
     # Links this job to the github-pages environment so the deployment
     # URL is visible in the Actions tab and on the repository home page.
